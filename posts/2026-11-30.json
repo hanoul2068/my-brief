@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-11-30T11:38:59.185910+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "1만3천 명 모여 1.6㎞ 마칭밴드…베네수엘라서 기네스 기록 경신",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130113725xt2",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "김정은, 베이징서 시진핑 만날듯…상하이·칭다오행도 주목",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130113711Zh3",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "靑 \"인터폴 아태사무국 유치 추진…마약 청정국 지위 회복\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130113145985",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "220억 아파트 살던 김우리, 종부세 확인하더니…구겨서 '휙'",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130113044Wuf",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'난카이대지진' 발생하면 재난문자…국외 지진조기경보 확대",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130113029Pa1",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "증안펀드, 오늘부터 기존 10.7조원 납입…\"규모 추가 확대\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR2026113011301733K",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "미국서 한국여자야구 위상 높인 3인…일구상 '특별공로상' 선정",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130112613uNM",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "민주, 최민희 징계 여진…\"재심 불발시 법적대응\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261130112512fmc",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "이 대통령 \"낡은 규제 개선…방송미디어 혁신 지원\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130112257wpf",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[속보] 합참의장에 김규하 현 육군참모총장",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261130112212KaO",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "끝나지 않는 국민의힘 당권파-친한계 갈등…중진들도 설전",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869723&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한병도 \"장동혁 폭력 선동…국민 상처 위에다 계엄 언어 다시 써\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869708&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "최민희 \"민주당서 정치적 사형 선고…재심 불수용 시 법적 대응\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869707&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "최민희 \"민주당 정치인으로서 사망 선고받은 상태\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869599&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "장동혁 \"대법원장 탄핵, 스리랑카 등 일부 국가만…그것도 짧게 10년 전\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869574&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "권익위 '다문화가족 체류지 변경 신고 안내 의무화' 권고",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869523&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "북한도 김정은 방중 공식 발표…\"시진핑 초청으로 곧 방문\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869509&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김민석, '화합·민생' 의원 성명에 \"무겁게 받들 것, 소통 힘쓰겠다\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869505&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "'방중설' 김정은, 서부지구 비행기지·무기체계학원 잇따라 방문",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869446&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 박지원 \"정성호 '조희대 탄핵신중론'? 이 대통령 의중 실렸을 것…이 대통령, 중진 활용해 갈등 정리해야\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869345&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-11-30 11:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
