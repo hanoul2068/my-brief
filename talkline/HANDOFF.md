@@ -278,3 +278,44 @@ Reply with only JSON: {"summary":"한국어 2문장: 무슨 얘기를 했고 전
 - [ ] 마이크/음성인식 권한 거부해도 키보드로 대화 가능
 - [ ] 통화 중 전화가 오거나 앱이 백그라운드로 가도 앱이 멈추지 않고 다시 이어갈 수 있음
 - [ ] API 키가 코드·커밋·로그 어디에도 없음
+
+---
+
+## 11. 추가 요구사항 (웹 버전 v4에서 반영, 앱에도 똑같이)
+
+### 11-1. 말을 잠깐 쉬어도 앞부분이 사라지지 않게
+- 실제 문제: 사용자가 말하다 잠깐 쉬고 이어 말했더니 마지막 두 마디만 전달됨
+- 인식 결과를 "구간(segment)" 목록으로 관리한다. 구간마다 `text`, `final`(확정 여부)
+  - 부분 결과는 마지막 미확정 구간을 갱신. 단, 첫 단어가 달라지면 새 구간으로 추가(이전 추측을 버리지 않음)
+  - 확정 결과는 가장 오래된 미확정 구간을 확정 텍스트로 교체(없으면 새 구간)
+  - 보낼 때는 모든 구간을 이어 붙인다
+- **보낸 뒤에도 상대가 대답하기 전까지는 계속 듣는다.** 그 사이 사용자가 이어 말하면 진행 중인 대답 요청을 취소하고, 방금 보낸 말과 새 말을 합쳐 다시 듣기 상태로 돌아간다
+- 교정 요청은 보내고 0.9초 뒤에 시작(이어 말하면 취소되므로 낭비 방지)
+- 침묵 대기 시간 기본값을 레벨별로: 왕초보 4초, 초보 3.5초, 중급·고급 2.5초. 선택지 1.5/2.5/3.5/4/6초
+- 대기 중에는 자막 위에 얇은 진행 막대가 차오르며 "곧 보낸다"는 걸 보여준다
+- 에코 필터는 상대 말이 끝난 뒤 1.8초 안에만 적용(사용자가 상대가 알려준 문장을 따라 말해도 버려지지 않게)
+
+### 11-2. 상대가 대화 중에 바로 고쳐주기 (기본값)
+설정 "상대가 내 실수를 고쳐주는 방식": 바로 짚어주기(기본) / 자연스럽게 되받기만 / 고쳐주지 않기
+"바로 짚어주기"일 때 상대방 system 프롬프트에 추가:
+```
+- You are also their friendly speaking coach. If their LAST line had a real mistake or sounded unnatural, START your reply with ONE quick spoken correction, then carry on chatting. Pattern: 'Oh, you mean, "<the natural way to say their whole idea>"?' and, when it helps, 'In that case, it's more natural to say "<better phrase>".' For clear errors add 'Try saying it!' and wait for them.
+- If their last line was a retry of your suggestion: if it's right, say something like "Perfect!" and continue the chat; if still off, give the short version once more.
+- Correct only ONE thing per turn, the most useful one. Keep the correction to one or two short sentences, matched to their level. If their line was fine, don't correct; just chat.
+```
+
+### 11-3. 체화: 복습, 리마인드, 대안 표현
+- **익히기 진행도**: Mistake에 `streak`(연속으로 맞게 쓴 횟수), `fixedTotal`, `lastFixed`, `mastered` 추가. 3번 연속 맞게 쓰면 익히기 완료. 다시 틀리면 streak 0, mastered 해제
+- Phrase에 `tried`(대안 표현을 실제로 쓴 횟수), `lastTried` 추가. 3번이면 "입에 붙음"
+- **오늘의 복습**: 통화 시작 때 미완료 실수 2개((count - streak)가 큰 순, 최근 순)와 자주 쓰는 표현 2개(count ≥ 2, tried < 3)를 골라 화면에 칩으로 보여주고 상대방 프롬프트에 넣는다
+- 상대방 프롬프트에 추가(바로 짚어주기·되받기 모드일 때):
+  - 반복 실수 목록(count ≥ 2, 미완료): "또 하면 'Remember, we say "went" for the past, right?'처럼 분명하지만 친절하게 상기시키고 다시 말해보게"
+  - 오늘의 복습: "처음 몇 턴 안에 그 표현을 써야 하는 상황을 자연스럽게 만들어라 (예: 과거시제면 지난 주말에 뭐 했는지 묻기)"
+  - 자주 쓰는 표현과 대안: "그 표현을 쓰면 대답 뒤에 'By the way, you could also say "really nice" there.'처럼 짧게 제안. 나올 때마다가 아니라 두 번에 한 번 정도"
+- 교정 프롬프트에 복습 대상 목록(`mistake key: label, 맞는 형태` / `phrase key: 대신 쓸 표현들`)을 넣고 JSON에 두 필드 추가:
+  - `"used_correctly": [이번 말에서 맞게 쓴 복습 실수 key]`
+  - `"used_alternatives": [기본 표현 대신 대안을 쓴 phrase key]`
+  - 같은 턴에 그 key의 실수가 issues에도 있으면 맞게 쓴 것으로 치지 않는다
+- 교정 카드에 "복습 성공 · '과거시제 빠뜨림' 맞게 썼어요 (2/3)", "새 표현을 썼어요 (1/3)" 표시
+- 오답노트·표현노트 카드에 3칸 진행 막대. 익힌 항목은 목록 아래로, 흐리게
+- 게임 연결 시: 익히기 완료 1개마다 +30 XP, 보스 결정타 등으로 쓰면 좋음

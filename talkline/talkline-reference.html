@@ -55,6 +55,9 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 @keyframes blink{50%{opacity:.25}}
 .live{background:var(--sunken);border-radius:12px;padding:10px 12px;font-size:15px;min-height:44px;color:var(--ink)}
 .live .p{color:var(--muted)}
+.silbar{height:3px;border-radius:3px;background:transparent;overflow:hidden;margin-bottom:-10px}
+.silbar i{display:block;height:100%;width:0;background:var(--accent)}
+@keyframes fillbar{from{width:0}to{width:100%}}
 .live.empty{color:var(--muted);font-size:13px}
 .controls{display:flex;align-items:center;justify-content:center;gap:18px}
 .round{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--sunken);display:grid;place-items:center}
@@ -74,6 +77,11 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .lvl-row button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 2px;font-size:13px;font-weight:600;color:var(--muted)}
 .lvl-row button[aria-checked="true"]{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
 .hint-ko{color:var(--muted);font-size:13px}
+.review{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.prog{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--muted)}
+.prog i{width:18px;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--right)}
+.mastered{opacity:.75}
 .focus-pill{display:flex;align-items:center;gap:8px;font-size:13px;background:var(--mark);color:var(--mark-ink);padding:7px 10px;border-radius:10px}
 .focus-pill button{margin-left:auto;border:0;background:transparent;color:inherit;text-decoration:underline;font-size:12px}
 
@@ -182,6 +190,7 @@ button.chip:hover{border-color:var(--accent)}
 
       <div id="liveBox" class="panel" hidden>
         <div class="status st-idle" id="status"><span class="dot"></span><span id="statusText">연결 중</span></div>
+        <div class="silbar" id="silBarWrap"><i id="silBar" hidden></i></div>
         <div class="live empty" id="live">마이크 버튼을 누르고 영어로 말해보세요. 말을 멈추면 자동으로 보내요.</div>
         <div class="controls">
           <button class="round" id="hintBtn" aria-label="뭐라고 말하지? 힌트" title="뭐라고 말하지?">
@@ -241,11 +250,19 @@ button.chip:hover{border-color:var(--accent)}
           <select id="sSilence">
             <option value="1.5">1.5초</option>
             <option value="2.5">2.5초</option>
+            <option value="3.5">3.5초</option>
             <option value="4">4초 (천천히 생각)</option>
+            <option value="6">6초 (아주 천천히)</option>
             <option value="0">끄기 (버튼으로 보내기)</option>
           </select>
         </label>
-        <label class="chk"><input type="checkbox" id="sRecast"> 상대가 대화 중 자연스럽게 고쳐 말해주기</label>
+        <label>상대가 내 실수를 고쳐주는 방식
+          <select id="sCorrect">
+            <option value="direct">바로 짚어주기 · "You mean ...? 이럴 땐 ..."</option>
+            <option value="recast">자연스럽게 되받기만</option>
+            <option value="off">고쳐주지 않기 (화면 카드만)</option>
+          </select>
+        </label>
         <label class="chk"><input type="checkbox" id="sAuto"> 핸즈프리: 상대 말이 끝나면 바로 내 차례 (버튼 없이)</label>
       </div>
     </details>
@@ -258,7 +275,7 @@ button.chip:hover{border-color:var(--accent)}
 
   <!-- MISTAKES -->
   <section id="view-mist" class="panel" hidden>
-    <p class="panel-intro">통화 중 나온 실수가 패턴별로 자동 저장돼요. 많이 반복한 것부터 보여요. "집중 연습"을 누르면 상대가 그 표현을 쓸 상황을 만들어줘요.</p>
+    <p class="panel-intro">통화 중 나온 실수가 패턴별로 자동 저장돼요. 다음 통화에서 상대가 이 표현을 쓸 상황을 만들어주고, 또 틀리면 바로 짚어줘요. 이후 대화에서 3번 연속 맞게 쓰면 "익히기 완료"가 돼요.</p>
     <div id="mistList" class="panel"></div>
   </section>
 
@@ -286,22 +303,22 @@ function sayBtn(text) { const b = h("button", "say"); b.innerHTML = ICON_SPK; b.
 
 /* ---------- settings (per viewer) ---------- */
 const LEVELS = {
-  b0: { ko: "왕초보", rate: 0.8, maxIssues: 1,
+  b0: { ko: "왕초보", silence: 4, rate: 0.8, maxIssues: 1,
     partner: `The learner is a TRUE BEGINNER. Use only the most basic everyday words (about the 500 most common). Speak in ONE very short sentence (under 8 words) plus one simple question. Prefer yes/no or either/or questions ("Do you like coffee or tea?"). No idioms, no slang, no phrasal verbs. If they answer with one word, that's fine: praise briefly and ask the next easy question. If they speak Korean or say they don't know, give them a very short English sentence they can repeat ("You can say: I like coffee.").`,
     coach: `The learner is a TRUE BEGINNER. Point out only the ONE most important problem that blocks understanding. Ignore small article/plural slips. Keep "natural" very simple and close to their own words. Alternatives must use basic words only. Explanations in very easy Korean.` },
-  b1: { ko: "초보", rate: 0.9, maxIssues: 2,
+  b1: { ko: "초보", silence: 3.5, rate: 0.9, maxIssues: 2,
     partner: `The learner is a BEGINNER. Use simple, common everyday words and short sentences (1-2 sentences, under 12 words each). Ask one clear question at a time. Avoid idioms and slang; use only very common phrasal verbs. Speak slowly and clearly. If they get stuck, offer a simple example of what they could say.`,
     coach: `The learner is a BEGINNER (elementary). Point out at most the 2 most useful problems; skip tiny slips that don't affect meaning. Keep "natural" simple: easy words a beginner can actually say. Alternatives should be simple, high-frequency expressions.` },
-  i: { ko: "중급", rate: 1.0, maxIssues: 3,
+  i: { ko: "중급", silence: 2.5, rate: 1.0, maxIssues: 3,
     partner: `The learner is INTERMEDIATE. Use natural everyday English with common phrasal verbs; 1-3 short sentences.`,
     coach: `The learner is INTERMEDIATE. Point out real grammar, word-choice and naturalness problems.` },
-  a: { ko: "고급", rate: 1.12, maxIssues: 3,
+  a: { ko: "고급", silence: 2.5, rate: 1.12, maxIssues: 3,
     partner: `The learner is ADVANCED. Talk at native pace with idioms, phrasal verbs, humor and opinions; ask open, deeper follow-up questions; push them to explain, compare and give reasons. 1-3 sentences.`,
     coach: `The learner is ADVANCED. Besides errors, flag phrasing that is correct but sounds textbook, stiff or non-native, and suggest more idiomatic, native-like options (phrasal verbs, collocations, natural fillers). "verdict" good only if it truly sounds native.` },
 };
-const DEF = { level: "b1", persona: "coworker", voice: "buttery", rate: 0.9, silence: 2.5, recast: true, auto: true };
+const DEF = { correct: "direct", silence: 3.5, level: "b1", persona: "coworker", voice: "buttery", rate: 0.9, silence: 2.5, recast: true, auto: true };
 let set = { ...DEF };
-try { const saved = JSON.parse(localStorage.getItem("talkline.settings") || "{}"); Object.assign(set, saved); if (!saved.level) set.rate = LEVELS[set.level].rate; } catch {}
+try { const saved = JSON.parse(localStorage.getItem("talkline.settings") || "{}"); Object.assign(set, saved); if (!saved.level) { set.rate = LEVELS[set.level].rate; set.silence = LEVELS[set.level].silence; } } catch {}
 function saveSet() { try { localStorage.setItem("talkline.settings", JSON.stringify(set)); } catch {} }
 
 const PERSONAS = {
@@ -317,11 +334,36 @@ const PERSONAS = {
 
 /* ---------- state ---------- */
 const S = { phase: "idle", turns: [], start: 0, timerId: 0, capturing: false, finishing: false, buf: "", partial: "", silTimer: 0,
-  lang: "en", focus: null, typing: false, callId: null, micLive: false, browserVoice: false, wake: null, lastPartner: "" };
+  segs: [], skipFinals: 0, partnerEndAt: 0, replyCtl: null, review: null, lang: "en", focus: null, typing: false, callId: null, micLive: false, browserVoice: false, wake: null, lastPartner: "" };
 const handsFree = () => set.auto && !!D;
 const words = (s) => String(s || "").toLowerCase().replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean);
+/* Speech is kept as segments: each phrase starts as a live guess and is later settled.
+   A pause can settle a phrase late, so a guess is never thrown away until its settled text arrives. */
+function resetSegs() { S.segs = []; S.skipFinals = 0; }
+function curText() { return (S.segs || []).map((x) => x.text.trim()).filter(Boolean).join(" ").replace(/\s+/g, " ").trim(); }
+function onSpeech(text, isFinal) {
+  if (!S.capturing) return;
+  if (isFinal && S.skipFinals > 0) { S.skipFinals--; return; } // settled text of words already sent
+  if (isEcho(text)) return;
+  const segs = S.segs || (S.segs = []);
+  if (isFinal) {
+    const t = text.trim(); if (!t) return;
+    const open = segs.find((x) => !x.final);
+    if (open) { open.text = t; open.final = true; open.closed = true; } else segs.push({ text: t, final: true, closed: true });
+  } else if (!text.trim()) {
+    const last = segs[segs.length - 1]; if (last && !last.final) last.closed = true; // phrase settling: keep the guess
+  } else {
+    const last = segs[segs.length - 1];
+    // a guess that no longer starts like the previous one is a new phrase: keep the old guess as its own segment
+    const sameStart = last && words(last.text)[0] === words(text)[0];
+    if (last && !last.final && !last.closed && (sameStart || words(last.text).length < 3)) last.text = text; else segs.push({ text, final: false, closed: false });
+  }
+  if (["thinking", "processing"].includes(S.phase) && handsFree()) { resumeTurn(); return; }
+  renderLive(); armSilence();
+}
 function isEcho(text) {
-  // drop dictation of the partner's own voice coming back through the speaker
+  // drop dictation of the partner's own voice coming back through the speaker (only right after the partner spoke)
+  if (Date.now() - (S.partnerEndAt || 0) > 1800) return false;
   const w = words(text); if (w.length < 2 || !S.lastPartner) return false;
   const p = new Set(words(S.lastPartner)); const hit = w.filter((x) => p.has(x)).length;
   return hit / w.length >= 0.8 && w.length <= p.size + 2;
@@ -375,8 +417,8 @@ async function initCaps() {
   if (U && DB) { try { uid = await U.id(); } catch { uid = null; } }
   if (DB && uid) subscribeDb(); else { loadLocal(); $("#saveState").textContent = "이 브라우저에만 저장돼요"; }
   if (D) {
-    D.onFinal(({ text }) => { if (!S.capturing || isEcho(text)) return; S.buf += text; S.partial = ""; renderLive(); armSilence(); });
-    D.onPartial(({ text }) => { if (!S.capturing || isEcho(text)) return; S.partial = text; renderLive(); armSilence(); });
+    D.onFinal(({ text }) => onSpeech(text, true));
+    D.onPartial(({ text }) => onSpeech(text, false));
     D.onState(({ state, reason }) => {
       if (state === "listening") S.micLive = true;
       if (state === "idle") {
@@ -385,7 +427,7 @@ async function initCaps() {
         if (reason === "unavailable" && S.lang) { S.lang = undefined; }
         if (S.capturing && !S.finishing) {
           S.capturing = false;
-          if ((S.buf + S.partial).trim()) finishTurn(true); else if (S.phase === "listening") setPhase("yourturn");
+          if (curText()) finishTurn(true); else if (S.phase === "listening") setPhase("yourturn");
         }
         if (S.phase !== "idle" && reason !== "stopped" && D) {
           toast(reason === "hidden" ? "화면을 벗어나서 마이크가 꺼졌어요. 마이크 버튼을 한 번 눌러 다시 켜주세요." : "마이크가 꺼졌어요. 마이크 버튼을 한 번 눌러 다시 켜주세요.", 6000);
@@ -428,7 +470,7 @@ function renderControls() {
 }
 function renderLive() {
   const l = $("#live"); l.textContent = "";
-  const b = S.buf.trim(), p = S.partial.trim();
+  const segs = S.segs || []; const b = segs.filter((x) => x.final).map((x) => x.text.trim()).join(" "), p = segs.filter((x) => !x.final).map((x) => x.text.trim()).join(" ");
   if (!b && !p) { l.className = "live empty"; l.textContent = S.phase === "listening" ? "듣고 있어요… 영어로 말해보세요." : "마이크 버튼을 누르고 영어로 말해보세요."; return; }
   l.className = "live"; l.append(document.createTextNode(b + (b && p ? " " : ""))); if (p) l.append(h("span", "p", p));
 }
@@ -438,7 +480,7 @@ function lv() { return LEVELS[set.level] || LEVELS.b1; }
 function applyPersona() { const p = PERSONAS[set.persona]; $("#pName").textContent = p.name; $("#avatar").textContent = p.name[0]; $("#pDesc").textContent = p.desc.replace("자유주제", lv().ko + " · 자유주제"); }
 function setLevel(k, fromUser) {
   if (!LEVELS[k]) return; set.level = k;
-  if (fromUser) { set.rate = LEVELS[k].rate; const r = document.getElementById("sRate"); if (r) r.value = set.rate; const o = document.getElementById("rateOut"); if (o) o.textContent = set.rate.toFixed(2).replace(/0$/, "") + "×"; try { T && T.setRate && T.setRate(set.rate); } catch {} }
+  if (fromUser) { set.silence = LEVELS[k].silence; const ss = document.getElementById("sSilence"); if (ss) ss.value = String(set.silence); set.rate = LEVELS[k].rate; const r = document.getElementById("sRate"); if (r) r.value = set.rate; const o = document.getElementById("rateOut"); if (o) o.textContent = set.rate.toFixed(2).replace(/0$/, "") + "×"; try { T && T.setRate && T.setRate(set.rate); } catch {} }
   saveSet(); const sl = document.getElementById("sLevel"); if (sl) sl.value = k; renderLevels(); applyPersona();
 }
 function renderLevels() {
@@ -447,9 +489,18 @@ function renderLevels() {
 }
 function renderFocus() {
   const b = $("#focusBox"); b.textContent = "";
-  if (!S.focus) { b.hidden = true; return; }
-  b.hidden = false; const pill = h("div", "focus-pill"); pill.append(h("span", null, "집중 연습: " + S.focus.label));
-  const x = h("button", null, "해제"); x.addEventListener("click", () => { S.focus = null; renderFocus(); }); pill.append(x); b.append(pill);
+  const r = S.phase !== "idle" ? S.review : null;
+  if (!S.focus && !(r && (r.mistakes.length || r.phrases.length))) { b.hidden = true; return; }
+  b.hidden = false;
+  if (S.focus) { const pill = h("div", "focus-pill"); pill.append(h("span", null, "집중 연습: " + S.focus.label));
+    const x = h("button", null, "해제"); x.addEventListener("click", () => { S.focus = null; renderFocus(); }); pill.append(x); b.append(pill); }
+  if (r && (r.mistakes.length || r.phrases.length)) {
+    const d = h("div", "review"); d.append(h("div", "lbl", "오늘의 복습 · 상대가 이 표현을 쓸 기회를 만들어줘요"));
+    const c = h("div", "chips");
+    r.mistakes.forEach((m) => c.append(h("span", "chip", `${((m.examples || [])[0] || {}).right || m.right} · ${m.label}`)));
+    r.phrases.forEach((p) => c.append(h("span", "chip", `"${p.phrase}" 말고 → ${(p.options || [])[0] || ""}`)));
+    d.append(c); b.append(d);
+  }
 }
 
 /* ---------- speech out ---------- */
@@ -476,10 +527,17 @@ function stopSpeaking() { try { T && T.active() && T.stop().catch(() => {}); } c
 function playLine(text) { if (S.phase === "listening") return; speak(text); }
 
 /* ---------- speech in ---------- */
-function armSilence() { clearTimeout(S.silTimer); const sec = set.silence > 0 ? set.silence : handsFree() ? 2.5 : 0; if (sec && (S.buf + S.partial).trim()) S.silTimer = setTimeout(() => finishTurn(false), sec * 1000); }
+function armSilence() {
+  clearTimeout(S.silTimer); const sec = set.silence > 0 ? set.silence : handsFree() ? 3 : 0;
+  const bar = $("#silBar"); bar.style.animation = "none"; bar.hidden = true;
+  if (sec && curText() && S.phase === "listening") {
+    S.silTimer = setTimeout(() => finishTurn(false), sec * 1000);
+    void bar.offsetWidth; bar.hidden = false; bar.style.animation = `fillbar ${sec}s linear forwards`;
+  }
+}
 function startMic(auto, keepPhase) {
   if (!D) { showTyping(true); return; }
-  if (!keepPhase) { stopSpeaking(); S.buf = ""; S.partial = ""; S.capturing = true; S.finishing = false; setPhase("listening"); renderLive(); }
+  if (!keepPhase) { stopSpeaking(); resetSegs(); S.capturing = true; S.finishing = false; setPhase("listening"); renderLive(); }
   D.start(S.lang ? { language: S.lang } : undefined).catch((e) => {
     S.capturing = false;
     const code = e && e.code;
@@ -496,15 +554,17 @@ async function finishTurn(alreadyIdle) {
   S.finishing = true; setPhase("processing");
   if (handsFree() && S.micLive) await new Promise((r) => setTimeout(r, 350)); // let the last words settle; mic stays open
   else if (!alreadyIdle && D && D.active()) { try { await D.stop(); } catch {} }
-  S.capturing = false;
-  const text = (S.buf.trim() || S.partial.trim()).replace(/\s+/g, " ");
-  S.buf = ""; S.partial = ""; S.finishing = false; renderLive();
-  if (!text) { setPhase("yourturn"); return; }
+  const text = curText(); const unsettled = (S.segs || []).filter((x) => !x.final).length;
+  resetSegs(); S.skipFinals = unsettled; S.finishing = false; $("#silBar").hidden = true;
+  // hands-free: keep listening while the partner thinks, so words after a pause join this turn
+  S.capturing = handsFree() && S.micLive;
+  renderLive();
+  if (!text) { setPhase(handsFree() ? "listening" : "yourturn"); S.capturing = handsFree(); return; }
   userSaid(text);
 }
 function onMicPress() {
   if (S.phase === "idle") return;
-  if (S.phase === "listening" && (S.buf + S.partial).trim()) { finishTurn(false); return; }
+  if (S.phase === "listening" && curText()) { finishTurn(false); return; }
   if (handsFree()) {
     if (!S.micLive && !D.active()) startMic(false, S.phase !== "yourturn" && S.phase !== "listening");
     if (S.phase === "speaking") { stopSpeaking(); openTurn(); }
@@ -516,14 +576,34 @@ function onMicPress() {
 }
 function openTurn() {
   // hands-free: the mic is already open; start taking the learner's words after a short echo guard
-  S.buf = ""; S.partial = ""; S.finishing = false; S.capturing = false; setPhase("listening"); renderLive();
+  resetSegs(); S.finishing = false; S.capturing = false; setPhase("listening"); renderLive();
   const myPhase = S.callId;
-  setTimeout(() => { if (S.callId === myPhase && S.phase === "listening") { S.buf = ""; S.partial = ""; S.capturing = true; renderLive(); } }, 600);
+  setTimeout(() => { if (S.callId === myPhase && S.phase === "listening") { resetSegs(); S.capturing = true; renderLive(); } }, 600);
 }
 
 /* ---------- prompts ---------- */
 function topMistakes(n = 8) { return [...store.mistakes.values()].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, n); }
 function topPhrases(n = 8) { return [...store.phrases.values()].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, n); }
+/* Review: recurring mistakes and overused phrases come back in later calls until they stick. */
+const MASTER_AT = 3;
+function pickReview() {
+  const ms = [...store.mistakes.values()].filter((m) => !m.mastered && (m.count || 0) >= 1)
+    .sort((a, b) => ((b.count || 0) - (b.streak || 0)) - ((a.count || 0) - (a.streak || 0)) || String(b.lastSeen).localeCompare(String(a.lastSeen))).slice(0, 2);
+  const ps = [...store.phrases.values()].filter((p) => (p.count || 0) >= 2 && (p.tried || 0) < MASTER_AT)
+    .sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 2);
+  return { mistakes: ms, phrases: ps };
+}
+function mistakeLine(m) { const ex = (m.examples || [])[0] || {}; return `${m.label} [${m.key}]: they say "${ex.wrong || "?"}" but should say "${ex.right || m.right || "?"}" (made ${m.count}x)`; }
+function reviewPrompt() {
+  let s = "";
+  const known = topMistakes(6).filter((m) => !m.mastered && (m.count || 0) >= 2);
+  if (known.length) s += `\n- The learner keeps making these mistakes in past calls:\n${known.map((m) => "  * " + mistakeLine(m)).join("\n")}\n  If they make one of these AGAIN, remind them clearly but kindly, e.g. 'Remember, we say "went" for the past, right?' and let them try again.`;
+  const r = S.review;
+  if (r && r.mistakes.length) s += `\n- TODAY'S REVIEW: within the first few turns, naturally create situations where they must use the correct form of: ${r.mistakes.map((m) => `"${((m.examples || [])[0] || {}).right || m.right}" (${m.label})`).join("; ")}. Example: for past tense, ask what they did last weekend.`;
+  const over = topPhrases(6).filter((p) => (p.count || 0) >= 2 && (p.tried || 0) < MASTER_AT);
+  if (over.length) s += `\n- They overuse these basic phrases: ${over.map((p) => `"${p.phrase}" (try: ${(p.options || []).slice(0, 3).map((o) => `"${o}"`).join(", ")})`).join("; ")}. When they use one, after your reply add a short tip like 'By the way, you could also say "really nice" there.' Not every time; about every other time it shows up.`;
+  return s;
+}
 function partnerSystem() {
   const p = PERSONAS[set.persona];
   let s = `You are ${p.who}. You're on a PHONE CALL with a Korean professional who is moving abroad next year on an expat assignment and wants to practice real spoken English.
@@ -535,7 +615,13 @@ Rules:
 - Never explain grammar or say you are an AI or a tutor.
 - If they use Korean or seem stuck, gently offer a simple English way to say it and continue.
 - Output ONLY the words you say.`;
-  if (set.recast) s += `\n- When their last line had a clear mistake, sometimes (not every turn) echo the correct version naturally, like a native friend would ("Oh, you went hiking last weekend? Nice!"). Keep it casual, never "you should say".`;
+  const mode = set.correct || (set.recast === false ? "off" : "direct");
+  if (mode === "direct") s += `
+- You are also their friendly speaking coach. If their LAST line had a real mistake or sounded unnatural, START your reply with ONE quick spoken correction, then carry on chatting. Pattern: 'Oh, you mean, "<the natural way to say their whole idea>"?' and, when it helps, 'In that case, it's more natural to say "<better phrase>".' For clear errors add 'Try saying it!' and wait for them.
+- If their last line was a retry of your suggestion: if it's right, say something like "Perfect!" and continue the chat; if still off, give the short version once more.
+- Correct only ONE thing per turn, the most useful one. Keep the correction to one or two short sentences, matched to their level. If their line was fine, don't correct; just chat.`;
+  else if (mode === "recast") s += `\n- When their last line had a clear mistake, sometimes (not every turn) echo the correct version naturally, like a native friend would ("Oh, you went hiking last weekend? Nice!"). Keep it casual, never "you should say".`;
+  if (mode !== "off") s += reviewPrompt();
   if (S.focus) s += `\n- Without mentioning it, steer the chat so they naturally need to use this pattern: ${S.focus.label} (e.g. "${S.focus.right || ""}").`;
   return s;
 }
@@ -548,6 +634,11 @@ function buildMessages() {
     if (last.role === role && msgs.length > 1) last.content += "\n" + t.text; else msgs.push({ role, content: t.text });
   }
   return msgs;
+}
+function reviewKeys() {
+  const ms = topMistakes(12).filter((m) => !m.mastered).map((m) => `mistake ${m.key}: ${m.label}, correct form like "${((m.examples || [])[0] || {}).right || m.right || ""}"`);
+  const ps = topPhrases(10).filter((p) => (p.tried || 0) < MASTER_AT).map((p) => `phrase ${p.key}: instead of "${p.phrase}" use ${(p.options || []).slice(0, 4).map((o) => `"${o}"`).join(", ")}`);
+  return [...ms, ...ps].join("\n") || "(none yet)";
 }
 function feedbackPrompt(userText, prevPartner) {
   const known = topMistakes(12).map((m) => `${m.key}: ${m.label} (x${m.count})`).join("\n") || "(none yet)";
@@ -565,8 +656,11 @@ ${known}
 Expressions the learner tends to overuse (reuse key if same):
 ${over}
 
+Review targets for this learner (patterns they are practicing; report the ones they used CORRECTLY in this line, i.e. the situation needed it and they got it right):
+${reviewKeys()}
+
 Reply with only JSON:
-{"verdict":"good|minor|fix","natural":"how a native speaker would naturally say the learner's whole message in this context (keep their meaning)","issues":[{"wrong":"exact snippet they said","right":"corrected snippet","type":"tense|article|preposition|word choice|naturalness|grammar|konglish|other","why":"한국어로 한 문장 설명","key":"stable_snake_case_pattern_id","label":"짧은 한국어 패턴 이름 (예: 과거시제 빠뜨림)"}],"alternatives":[{"phrase":"a basic or repetitive phrase they used","key":"normalized_phrase_snake_case","options":["natural alternative 1","alternative 2","alternative 3"],"note":"한국어로 뉘앙스 차이 한 문장"}],"praise":"잘한 점이 있으면 한국어 한 문장, 없으면 빈 문자열"}
+{"used_correctly":["keys of review mistake patterns they got right in this line"],"used_alternatives":["keys of overused phrases where they used one of the better alternatives instead"],"verdict":"good|minor|fix","natural":"how a native speaker would naturally say the learner's whole message in this context (keep their meaning)","issues":[{"wrong":"exact snippet they said","right":"corrected snippet","type":"tense|article|preposition|word choice|naturalness|grammar|konglish|other","why":"한국어로 한 문장 설명","key":"stable_snake_case_pattern_id","label":"짧은 한국어 패턴 이름 (예: 과거시제 빠뜨림)"}],"alternatives":[{"phrase":"a basic or repetitive phrase they used","key":"normalized_phrase_snake_case","options":["natural alternative 1","alternative 2","alternative 3"],"note":"한국어로 뉘앙스 차이 한 문장"}],"praise":"잘한 점이 있으면 한국어 한 문장, 없으면 빈 문자열"}
 Limits: at most ${lv().maxIssues} issue(s) (only real ones; none if it was fine), at most 2 alternatives (pick phrases like "I think", "very good", "so", "it's okay", "I want to" or anything from the overused list when they appear). Empty arrays are fine. verdict "good" = natural already.`;
 }
 
@@ -577,7 +671,8 @@ function newCall() {
   S.turns = []; S.callId = String(Date.now()); S.start = Date.now(); clearInterval(S.timerId); S.timerId = setInterval(tick, 1000); tick();
   $("#idleBox").hidden = true; $("#liveBox").hidden = false; $("#summaryBox").hidden = true; $("#setBox").open = false;
   $("#log").textContent = ""; $("#logTitle").textContent = "이번 통화"; $("#logCount").textContent = "";
-  showTyping(!D); setPhase("ringing"); keepAwake(true);
+  S.review = pickReview();
+  showTyping(!D); setPhase("ringing"); keepAwake(true); renderFocus();
   if (handsFree()) startMic(false, true); // opened from this click, held for the whole call
   const p = PERSONAS[set.persona];
   const opener = p.open[Math.floor(Math.random() * p.open.length)];
@@ -588,24 +683,35 @@ async function partnerSays(text) {
   const t = { role: "partner", text }; S.turns.push(t); addBubble(t); S.lastPartner = text;
   S.capturing = false; setPhase("speaking");
   await speak(text);
+  S.partnerEndAt = Date.now();
   if (S.phase !== "speaking") return;
   if (handsFree() && (S.micLive || D.active())) { openTurn(); return; }
   setPhase("yourturn");
   if (handsFree() && !S.typing) startMic(true);
 }
+function resumeTurn() {
+  const last = S.turns[S.turns.length - 1];
+  if (!last || last.role !== "user") { renderLive(); armSilence(); return; }
+  try { S.replyCtl && S.replyCtl.abort(); } catch {}
+  S.turns.pop(); last.dead = true; last.msgEl && last.msgEl.remove();
+  S.segs.unshift({ text: last.text, final: true, closed: true });
+  setPhase("listening"); renderLive(); armSilence();
+}
 async function userSaid(text) {
   const prev = [...S.turns].reverse().find((t) => t.role === "partner");
   $("#hintBox").hidden = true;
   const t = { role: "user", text, fb: null }; S.turns.push(t); addBubble(t);
-  getFeedback(t, prev ? prev.text : "");
   setPhase("thinking");
+  const ctl = new AbortController(); S.replyCtl = ctl;
+  // give a moment for words after a short pause before spending a correction call
+  setTimeout(() => { if (!t.dead) getFeedback(t, prev ? prev.text : ""); }, 900);
   try {
-    const r = await AI(buildMessages(), { modelTier: "quick", cache: false });
-    if (S.phase === "idle") return;
+    const r = await AI(buildMessages(), { modelTier: "quick", cache: false, signal: ctl.signal });
+    if (S.phase === "idle" || t.dead) return;
     const reply = String(r.text || "").replace(/^\s*\w+:\s*/, "").replace(/[*_#>`]/g, "").trim() || "Sorry, could you say that again?";
     partnerSays(reply);
   } catch (e) {
-    if (S.phase === "idle") return;
+    if (S.phase === "idle" || t.dead) return;
     const code = e && e.code;
     toast(code === "rate_limited" ? "잠시 사용량이 많아요. 조금 뒤 다시 말해보세요." : code === "not_granted" ? "AI 사용 허락이 필요해요. Permissions 메뉴에서 켜주세요." : "상대가 대답하지 못했어요. 다시 말해보세요.", 5000);
     setPhase("yourturn");
@@ -615,6 +721,7 @@ async function getFeedback(turn, prevPartner) {
   const slip = turn.slipEl;
   try {
     const fb = await AI.json(feedbackPrompt(turn.text, prevPartner), { modelTier: "default", cache: false });
+    if (turn.dead) return;
     turn.fb = normalizeFb(fb); renderSlip(turn); recordFb(turn);
   } catch (e) {
     if (slip) { slip.textContent = ""; slip.append(document.createTextNode("교정을 받지 못했어요. ")); const b = h("button", "btn", "다시 시도"); b.addEventListener("click", () => { slip.className = "slip pending"; slip.textContent = "교정 중…"; getFeedback(turn, prevPartner); }); slip.append(b); }
@@ -626,6 +733,8 @@ function normalizeFb(fb) {
   return {
     verdict: ["good", "minor", "fix"].includes(fb.verdict) ? fb.verdict : "minor",
     natural: str(fb.natural), praise: str(fb.praise),
+    usedCorrectly: (Array.isArray(fb.used_correctly) ? fb.used_correctly : []).map((k) => slug(k)).filter((k) => store.mistakes.has(k)),
+    usedAlternatives: (Array.isArray(fb.used_alternatives) ? fb.used_alternatives : []).map((k) => slug(k)).filter((k) => store.phrases.has(k)),
     issues: (Array.isArray(fb.issues) ? fb.issues : []).slice(0, lv().maxIssues).filter((i) => i && i.right).map((i) => ({ wrong: str(i.wrong), right: str(i.right), type: str(i.type), why: str(i.why), key: slug(i.key || i.label || i.right), label: str(i.label) || str(i.type) || "표현" })),
     alternatives: (Array.isArray(fb.alternatives) ? fb.alternatives : []).slice(0, 2).filter((a) => a && a.phrase && Array.isArray(a.options)).map((a) => ({ phrase: str(a.phrase), key: slug(a.key || a.phrase), options: a.options.filter((o) => typeof o === "string").slice(0, 4), note: str(a.note) })),
   };
@@ -636,13 +745,24 @@ function recordFb(turn) {
     const old = store.mistakes.get(i.key);
     const ex = { wrong: i.wrong, right: i.right, why: i.why, said: turn.text.slice(0, 300), at: now };
     turn.repeat = turn.repeat || {}; turn.repeat[i.key] = old ? (old.count || 0) + 1 : 1;
-    put("mistakes", i.key, { key: i.key, label: old?.label || i.label, type: i.type || old?.type || "", count: (old?.count || 0) + 1, lastSeen: now, firstSeen: old?.firstSeen || now,
-      right: i.right, why: i.why, examples: [ex, ...((old?.examples) || [])].slice(0, 6) });
+    put("mistakes", i.key, { ...(old || {}), key: i.key, label: old?.label || i.label, type: i.type || old?.type || "", count: (old?.count || 0) + 1, lastSeen: now, firstSeen: old?.firstSeen || now,
+      right: i.right, why: i.why, examples: [ex, ...((old?.examples) || [])].slice(0, 6), streak: 0, mastered: false });
+  }
+  const missed = new Set(turn.fb.issues.map((i) => i.key)); turn.gotRight = [];
+  for (const k of turn.fb.usedCorrectly) {
+    if (missed.has(k)) continue; const m = store.mistakes.get(k); if (!m) continue;
+    const streak = (m.streak || 0) + 1; turn.gotRight.push({ label: m.label, streak, mastered: streak >= MASTER_AT });
+    put("mistakes", k, { ...m, streak, fixedTotal: (m.fixedTotal || 0) + 1, lastFixed: now, mastered: streak >= MASTER_AT });
+  }
+  turn.triedAlt = [];
+  for (const k of turn.fb.usedAlternatives) {
+    const p = store.phrases.get(k); if (!p) continue; const tried = (p.tried || 0) + 1;
+    turn.triedAlt.push({ phrase: p.phrase, tried }); put("phrases", k, { ...p, tried, lastTried: now });
   }
   for (const a of turn.fb.alternatives) {
     const old = store.phrases.get(a.key);
     const opts = [...new Set([...(a.options || []), ...((old?.options) || [])])].slice(0, 8);
-    put("phrases", a.key, { key: a.key, phrase: old?.phrase || a.phrase, options: opts, note: a.note || old?.note || "", count: (old?.count || 0) + 1, lastSeen: now });
+    put("phrases", a.key, { ...(old || {}), key: a.key, phrase: old?.phrase || a.phrase, options: opts, note: a.note || old?.note || "", count: (old?.count || 0) + 1, lastSeen: now });
   }
   renderSlip(turn);
 }
@@ -661,7 +781,7 @@ Reply with only JSON: {"meaning":"partner's line in natural Korean","answers":[{
 async function hangUp() {
   if (S.phase === "idle") return;
   clearTimeout(S.silTimer); S.capturing = false; S.finishing = false;
-  setPhase("idle");
+  setPhase("idle"); renderFocus();
   try { D && D.active() && D.stop(); } catch {}
   stopSpeaking(); clearInterval(S.timerId); keepAwake(false);
   const dur = Math.round((Date.now() - S.start) / 1000);
@@ -705,7 +825,7 @@ function addBubble(t) {
   const b = h("div", "bub", t.text); if (t.role !== "user") b.append(sayBtn(t.text));
   m.append(b);
   if (t.role === "user") { const slip = h("div", "slip pending", "교정 중…"); t.slipEl = slip; m.append(slip); }
-  log.append(m); $("#logCount").textContent = S.turns.filter((x) => x.role === "user").length + "번 말함";
+  t.msgEl = m; log.append(m); $("#logCount").textContent = S.turns.filter((x) => x.role === "user").length + "번 말함";
   m.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 function renderSlip(t) {
@@ -725,6 +845,8 @@ function renderSlip(t) {
     const c = h("div", "chips"); a.options.forEach((o) => { const b = h("button", "chip", o); b.addEventListener("click", () => playLine(o)); c.append(b); }); d.append(c);
     if (a.note) d.append(h("div", "why", a.note)); s.append(d);
   }
+  for (const g of (t.gotRight || [])) s.append(h("div", "praise", g.mastered ? `복습 성공 · "${g.label}" 익히기 완료!` : `복습 성공 · "${g.label}" 맞게 썼어요 (${g.streak}/${MASTER_AT})`));
+  for (const a of (t.triedAlt || [])) s.append(h("div", "praise", `"${a.phrase}" 대신 새 표현을 썼어요 (${Math.min(a.tried, MASTER_AT)}/${MASTER_AT})`));
   if (fb.praise) s.append(h("div", "praise", fb.praise));
 }
 function renderExample() {
@@ -738,21 +860,24 @@ function renderExample() {
     const d = h("div", "iss"); const row = h("div"); row.append(h("span", "w", w), document.createTextNode(" → "), h("span", "r", r)); d.append(row, h("div", "why", why)); slip.append(d); });
   const alt = h("div", "alt"); alt.append(h("div", "lbl", '"very good" 대신')); const c = h("div", "chips"); ["really nice", "so much fun", "a great time"].forEach((o) => c.append(h("span", "chip", o))); alt.append(c, h("div", "why", "날씨·경험에는 nice/fun이 더 자연스러워요.")); slip.append(alt);
   me.append(slip); log.append(me);
-  const them2 = h("div", "msg them"); them2.append(h("div", "bub", "Oh, you went hiking last weekend? Nice! Where'd you go?")); log.append(them2);
+  const them2 = h("div", "msg them"); them2.append(h("div", "bub", "Oh, you mean, \"I went hiking with my family last weekend\"? We say \"went\" for the past. Try saying it!")); log.append(them2);
 }
 
 /* ---------- notes rendering ---------- */
 function fmtDate(iso) { try { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; } catch { return ""; } }
 function confirmDel(btn, fn) { if (btn.dataset.armed) { fn(); return; } btn.dataset.armed = "1"; btn.textContent = "정말 삭제"; setTimeout(() => { delete btn.dataset.armed; btn.textContent = "삭제"; }, 3000); }
 function renderMistakes() {
-  const box = $("#mistList"); box.textContent = ""; const list = topMistakes(500);
+  const box = $("#mistList"); box.textContent = ""; const list = topMistakes(500).sort((a, b) => (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0));
   if (!list.length) { box.append(h("div", "empty-state", "아직 저장된 실수가 없어요. 통화하면서 교정받은 패턴이 여기에 쌓여요.")); return; }
   for (const m of list) {
     const c = h("div", "card"); const hd = h("div", "card-h"); hd.append(h("h3", null, m.label || m.key), h("span", "count" + ((m.count || 0) >= 3 ? " hot" : ""), "×" + (m.count || 1))); c.append(hd);
     const ex = (m.examples || [])[0];
     if (ex) { const d = h("div", "iss"); const row = h("div"); if (ex.wrong) row.append(h("span", "w", ex.wrong), document.createTextNode(" → ")); row.append(h("span", "r", ex.right || m.right || "")); d.append(row); if (ex.why) d.append(h("div", "why", ex.why)); c.append(d); }
     if ((m.examples || []).length > 1) { const det = h("details"); det.append(h("summary", "meta", `예전 사례 ${m.examples.length - 1}개`)); m.examples.slice(1).forEach((e) => { const d = h("div", "iss"); const row = h("div"); if (e.wrong) row.append(h("span", "w", e.wrong), document.createTextNode(" → ")); row.append(h("span", "r", e.right || "")); d.append(row); d.style.marginTop = "6px"; det.append(d); }); c.append(det); }
-    c.append(h("div", "meta", `마지막: ${fmtDate(m.lastSeen)}`));
+    const pr = h("div", "prog"); for (let k = 0; k < MASTER_AT; k++) pr.append(h("i", k < Math.min(m.streak || 0, MASTER_AT) ? "on" : ""));
+    pr.append(document.createTextNode(m.mastered ? " 익히기 완료 · 다시 틀리면 복습 목록으로 돌아와요" : ` 연속으로 맞게 쓰기 ${Math.min(m.streak || 0, MASTER_AT)}/${MASTER_AT}`)); c.append(pr);
+    if (m.mastered) c.classList.add("mastered");
+    c.append(h("div", "meta", `마지막 실수: ${fmtDate(m.lastSeen)}${m.lastFixed ? " · 마지막으로 맞게 씀: " + fmtDate(m.lastFixed) : ""}`));
     const act = h("div", "card-actions");
     const go = h("button", "btn pri", "집중 연습 통화"); go.addEventListener("click", () => { S.focus = { key: m.key, label: m.label || m.key, right: (ex && ex.right) || m.right || "" }; renderFocus(); switchTab("call"); if (S.phase === "idle") toast("상대가 이 표현을 쓸 상황을 만들어줄 거예요. 전화를 걸어보세요."); });
     const dl = h("button", "btn del", "삭제"); dl.addEventListener("click", () => confirmDel(dl, () => del("mistakes", m.key)));
@@ -766,6 +891,8 @@ function renderPhrases() {
     const c = h("div", "card"); const hd = h("div", "card-h"); hd.append(h("h3", null, `"${p.phrase}"`), h("span", "count" + ((p.count || 0) >= 3 ? " hot" : ""), "×" + (p.count || 1))); c.append(hd);
     const ch = h("div", "chips"); (p.options || []).forEach((o) => { const b = h("button", "chip", o); b.addEventListener("click", () => playLine(o)); ch.append(b); }); c.append(ch);
     if (p.note) c.append(h("div", "meta", p.note));
+    const pr = h("div", "prog"); for (let k = 0; k < MASTER_AT; k++) pr.append(h("i", k < Math.min(p.tried || 0, MASTER_AT) ? "on" : ""));
+    pr.append(document.createTextNode((p.tried || 0) >= MASTER_AT ? " 새 표현이 입에 붙었어요" : ` 대화에서 새 표현 써보기 ${Math.min(p.tried || 0, MASTER_AT)}/${MASTER_AT}`)); c.append(pr);
     const act = h("div", "card-actions"); const dl = h("button", "btn del", "삭제"); dl.addEventListener("click", () => confirmDel(dl, () => del("phrases", p.key))); act.append(dl); c.append(act);
     box.append(c);
   }
@@ -813,15 +940,15 @@ document.addEventListener("keydown", (e) => {
   if (S.phase === "idle") return; e.preventDefault(); onMicPress();
 });
 // settings
-const sP = $("#sPersona"), sV = $("#sVoice"), sR = $("#sRate"), sS = $("#sSilence"), sRc = $("#sRecast"), sA = $("#sAuto");
+const sP = $("#sPersona"), sV = $("#sVoice"), sR = $("#sRate"), sS = $("#sSilence"), sRc = $("#sCorrect"), sA = $("#sAuto");
 const sL = $("#sLevel"); sL.value = LEVELS[set.level] ? set.level : "b1"; sL.addEventListener("change", () => setLevel(sL.value, true));
-sP.value = set.persona in PERSONAS ? set.persona : "coworker"; sV.value = set.voice; sR.value = set.rate; sS.value = String(set.silence); sRc.checked = !!set.recast; sA.checked = !!set.auto;
+sP.value = set.persona in PERSONAS ? set.persona : "coworker"; sV.value = set.voice; sR.value = set.rate; sS.value = String(set.silence); sRc.value = set.correct || "direct"; sA.checked = !!set.auto;
 $("#rateOut").textContent = Number(set.rate).toFixed(2).replace(/0$/, "") + "×";
 sP.addEventListener("change", () => { set.persona = sP.value; saveSet(); applyPersona(); });
 sV.addEventListener("change", () => { set.voice = sV.value; saveSet(); });
 sR.addEventListener("input", () => { set.rate = Number(sR.value); $("#rateOut").textContent = set.rate.toFixed(2).replace(/0$/, "") + "×"; saveSet(); try { T && T.setRate && T.setRate(set.rate); } catch {} });
 sS.addEventListener("change", () => { set.silence = Number(sS.value); saveSet(); });
-sRc.addEventListener("change", () => { set.recast = sRc.checked; saveSet(); });
+sRc.addEventListener("change", () => { set.correct = sRc.value; saveSet(); });
 sA.addEventListener("change", () => { set.auto = sA.checked; saveSet(); });
 
 renderLevels(); applyPersona(); renderExample(); renderAll(); renderControls();
