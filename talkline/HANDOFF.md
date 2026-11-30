@@ -101,8 +101,8 @@ Swift용 공식 Anthropic SDK가 없으므로 `URLSession`으로 Messages API를
 - `POST https://api.anthropic.com/v1/messages`
 - 헤더: `x-api-key`, `anthropic-version: 2023-06-01`, `content-type: application/json`, `anthropic-beta: server-side-fallback-2026-07-01`
 - 본문 공통: `"model"`, `"max_tokens"`, `"system"`, `"messages"`, `"fallbacks": "default"`
-- **모델**: 기본 `claude-opus-5-5`. 설정에서 바꿀 수 있게 (예: 속도·비용 우선이면 `claude-haiku-5-5`, 중간은 `claude-sonnet-5-5`). 사용자 선택에 맡기고 임의로 낮추지 말 것
-  - Opus 5.5는 thinking 파라미터를 보내지 않는다(항상 켜짐). 깊이는 `"output_config": {"effort": ...}` 로 조절
+- **모델**: 기본 `claude-sonnet-5-5` (사용자가 정함). 설정에서 `claude-haiku-5-5`(더 빠르고 저렴) / `claude-opus-5-5`(최고 성능)로 바꿀 수 있게
+  - thinking 파라미터는 보내지 않는다(`disabled`는 400). 깊이는 `"output_config": {"effort": ...}` 로 조절
   - 상대 대답: `effort: "low"`, `max_tokens` 1024 (빠른 응답이 중요)
   - 교정/힌트/요약: `effort: "medium"`, `max_tokens` 4096
 - 응답 처리: `stop_reason` 먼저 확인(`refusal`이면 "다시 말해보세요" 처리). `content` 배열에서 `type == "text"` 블록만 모아 사용 (thinking 블록은 무시)
