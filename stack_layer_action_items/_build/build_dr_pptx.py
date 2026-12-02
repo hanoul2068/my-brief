@@ -75,7 +75,7 @@ if len(iss) > 5: set_cell(tb, 5, 2, color=BLUE)
 
 # 3 step DR 총괄 -------------------------------------------------------
 s = new_slide(T("t3", "③"), note("③"))
-r3 = grid("s3"); r3 = blankify(r3, keep_cols=(0, 1, 2, 3)) if not EX else r3
+r3 = [x for i, x in enumerate(grid("s3")) if i == 0 or x[0]]; r3 = blankify(r3, keep_cols=(0, 1, 2, 3)) if not EX else r3
 tb = table(s, LX, Inches(1.5), Inches(12.53), [0.65, 1.75, 0.65, 0.65, 0.7, 0.7, 0.85, 0.85, 0.75, 0.8, 1.75, 1.45], r3, row_h=0.46, font=10,
            aligns=["c", "l"] + ["c"] * 8 + ["c", "c"])
 for i in range(1, len(r3)):
@@ -93,6 +93,8 @@ para(t, "※ DR = 세부 defect rate 합 (%) · 판정 : Δ ≥ 0.05%p & 전주 
 # 4 총 DR 추이 ---------------------------------------------------------
 s = new_slide(T("t4", "④"), note("④"))
 c4 = grid("c4", raw=True)
+keep = [j for j, h in enumerate(c4[0]) if j == 0 or h]
+c4 = [[r[j] for j in keep] for r in c4]
 cd = CategoryChartData(); cd.categories = [str(r[0]) for r in c4[1:]]
 for j in range(1, len(c4[0])):
     cd.add_series(str(c4[0][j]), [(r[j] if isinstance(r[j], (int, float)) else None) for r in c4[1:]] if EX else [None] * (len(c4) - 1))
@@ -105,7 +107,7 @@ va.tick_labels.number_format = "0.0"; va.tick_labels.number_format_is_linked = F
 
 # 5 heat map -----------------------------------------------------------
 s = new_slide(T("t5", "⑤"), note("⑤"))
-r5 = grid("s5"); r5 = blankify(r5, keep_cols=(0, 1, 2, 3)) if not EX else r5
+r5 = [x for i, x in enumerate(grid("s5")) if i == 0 or x[0]]; r5 = blankify(r5, keep_cols=(0, 1, 2, 3)) if not EX else r5
 tb = table(s, LX, Inches(1.5), Inches(12.53), [0.7, 1.85, 0.7, 0.7] + [0.75] * 8 + [0.95], r5, row_h=0.5, font=10, aligns=["c", "l"] + ["c"] * 11)
 for i in range(1, len(r5)):
     tg, uc = num(r5[i][2]), num(r5[i][3])

@@ -10,6 +10,7 @@ def grid(k, cols=None, keep=()):
     a, b = R[k].split(":"); m1, m2 = re.match(r"([A-Z]+)(\d+)", a), re.match(r"([A-Z]+)(\d+)", b)
     cs = cols or list(range(CI(m1[1]), CI(m2[1]) + 1))
     rows = [[sv(P.cell(r, c).value) for c in cs] for r in range(int(m1[2]), int(m2[2]) + 1)]
+    if k in ("s3", "s5"): rows = [x for i, x in enumerate(rows) if i == 0 or x[0]]
     if not EX: rows = [rows[0]] + [[v if j in keep else "" for j, v in enumerate(r)] for r in rows[1:]]
     return rows
 def t(k, ph): return sv(P[R[k]].value) if EX else f"[Excel PPT_보고자료 {ph} 제목]"
