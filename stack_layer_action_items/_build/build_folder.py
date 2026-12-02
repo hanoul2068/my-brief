@@ -260,7 +260,8 @@ if len(sys.argv) > 2:
     shutil.copy(os.path.join(dsrc, P + "_Tracker_빈템플릿.xlsx"), os.path.join(root, "15_DR_Monitoring", "01_DR_Tracker_원본", "HBM4_8Hi_StackLayer_DR_Tracker_2027.xlsx"))
     for f in os.listdir(dsrc):
         if f.startswith(P):
-            shutil.copy(os.path.join(dsrc, f), os.path.join(root, "90_Template", "04_DR_빈템플릿" if "빈템플릿" in f else "03_작성예시"))
+            dst = os.path.join(root, "15_DR_Monitoring") if "사용설명서" in f else os.path.join(root, "90_Template", "04_DR_빈템플릿" if "빈템플릿" in f else "03_작성예시")
+            shutil.copy(os.path.join(dsrc, f), dst)
     with zipfile.ZipFile(zout, "w", zipfile.ZIP_DEFLATED) as z:
         for d, dirs, files in os.walk(tmp):
             rel = os.path.relpath(d, tmp)

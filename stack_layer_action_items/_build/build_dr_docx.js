@@ -1,12 +1,12 @@
-// usage: node build_dr_docx.js <data.json> <weekly|rca> <example|blank> <out.docx>
+// usage: node build_dr_docx.js <data.json> <weekly|rca> <example|blank> <out.docx> [excel_blocks.json (weekly)]
 const fs = require("fs");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType,
-        BorderStyle, LevelFormat, HeadingLevel, Header, Footer, PageNumber, VerticalAlign } = require("docx");
+        BorderStyle, LevelFormat, PageOrientation, HeadingLevel, Header, Footer, PageNumber, VerticalAlign } = require("docx");
 const [,, dataPath, kind, mode, out] = process.argv;
 const D = JSON.parse(fs.readFileSync(dataPath, "utf-8"));
 const EX = mode === "example";
 const FONT = "맑은 고딕", NAVY = "0C447C", BLUE = "185FA5", GRAY = "5F5E5A", RED = "C00000", GREEN = "1E7B34";
-const CW = 9638; // A4 width 11906 - margins 2*1134
+const CW = kind === "weekly" ? 14570 : 9638; // A4 (weekly = landscape)
 const f2 = v => (v === null || v === undefined || v === "") ? "" : Number(v).toFixed(2);
 const sd = v => (v >= 0 ? "+" : "") + Number(v).toFixed(2);
 const W = EX ? `W${String(D.week).padStart(2, "0")}` : "WOO";
@@ -59,74 +59,45 @@ function titleBlock(t1, t2) {
                           children: [new TextRun({ text: t2, font: FONT, size: 22, color: GRAY })] })];
 }
 
-// ================= weekly report =================
+// ================= weekly report (Excel PPT_보고자료 블록과 동일한 표) =================
 function weekly() {
+  const X = JSON.parse(fs.readFileSync(process.argv[6], "utf-8"));
   const c = [];
-  c.push(...titleBlock(`${D.product} ${D.site} ${D.layer} DR 주간 보고`, EX ? `${W} (${D.wstart.slice(5).replace("-", "/")} ~ ${D.wend.slice(5).replace("-", "/")})` : "WOO (MM/DD ~ MM/DD)"));
+  const dcol = (v) => v && v.startsWith("+") && v !== "+0.00" ? { color: RED, bold: true } : (v && v.startsWith("-") && v.length > 1 ? { color: GREEN, bold: true } : {});
+  const tline = (t) => P(t, { bold: true, color: BLUE, size: 20, after: 100 });
+  c.push(...titleBlock(`${D.product} ${D.site} ${D.layer} DR 주간 보고`, X.week));
   c.push(kv([["보고일", EX ? "2027-06-04 (금)" : "20OO-OO-OO", "작성", "Stack Layer 모듈 OOO"],
-             ["기준 주차", W, "배포", "팀장님 / 모듈 담당자 / 유관부서"]]));
+             ["출처", "DR Tracker (Excel) PPT_보고자료 시트", "배포", "팀장님 / 모듈 담당자 / 유관부서"]]));
   c.push(gap());
-  c.push(H1("1. 금주 요약"));
-  c.push(table(["총 DR (금주)", "전주", "Δ (%p)", "▲ 상승 step", "UCL 초과 step", "Open issue"],
-    [EX ? [`${f2(D.tot_c)}%`, `${f2(D.tot_p)}%`, sd(D.tot_c - D.tot_p), `${D.n_up}`, `${D.n_ucl}`, `${D.issues.filter(i => i.status !== "Close").length}`]
-        : ["OO%", "OO%", "+O.OO", "O", "O", "O"]], [1, 1, 1, 1, 1, 1],
-    { style: (i, j) => ({ size: 24, bold: true, color: j === 2 || j === 3 || j === 4 ? RED : NAVY }) }));
-  c.push(gap(80));
-  const sum = EX ? [
-    "총 DR 4.96% (전주 대비 +0.53%p) : MI06 SAT · MI09 Final 2개 step 상승, SAT UCL 초과",
-    "MI06 SAT nonwet 0.33 → 0.71% 급증 : TCB #3 W21 PM 후 stage 온도 offset -4℃ 추정 → offset 보정 완료, 해당 lot 재검 진행",
-    "MI09 Final foreign 0.09 → 0.21% : insp recipe threshold 변경 overkill (review real 18%) → recipe 원복 완료",
-    "지속 F/U : MI02 residue 3주 연속 상승 (debond laser 출력 저하 추정, AI-06 연계) / MI03 die_crack 하락 (AI-03 DOE 효과)"]
-    : ["총 DR OO% (전주 대비 +O.OO%p) : [상승 step] 상승, [UCL 초과 step]", "[step] [defect] OO → OO% : [원인 / 조치]", "[계측 기인 / 기타 변동]", "[지속 F/U 항목]"];
-  sum.forEach(t => c.push(B(t)));
-  c.push(H1("2. Step DR 현황"));
-  const rows = EX ? D.steps.map(s => [s.code, s.name, f2(s.tgt), f2(s.prev), f2(s.cur), sd(s.delta), s.j, s.top])
-                  : D.steps.map(s => [s.code, s.name, "", "", "", "", "", ""]);
-  rows.push(EX ? ["TOTAL", `${D.layer} 총 DR`, f2(D.steps.reduce((a, s) => a + s.tgt, 0)), f2(D.tot_p), f2(D.tot_c), sd(D.tot_c - D.tot_p), "", ""] : ["TOTAL", `${D.layer} 총 DR`, "", "", "", "", "", ""]);
-  c.push(table(["Step", "MI 계측 step", "Target", PW, W, "Δ (%p)", "판정", "주요 기여 defect (Δ)"], rows, [0.8, 1.9, 0.8, 0.8, 0.8, 0.9, 1.0, 2.0],
-    { left: [1], style: (i, j, v) => {
-        if (i === rows.length - 1) return { fill: "DDEBF7", bold: true };
-        if (j === 6) return SIG(v);
-        if (j === 5 && v) return { color: v.startsWith("+") && v !== "+0.00" ? RED : GREEN, bold: true };
-        if (j === 4 && EX && D.steps[i].ucl_over) return { fill: "F8D7DA", color: RED, bold: true };
-        if (j === 7) return { color: BLUE };
-      } }));
+  c.push(H1("1. 금주 요약")); c.push(tline(X.titles.t2));
+  c.push(table(X.cards[0], X.cards.slice(1), [1, 1, 1, 1, 1], { style: (i, j) => i === 0 ? { size: 26, bold: true, color: (j >= 1 && j <= 3) ? RED : NAVY } : { color: GRAY, size: 16 } }));
+  c.push(H2("1.1 금주 주요 변동 (vs 전주)"));
+  c.push(table(X.moves[0], X.moves.slice(1), [0.9, 2.6, 2.6, 3.0], { left: [1, 2, 3], style: (i, j, v) => j === 0 ? SIG(v) : (j === 1 ? { bold: true } : {}) }));
+  c.push(H2("1.2 issue 현황 및 차주 계획"));
+  c.push(table(X.issues2[0], X.issues2.slice(1), [2.2, 0.8, 6.0], { left: [0, 2], style: (i, j) => j === 0 ? { fill: "E6F1FB", bold: true, color: NAVY } : (i === 4 && j === 2 ? { color: BLUE } : {}) }));
+  c.push(H1("2. Step DR 현황")); c.push(tline(X.titles.t3));
+  const n3 = X.s3.length - 1;
+  c.push(table(X.s3[0], X.s3.slice(1), [0.7, 1.7, 0.7, 0.7, 0.7, 0.7, 0.9, 0.9, 0.8, 0.8, 1.6, 1.4], { left: [1],
+    style: (i, j, v) => {
+      if (i === n3 - 1) return { fill: "DDEBF7", bold: true };
+      if (j === 9) return SIG(v); if (j === 8) return dcol(v);
+      if (j === 7 && v && Number(v) > Number(X.s3[i + 1][3])) return { fill: "F8D7DA", color: RED, bold: true };
+      if (j === 10) return { color: BLUE };
+    } }));
   c.push(P("※ DR = 세부 defect rate 합 (%) · 판정 : Δ ≥ 0.05%p & 전주 대비 ≥ 20% · 빨간 칸 = UCL 초과", { size: 16, color: GRAY, before: 40 }));
-  c.push(H1("3. 주요 변동 및 원인"));
-  const blocks = EX ? [
-    ["3.1 상승", [
-      ["MI06 SAT DR 0.91 → 1.33% (+0.43%p, UCL 초과)", "nonwet 0.33 → 0.71% (+0.38%p) : step 상승분의 89% 기여 · 상위 적층(5~8단) 집중",
-       "계측 이상 아님 (review real 94%) → TCB #3 호기 1.42% 편중 (타 호기 0.3%) → W21 stage heater 교체 PM 후 온도 offset -4℃ 확인",
-       "#3 offset 보정 완료 (W22) · W21~22 진행 lot hold 및 SAT 재검 (W23) · PM 후 온도 mapping 검증 SOP 반영 (W25)", "ISS-2027-06"],
-      ["MI02 Debond residue 3주 연속 상승 (0.13 → 0.22%)", "step DR 0.45% : target 0.40% 초과",
-       "debond laser 출력 저하 추정 : laser module 출력 log 분석 중", "laser 출력 일 1회 확인 · 출력 monitoring interlock (AI-06 연계)", "ISS-2027-05"]]],
-    ["3.2 계측 기인", [
-      ["MI09 Final foreign 0.09 → 0.21% (+0.12%p)", "W22 insp recipe threshold 변경 직후 상승", "review 결과 real 18% : threshold 변경에 의한 overkill",
-       "recipe 원복 + 해당 lot 재검 완료 · recipe 변경 시 사전 overkill 검증 절차 추가", "ISS-2027-07"]]],
-    ["3.3 하락", [
-      ["MI03 Dicing die_crack 0.20 → 0.15% (-0.05%p)", "W14 이후 감소 추세 지속", "DOE 1차 feed speed 조건 적용 효과", "냉각수 유량 2차 DOE 진행 (AI-03)", "ISS-2027-02"]]]]
-    : [["3.1 상승", [["[step] DR OO → OO% (+O.OO%p)", "[세부 defect 변동 · 기여율]", "[원인 : 계측 이상 여부 → commonality → 4M]", "[단기 / 장기 대책]", "ISS-OO"]]],
-       ["3.2 계측 기인", [["[step] [defect] OO → OO%", "[현상]", "[review real 비율 / 재검]", "[조치]", "ISS-OO"]]],
-       ["3.3 하락", [["[step] [defect] OO → OO%", "[현상]", "[개선 요인]", "[유지 방안]", "ISS-OO"]]]];
-  for (const [h, items] of blocks) {
-    c.push(H2(h));
-    for (const [t, ph, ca, ac, iss] of items) {
-      c.push(block(t, [["현상", ph], ["원인", ca], ["조치", ac], ["연계 issue", iss]]));
-      c.push(gap(100));
-    }
-  }
-  c.push(H1("4. Issue 현황"));
-  const iss = EX ? D.issues.map(i => [i.id.replace("ISS-2027-", "ISS-"), `${i.step} ${i.defect}`, `W${String(i.wk).padStart(2, "0")}`, `${f2(i.reg)} → ${f2(i.cur)}`, i.ctype, i.short, i.status, i.ai])
-                 : [["ISS-OO", "[step] [defect]", "WOO", "O.OO → O.OO", "[원인 구분]", "[대책]", "분석중", "AI-OO"], ["", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", ""]];
-  c.push(table(["ID", "Step · Defect", "등록", "등록→현재 (%)", "원인 구분", "대책", "상태", "AI"], iss, [0.9, 1.5, 0.7, 1.3, 1.0, 2.8, 0.9, 0.7],
-    { left: [5], style: (i, j, v) => j === 6 && STS[v] ? { fill: STS[v], bold: true } : (j === 4 && v === "계측 기인" ? { color: "7F6084", bold: true } : {}) }));
-  c.push(H1("5. 차주 계획 및 요청 사항"));
-  (EX ? ["MI06 nonwet : #3 offset 보정 후 효과 확인 (W23 SAT 결과) · W21~22 lot 재검 결과 보고",
-         "MI02 residue : laser 출력 log 분석 결과 → 원인 확정 및 interlock 적용 일정 확정",
-         "MI05 edge_cr 반등 (+0.06%p) : #3 호기 head 평탄도 측정 결과 연계 분석 (AI-01)",
-         "요청 : TCB 전 호기 heater 교체 이력·offset 점검 (설비기술팀 협조, W24)"]
-       : ["[차주 계획 1]", "[차주 계획 2]", "요청 : [유관부서 협조 사항]"]).forEach(t => c.push(B(t)));
-  c.push(P("※ 상세 수치 · 그래프 : Stack Layer DR Tracker (Excel) Dashboard / WoW_분석 / Step_Trend 시트 참조", { size: 16, color: GRAY, before: 120 }));
+  c.push(H1("3. 세부 defect 전주 대비 Top 5")); c.push(tline(X.titles.t6));
+  c.push(H2("3.1 ▲ 상승"));
+  c.push(table(X.s6u[0], X.s6u.slice(1), [0.6, 2.2, 0.9, 0.9, 1.0, 1.6], { left: [1], style: (i, j, v) => j === 4 ? dcol(v) : {} }));
+  c.push(H2("3.2 ▼ 하락"));
+  c.push(table(X.s6d[0], X.s6d.slice(1), [0.6, 2.2, 0.9, 0.9, 1.0, 1.6], { left: [1], style: (i, j, v) => j === 4 ? dcol(v) : {} }));
+  c.push(H1("4. 주요 issue 원인 분석")); c.push(tline(X.titles.t7a)); c.push(P(X.titles.t7b, { bold: true, color: RED, after: 100 }));
+  c.push(table(X.s7[0], X.s7.slice(1), [1.5, 0.8, 0.8, 0.8, 0.8, 0.9, 0.8, 0.8], { style: (i, j, v) => j === 5 ? dcol(v) : (j === 4 && v && Number(v) > Number(X.s7[i + 1][7]) ? { fill: "F8D7DA", color: RED, bold: true } : {}) }));
+  c.push(gap(80));
+  c.push(table(X.r7[0], X.r7.slice(1), [1.6, 8.0], { left: [1], style: (i, j, v) => j === 0 ? { fill: "E6F1FB", bold: true, color: NAVY } : (X.r7[i + 1][0] === "Root cause" ? { bold: true, color: RED } : {}) }));
+  c.push(P("※ 상세 RCA (그림 포함) : 15_DR_Monitoring/04_RCA_원인분석 폴더의 issue 별 원인분석 보고서 참조", { size: 16, color: GRAY, before: 40 }));
+  c.push(H1("5. Issue 현황")); c.push(tline(X.titles.t8));
+  c.push(table(X.s8[0], X.s8.slice(1), [0.8, 1.3, 0.6, 1.1, 0.9, 2.8, 2.0, 0.8, 0.6], { left: [5, 6],
+    style: (i, j, v) => j === 7 && STS[v] ? { fill: STS[v], bold: true } : (j === 4 && v === "계측 기인" ? { color: "7F6084", bold: true } : {}) }));
   return c;
 }
 
@@ -196,7 +167,7 @@ const doc = new Document({
     { level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 400, hanging: 260 } } } },
     { level: 1, format: LevelFormat.BULLET, text: "–", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 800, hanging: 260 } } } }] }] },
   sections: [{
-    properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
+    properties: { page: { size: { width: 11906, height: 16838, orientation: kind === "weekly" ? PageOrientation.LANDSCAPE : PageOrientation.PORTRAIT }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
     headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [run(`${D.product} ${D.site} ${D.layer} · ${kind === "weekly" ? "DR 주간 보고" : "DR 원인분석"}`, { size: 16, color: GRAY })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: GRAY })] })] }) },
     children,

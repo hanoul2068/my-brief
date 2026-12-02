@@ -5,7 +5,7 @@ import data as Dt
 PRODUCT, SITE, LAYER = "HBM4 8Hi", "이천", "Stack Layer"
 YEAR, W01 = Dt.YEAR, Dt.W01
 CUR = 22                      # 기준 주차
-NSLOT = 6                     # step 당 defect slot
+NSLOT = 10                    # step 당 defect slot
 def wk_start(n): return Dt.wk_start(n)
 
 # step code, name, 담당, DR target, DR UCL, defects[(name, base, target, ucl)]
