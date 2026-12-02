@@ -924,7 +924,7 @@ faq = [("defect 를 늘리고 줄이려면?", "Weekly_DR 에서 자유롭게 행
        ("PPT 표 붙여넣기가 이상하면?", "PPT 표의 모든 셀을 드래그로 선택한 뒤 Ctrl+V (표 테두리만 클릭하면 새 표가 생김). 행·열 수는 Excel 범위와 PPT 표가 동일하게 맞춰져 있음"),
        ("Action Item 과의 관계?", "4주 이상 지속 / 공정 개선이 필요한 issue 는 Action Item tracker 에 과제로 등록하고 Issue_Log 'Action Item 연계' 칸에 AI 번호 기입"),
        ("계측 step 이 늘어나면?", "Step_Master 빈 행(최대 25 step, 접힌 행은 + 로 펼침)에 code·이름·담당·Target·UCL 입력 → Weekly_DR 에 그 code 로 defect 행 입력. 분석·Dashboard·그래프 자동 반영. PPT 는 ③⑤ 표에 행 1개, ④ 차트에 열 1개 추가 (블록 아래 빨간 '실제 복사 범위' 참고)"),
-       ("주차(WW)는 어떻게 정해지나?", "설정 B6 = 첫 열 시작일(지금 2026-11-30 = 26W49), B16 = WW 규칙(ISO / 1월1일주). 모든 머리글·입력은 '27W22' 같은 WW 로 표시 · 60주 연속 (26W49 ~ 28W03, 연도 넘어가도 이어짐)")]
+       ("주차(WW)는 어떻게 정해지나?", "설정 B6 = 첫 열 시작일(지금 2026-11-16 = 26W47), B16 = WW 규칙(ISO / 1월1일주). 모든 머리글·입력은 '27W22' 같은 WW 로 표시 · 60주 연속 (26W47 ~ 28W01, 연도 넘어가도 이어짐)")]
 for k, (q, a) in enumerate(faq):
     rr = 24 + k
     merge(G, rr, 2, 3); cc = G.cell(row=rr, column=2, value=q); cc.font = F(bold=True, color=NAVY); cc.fill = SUBF; cc.alignment = LEFT

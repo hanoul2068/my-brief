@@ -11,7 +11,7 @@ from openpyxl.chart.data_source import StrRef, StrData, StrVal
 from openpyxl.comments import Comment
 import data as Dt
 import dr_data as DRD
-NW = DRD.NCOL                      # 60 주 (26W49 ~ 28W03)
+NW = DRD.NCOL                      # 60 주 (26W47 ~ 28W01)
 OFFW = DRD.OFF                     # 2027 W01 = 열 OFFW+1
 
 MODE = sys.argv[1]           # example | blank
@@ -82,7 +82,7 @@ put(S, 5, 2, Dt.BASE_DATE if EX else "=TODAY()", INP, "yyyy-mm-dd")
 S["B5"].comment = Comment("Gantt 기준선, 계획 진척, 지연 판정의 기준. 비워두지 말 것. 템플릿 기본값 =TODAY()", "tracker")
 put(S, 6, 1, "첫 열 시작일 (WW 규칙의 시작 요일)", CALC, align=LEFT)
 put(S, 6, 2, DRD.START, INP, "yyyy-mm-dd")
-S["B6"].comment = Comment("Weekly_KPI · Gantt 첫 열의 주 시작일. 기본 2026-11-30 = 26W49 (12월부터 운영). 60주 연속", "tracker")
+S["B6"].comment = Comment("Weekly_KPI · Gantt 첫 열의 주 시작일. 기본 2026-11-16 = 26W47 (WW47 부터 작성). 60주 연속", "tracker")
 put(S, 7, 1, "현재 주차 (보고 기준일)", CALC, align=LEFT)
 put(S, 7, 2, f'=IFERROR(INDEX($O$5:$O${4+NW},INT((B5-B6)/7)+1),"범위 밖")', CALC, fill=CALC_FILL)
 put(S, 11, 1, "WW 규칙", CALC, align=LEFT)
@@ -553,7 +553,7 @@ rows = [
  ("시트", "용도 / 입력 방법"),
  ("Dashboard", "팀장 보고용 1장 요약. 과제 수·신호등·평균 진척/달성률 + 과제별 현황 + Step별 집계. 전부 자동(입력 없음)."),
  ("Action_Master", "연간 과제 총괄(최대 20개). 과제 1행 = KPI 1개. Step·Defect·담당(정/부)·상태 등 드롭다운. 회색 칸은 자동 계산."),
- ("Gantt", "주차(26W49부터 60주 · 12월 운영 가능) 간트. Master 시작/완료일·진척률로 바 자동 생성, Milestone 계획일 ◆ 표시, 기준 주차 주황 테두리."),
+ ("Gantt", "주차(26W47부터 60주) 간트. Master 시작/완료일·진척률로 바 자동 생성, Milestone 계획일 ◆ 표시, 기준 주차 주황 테두리."),
  ("Weekly_KPI", "주차별 KPI 수치 입력. 과제마다 2행(목표 자동 glide path / 실적 입력). 'mean 값 감소' 같은 수치를 매주 입력해 추적."),
  ("KPI_Chart", "과제별 목표 vs 실적 추이 그래프(자동). 그래프 복사 → PPT 붙여넣기."),
  ("Milestone", "과제별 주요 일정. 계획일/실적일 입력 → 완료·지연·예정 자동 판정, Gantt ◆ 연동."),

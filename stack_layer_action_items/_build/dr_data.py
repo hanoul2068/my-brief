@@ -5,7 +5,7 @@ import data as Dt
 PRODUCT, SITE, LAYER = "HBM4 8Hi", "이천", "Stack Layer"
 YEAR, W01 = Dt.YEAR, Dt.W01
 CUR = 22                      # 기준 주차 (2027 W22)
-START = dt.date(2026, 11, 30)  # tracker 첫 열 (26W49) → 12월부터 운영
+START = dt.date(2026, 11, 16)  # tracker 첫 열 (26W47) → WW47 부터 작성
 OFF = (W01 - START).days // 7  # 2027 W01 = 열 index OFF+1
 def lbl(n): return f"27W{n:02d}"
 NCOL = 60
