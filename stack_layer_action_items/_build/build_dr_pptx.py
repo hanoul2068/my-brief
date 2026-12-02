@@ -178,17 +178,19 @@ for i in range(1, len(r8)):
         for j in (0, 1, 2, 3, 5, 6): set_cell(tb, i, j, color=GRAY)
 
 # 9 appendix -----------------------------------------------------------
-s = new_slide("[Appendix] step 별 세부 defect 구성 추이", "Excel Step_Trend 시트 : 그래프 9개를 Ctrl+클릭으로 모두 선택 → Ctrl+C → 이 장표에 Ctrl+V (기존 그래프 삭제 후)")
+s = new_slide("[Appendix] step 별 세부 defect 구성 추이 (보고 주차 상위 5 + 기타)", "Excel Step_Trend 시트 : 그래프 9개를 Ctrl+클릭으로 모두 선택 → Ctrl+C → 이 장표에 Ctrl+V (기존 그래프 삭제 후)")
 if EX:
     W = D.CUR; ws_ = list(range(W - 11, W + 1)); cw, chh = Inches(4.05), Inches(1.75)
     for i, (code, name, own, tgt, ucl, defs) in enumerate(D.STEPS):
         cd = CategoryChartData(); cd.categories = [f"W{w:02d}" for w in ws_]
-        for n, *_ in defs: cd.add_series(n, [D.RATES[(code, n)][w] for w in ws_])
+        top = sorted([n for n, *_ in defs], key=lambda n: -D.RATES[(code, n)][W])[:5]
+        for n in top: cd.add_series(n, [D.RATES[(code, n)][w] for w in ws_])
+        cd.add_series("기타", [round(max(0, D.step_dr(code, w) - sum(D.RATES[(code, n)][w] for n in top)), 3) for w in ws_])
         X = LX + (cw + Inches(0.19)) * (i % 3); Y = Inches(1.45) + (chh + Inches(0.08)) * (i // 3)
         gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, X, Y, cw, chh, cd)
         ch = gf.chart; style_chart(ch, 7); chart_title(ch, f"{code} {name}", 8); ch.legend.position = XL_LEGEND_POSITION.RIGHT
         pl = ch.plots[0]; pl.gap_width = 40; pl.overlap = 100
-        for k, ser in enumerate(pl.series): ser.format.fill.solid(); ser.format.fill.fore_color.rgb = rgb(PAL[k])
+        for k, ser in enumerate(pl.series): ser.format.fill.solid(); ser.format.fill.fore_color.rgb = rgb(PAL[k] if k < 5 else "BFBFBF")
         ch.value_axis.major_gridlines.format.line.color.rgb = rgb("EEEEEE"); ch.value_axis.tick_labels.font.size = Pt(7)
         ch.category_axis.tick_labels.font.size = Pt(7); tick_skip(ch, 3)
 else:

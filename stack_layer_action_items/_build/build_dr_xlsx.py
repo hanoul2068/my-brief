@@ -50,13 +50,14 @@ def merge(ws, r, c1, c2, r2=None):
     for rr in range(r, (r2 or r) + 1):
         for cc in range(c1, c2 + 1): ws.cell(row=rr, column=cc).border = BOX
 
-GUIDE = sheet("사용법", True); DASH = sheet("Dashboard"); PB = sheet("PPT_보고자료"); WD = sheet("Weekly_DR"); WOW = sheet("WoW_분석")
+GUIDE = sheet("사용법", True); DASH = sheet("Dashboard"); PB = sheet("PPT_보고자료"); WD = sheet("Weekly_DR"); SM = sheet("Step_Master")
+SDW = sheet("Step_DR_주간"); WOW = sheet("WoW_분석"); DW = sheet("Defect_WoW")
 CAND = sheet("Issue_후보"); IL = sheet("Issue_Log"); CM = sheet("Weekly_Comment"); TR = sheet("Step_Trend"); RC = sheet("RCA_계산기"); S = sheet("설정")
 
 # ============================ 설정 ============================
 title(S, "설정", "판정 기준 · 드롭다운 목록. 보고 주차는 Dashboard 맨 위 노란 칸에서 지정 (비우면 최근 입력 주차 자동).")
 hdr(S, 4, 1, "항목", 34); hdr(S, 4, 2, "값", 16)
-params = [("적용 보고 주차 (자동)", '=IF(ISNUMBER(Dashboard!$C$3),MAX(2,MIN(52,Dashboard!$C$3)),MAX(2,IFERROR(LOOKUP(2,1/(Weekly_DR!$H$6:$BG$6<>""),COLUMN(Weekly_DR!$H$6:$BG$6)-7),2)))', "0", True),
+params = [("적용 보고 주차 (자동)", '=IF(ISNUMBER(Dashboard!$C$3),MAX(2,MIN(52,Dashboard!$C$3)),MAX(2,IFERROR(LOOKUP(2,1/(Step_DR_주간!$E$15:$BD$15<>""),COLUMN(Step_DR_주간!$E$15:$BD$15)-4),2)))', "0", True),
           ("W01 시작일 (월)", D.W01, "yyyy-mm-dd", False),
           ("보고 주차 표기", '="W"&TEXT(B5,"00")&" ("&TEXT(B6+7*(B5-1),"mm/dd")&"~"&TEXT(B6+7*(B5-1)+6,"mm/dd")&")"', None, True),
           ("상승/하락 판정 : step DR Δ 기준 (%p)", 0.05, "0.00", False),
@@ -84,11 +85,25 @@ def wlab(k): return f'IF({WK}-{k}<1,"-","W"&TEXT({WK}-{k},"00"))' if k else f'"W
 def T2(x): return f'IF({x}="","",TEXT({x},"0.00"))'
 def TD(x): return f'IF({x}="","",TEXT({x},"+0.00;-0.00;0.00"))'
 
-# ============================ Weekly_DR ============================
+# ============================ Step_Master ============================
+NST = len(D.STEPS); SM0 = 6; SML = SM0 + NST - 1
+title(SM, "Step Master (MI 계측 step 9개)", "step code · 이름 · 담당 · step DR Target/UCL. 행 순서 바꿔도 됨 (code 기준 연결) · 6~14행 9개 step 사용")
+for j, (h, w) in enumerate([("Step code", 10), ("MI 계측 step", 22), ("담당", 9), ("DR Target", 10), ("DR UCL", 10), ("defect 수 (자동)", 12)]): hdr(SM, 5, j + 1, h, w, calc=(j == 5))
+for i, (code, name, own, tgt, ucl, defs) in enumerate(D.STEPS):
+    r = SM0 + i
+    for c, v, fm in [(1, code, None), (2, name, None), (3, own, None), (4, tgt, NUM), (5, ucl, NUM)]: put(SM, r, c, v, F(bold=(c == 1), color="0000FF"), fm, al=LEFT if c == 2 else CEN)
+    put(SM, r, 6, f'=IF(A{r}="","",COUNTIFS(Weekly_DR!$A:$A,A{r},Weekly_DR!$B:$B,"<>"))', CAL, "0", CALC)
+SM["A16"] = "※ step 이름·Target·UCL 수정은 여기서. Weekly_DR 의 Step 칸에는 이 code 를 그대로 입력 (드롭다운)"; SM["A16"].font = F(size=9, color="5F5E5A")
+SM.freeze_panes = "A6"
+for i in range(NST): put(S, 5 + i, 8, f"=INDEX(Step_Master!$A:$A,ROW()+1)", LNK)
+STEPLIST = f"=Step_Master!$A${SM0}:$A${SML}"
+
+# ============================ Weekly_DR (값만 · 수식 없음) ============================
 title(WD, f"Weekly DR 입력 : {D.PRODUCT} {D.SITE} {D.LAYER}",
-      "★ 매주 여기만 입력 : 세부 defect rate(%) 를 해당 주차 열에 입력 → step DR(=세부 defect 합)·총 DR 자동. defect 추가 = 회색 빈 slot 에 이름·Target·UCL 입력 (step 당 10개, 행 삽입 금지)")
-NW = 52; C0 = 8; CLAST = CL(C0 + NW - 1); KEYC = C0 + NW
-heads = [("Step", 7), ("MI 계측 step", 18), ("구분", 7), ("Defect", 14), ("담당", 8), ("Target", 7), ("UCL", 7)]
+      "★ 매주 여기만 입력 · 1행 = defect 1개 · defect 추가 = 아무 곳에 행 삽입 후 Step·Defect 입력 / 삭제 = 행 삭제 / 순서 변경 OK (수식이 없어서 깨지지 않음) · 1~5행(머리글)은 건드리지 말 것")
+NW = 52; C0 = 6; CLAST = CL(C0 + NW - 1)   # F..BE
+WD0 = 6; NCAP = 400; WDL = WD0 + NCAP - 1     # 분석 용량 400 행
+heads = [("Step", 8), ("Defect", 16), ("담당", 8), ("Target", 7), ("UCL", 7)]
 for j, (h, w) in enumerate(heads):
     hdr(WD, 5, j + 1, h, w); hdr(WD, 3, j + 1, None); hdr(WD, 4, j + 1, None)
 for n in range(1, NW + 1):
@@ -96,58 +111,122 @@ for n in range(1, NW + 1):
     put(WD, 3, c, f'=IF(MONTH({L}4)<>MONTH({L}4-7),MONTH({L}4)&"월","")' if n > 1 else f'=MONTH({L}4)&"월"', F(bold=True, color=NAVY, size=9), fill=SUBF)
     put(WD, 4, c, f"={W01C}+7*{n-1}", F(size=8), "m/d", CALC)
     hdr(WD, 5, c, f"W{n:02d}", 6.5)
-hdr(WD, 5, KEYC, "key(자동)", 14, calc=True)
-BLK = 2 + D.NSLOT
-DRROW = [7 + BLK * i for i in range(len(D.STEPS))]
-TOT = 6
-put(WD, TOT, 1, "TOTAL", F(bold=True, color="FFFFFF"), fill=PatternFill("solid", fgColor=BLUE))
-merge(WD, TOT, 2, 5); put(WD, TOT, 2, f"{D.LAYER} 총 DR (Σ step DR)", F(bold=True, color="FFFFFF"), fill=PatternFill("solid", fgColor=BLUE))
-put(WD, TOT, 6, "=SUM(" + ",".join(f"F{r}" for r in DRROW) + ")", F(bold=True), NUM, CALC)
-put(WD, TOT, 7, "=SUM(" + ",".join(f"G{r}" for r in DRROW) + ")", F(bold=True), NUM, CALC)
-for n in range(1, NW + 1):
-    L = CL(C0 + n - 1); cells = ",".join(f"{L}{r}" for r in DRROW)
-    put(WD, TOT, C0 + n - 1, f'=IF(COUNT({cells})=0,"",SUM({cells}))', F(bold=True), NUM, PatternFill("solid", fgColor="BDD7EE"))
-put(WD, TOT, KEYC, "TOTAL|DR", CAL, fill=CALC)
-for i, (code, name, own, tgt, ucl, defs) in enumerate(D.STEPS):
-    r0 = DRROW[i]
-    put(WD, r0, 1, code, F(bold=True, color="0000FF"), fill=DRF); put(WD, r0, 2, name, F(bold=True, color="0000FF"), fill=DRF, al=LEFT)
-    put(WD, r0, 3, "DR", F(bold=True), fill=DRF); put(WD, r0, 4, "Σ defect", CAL, fill=DRF)
-    put(WD, r0, 5, own, INP, fill=DRF); put(WD, r0, 6, tgt, INP, NUM, DRF); put(WD, r0, 7, ucl, INP, NUM, DRF)
-    put(WD, r0 + 1, 1, f"=A{r0}", F(color="A6A6A6")); put(WD, r0 + 1, 2, None); put(WD, r0 + 1, 3, "수량", CAL)
-    put(WD, r0 + 1, 4, "검사 die 수", F(color="5F5E5A")); [put(WD, r0 + 1, c, None) for c in (5, 6, 7)]
-    for k in range(D.NSLOT):
-        r = r0 + 2 + k; d = defs[k] if k < len(defs) else None
-        put(WD, r, 1, f"=A{r0}", F(color="A6A6A6")); put(WD, r, 2, None); put(WD, r, 3, "defect", CAL)
-        put(WD, r, 4, d[0] if d else None, INP, al=LEFT); put(WD, r, 5, None)
-        put(WD, r, 6, d[2] if d else None, INP, NUM); put(WD, r, 7, d[3] if d else None, INP, NUM)
-        put(WD, r, KEYC, f'=IF(D{r}="","",A{r}&"|"&D{r})', CAL, fill=CALC)
-    put(WD, r0, KEYC, f'=A{r0}&"|DR"', CAL, fill=DRF); put(WD, r0 + 1, KEYC, f'=A{r0}&"|QTY"', CAL, fill=CALC)
-    for n in range(1, NW + 1):
-        c = C0 + n - 1; L = CL(c); rng = f"{L}{r0+2}:{L}{r0+1+D.NSLOT}"
-        put(WD, r0, c, f'=IF(COUNT({rng})=0,"",SUM({rng}))', F(bold=True), NUM, DRF)
-        put(WD, r0 + 1, c, D.QTY[code].get(n) if EX else None, F(color="0000FF", size=8), "#,##0")
-        for k in range(D.NSLOT):
-            d = defs[k] if k < len(defs) else None
-            put(WD, r0 + 2 + k, c, D.RATES[(code, d[0])].get(n) if (EX and d) else None, INP, NUM)
-    WD.row_dimensions[r0 + 1].height = 13
-    for c in range(1, KEYC + 1):
-        WD.cell(row=r0, column=c).border = Border(left=thin, right=thin, bottom=thin, top=Side(style="medium", color=NAVY))
-    put(S, 5 + i, 8, f"=Weekly_DR!A{r0}", LNK)
-WLAST = DRROW[-1] + BLK - 1
-WD.freeze_panes = WD.cell(row=6, column=C0)
-WD.conditional_formatting.add(f"A7:{CLAST}{WLAST}", FormulaRule(formula=['AND($C7="defect",$D7="")'], fill=PatternFill("solid", fgColor="F3F3F3"), font=Font(color="BFBFBF")))
-WD.conditional_formatting.add(f"{CL(C0)}7:{CLAST}{WLAST}", FormulaRule(formula=[f'AND(ISNUMBER({CL(C0)}7),$G7<>"",$C7<>"수량",{CL(C0)}7>$G7)'], fill=PatternFill("solid", fgColor="F8D7DA"), font=Font(bold=True, color="C00000")))
-WD.conditional_formatting.add(f"{CL(C0)}3:{CLAST}{WLAST}", FormulaRule(formula=[f"COLUMN()-{C0-1}={WK}"], border=Border(left=Side(style="medium", color="E46C0A"), right=Side(style="medium", color="E46C0A"))))
-WD[f"B{WLAST+2}"] = "※ 회색 행 = 빈 defect slot (이름 입력하면 활성화) · 빨간 칸 = UCL 초과 · 주황 테두리 = 보고 주차 · step 이름/담당/Target/UCL 은 파란 글씨 칸에서 수정"
-WD[f"B{WLAST+2}"].font = F(size=9, color="5F5E5A")
-KR = f"Weekly_DR!${CL(KEYC)}$1:${CL(KEYC)}${WLAST}"
-VR = f"Weekly_DR!${CL(C0)}$1:${CLAST}${WLAST}"
+r = WD0
+for code, name, own, tgt, ucl, defs in D.STEPS:
+    for (dn, base, dt_, du) in defs:
+        put(WD, r, 1, code, F(bold=True, color="0000FF")); put(WD, r, 2, dn, INP, al=LEFT); put(WD, r, 3, None)
+        put(WD, r, 4, dt_, INP, NUM); put(WD, r, 5, du, INP, NUM)
+        for n in range(1, NW + 1):
+            v = D.RATES[(code, dn)].get(n) if (EX or n == 1) else None
+            if not EX: v = None
+            put(WD, r, C0 + n - 1, v, INP, NUM)
+        r += 1
+WD_USED = r - 1
+for rr in range(r, WD0 + 60):
+    for c in range(1, C0 + NW): put(WD, rr, c, None, INP, NUM if c >= 4 else None)
+WD.freeze_panes = WD.cell(row=WD0, column=C0)
+CFR = f"A{WD0}:{CLAST}2000"
+WD.conditional_formatting.add(CFR, FormulaRule(formula=[f'AND($A{WD0}<>"",$A{WD0}<>$A{WD0-1})'], border=Border(top=Side(style="medium", color=NAVY))))
+WD.conditional_formatting.add(CFR, FormulaRule(formula=[f'AND($A{WD0}<>"",ISODD(IFERROR(MATCH($A{WD0},Step_Master!$A:$A,0),0)))'], fill=PatternFill("solid", fgColor="F3F8FD")))
+WD.conditional_formatting.add(f"{CL(C0)}{WD0}:{CLAST}2000", FormulaRule(formula=[f'AND(ISNUMBER({CL(C0)}{WD0}),ISNUMBER($E{WD0}),{CL(C0)}{WD0}>$E{WD0})'], fill=PatternFill("solid", fgColor="F8D7DA"), font=Font(bold=True, color="C00000")))
+WD.conditional_formatting.add(f"A{WD0}:A2000", FormulaRule(formula=[f'AND($A{WD0}<>"",ISNA(MATCH($A{WD0},Step_Master!$A:$A,0)))'], fill=PatternFill("solid", fgColor="FF9999")))
+WD.conditional_formatting.add(f"B{WD0}:B2000", FormulaRule(formula=[f'AND($B{WD0}<>"",COUNTIFS($A:$A,$A{WD0},$B:$B,$B{WD0})>1)'], fill=PatternFill("solid", fgColor="FFC000")))
+WD.conditional_formatting.add(f"{CL(C0)}3:{CLAST}2000", FormulaRule(formula=[f"COLUMN()-{C0-1}={WK}"], border=Border(left=Side(style="medium", color="E46C0A"), right=Side(style="medium", color="E46C0A"))))
+dv(WD, STEPLIST, f"A{WD0}:A2000")
+WD["G1"] = ("※ 남색 굵은 선 = step 경계 · 빨간 칸 = UCL 초과 · 주황 테두리 = 보고 주차 · Step 칸 빨강 = Step_Master 에 없는 code · Defect 칸 주황 = 같은 step 에 중복 defect"); WD["G1"].font = F(size=9, color="C00000")
+
+# ============================ Defect_WoW (Weekly_DR 행 1:1 미러 · 자동) ============================
+title(DW, "세부 defect WoW (자동) : Weekly_DR 각 행을 같은 행 번호로 그대로 분석", None)
+DW["A2"] = f'="보고 주차 : "&\'설정\'!B7&"  ·  Weekly_DR 에 행을 넣거나 빼면 이 시트도 자동으로 따라감 (최대 {NCAP}행)"'; DW["A2"].font = F(size=9, color="5F5E5A")
+SB0, SBL = WD0, WDL
+def wlab(k): return f'IF({WK}-{k}<1,"-","W"&TEXT({WK}-{k},"00"))' if k else f'"W"&TEXT({WK},"00")'
+bh = ["Step", "Defect", "Target", "UCL"] + [None] * 6 + ["Δ (%p)", "Δ %", "4주 평균", "판정", "UCL", "연속\n상승", "rank key", "연계 Issue (open)", "key", "Issue 후보", "후보 사유", "h_cand", "h_rank", "h_contrib", "h_cur", "MI 계측 step"]
+for j, h_ in enumerate(bh): hdr(DW, 5, j + 1, h_, calc=True)
+for k in range(6):
+    off = 5 - k; DW.cell(row=5, column=5 + k, value=f"={wlab(off)}")
+for c, w in zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", [7, 14, 7, 7, 7, 7, 7, 7, 7, 7, 8, 7, 8, 8, 6, 6, 6, 14, 12, 10, 14, 5, 5, 5, 5, 16]): DW.column_dimensions[c].width = w
+DW.row_dimensions[5].height = 30
+def VAL(wk): return f'IF(OR(({wk})<1,({wk})>52),"",IF(INDEX(Weekly_DR!${CL(C0)}:${CLAST},ROW(),{wk})="","",INDEX(Weekly_DR!${CL(C0)}:${CLAST},ROW(),{wk})))'
+for r in range(SB0, SBL + 1):
+    g = lambda col: f"INDEX(Weekly_DR!${col}:${col},ROW())"
+    put(DW, r, 1, f'=IF(OR({g("A")}="",{g("B")}=""),"",{g("A")})', LNK); put(DW, r, 2, f'=IF(A{r}="","",{g("B")})', LNK, al=LEFT)
+    put(DW, r, 3, f'=IF(OR(A{r}="",{g("D")}=""),"",{g("D")})', LNK, NUM); put(DW, r, 4, f'=IF(OR(A{r}="",{g("E")}=""),"",{g("E")})', LNK, NUM)
+    for k in range(6):
+        off = 5 - k
+        put(DW, r, 5 + k, f'=IF($A{r}="","",{VAL(WK + (f"-{off}" if off else ""))})', CAL, NUM)
+    put(DW, r, 11, f'=IF(OR(J{r}="",I{r}=""),"",J{r}-I{r})', F(bold=True), "+0.00;-0.00;0.00")
+    put(DW, r, 12, f'=IF(OR(K{r}="",N(I{r})=0),"",K{r}/I{r})', CAL, "+0%;-0%;0%")
+    put(DW, r, 13, f'=IF(A{r}="","",IFERROR(AVERAGE(F{r}:I{r}),""))', CAL, NUM)
+    put(DW, r, 14, f'=IF(K{r}="","",IF(AND(K{r}>={TA_D},OR(N(I{r})=0,K{r}/I{r}>={TREL})),"▲ 상승",IF(AND(K{r}<=-{TA_D},N(I{r})<>0,-K{r}/I{r}>={TREL}),"▼ 하락","- 유지")))', F(bold=True))
+    put(DW, r, 15, f'=IF(OR(J{r}="",D{r}=""),"",IF(J{r}>D{r},"초과",""))', F(bold=True, color="C00000"))
+    put(DW, r, 16, f'=IF(OR(J{r}="",I{r}=""),"",IF(J{r}>I{r},1+IF(AND(H{r}<>"",I{r}>H{r}),1+IF(AND(G{r}<>"",H{r}>G{r}),1+IF(AND(F{r}<>"",G{r}>F{r}),1+IF(AND(E{r}<>"",F{r}>E{r}),1,0),0),0),0),0))', CAL, "0")
+    put(DW, r, 17, f'=IF(K{r}="","",K{r}+ROW()/1E9)', F(color="A6A6A6", size=8), "0.0000", CALC)
+    put(DW, r, 19, f'=IF(A{r}="","",A{r}&"|"&B{r})', F(size=8, color="A6A6A6"), fill=CALC)
+    reason = f'IF(N{r}="▲ 상승","상승 ","")&IF(O{r}="초과","UCL초과 ","")&IF(N(P{r})>={TCONS},P{r}&"주연속상승","")'
+    put(DW, r, 21, f'=IF(OR(A{r}="",J{r}=""),"",TRIM({reason}))', CAL)
+    put(DW, r, 22, f'=IF(T{r}="등록 필요",ROW(),"")', F(size=8, color="A6A6A6"), fill=CALC)
+    put(DW, r, 25, f'=IF(OR(A{r}="",J{r}=""),"",J{r}+ROW()/1E9)', F(size=8, color="A6A6A6"), "0.000", CALC)
+    put(DW, r, 23, f'=IF(Y{r}="","",A{r}&"#"&(COUNTIFS($A${SB0}:$A${SBL},A{r},$Y${SB0}:$Y${SBL},">"&Y{r})+1))', F(size=8, color="A6A6A6"), fill=CALC)
+    put(DW, r, 24, f'=IF(K{r}="","",A{r}&"|"&TEXT(K{r},"0.000000"))', F(size=8, color="A6A6A6"), fill=CALC)
+    put(DW, r, 26, f'=IF(A{r}="","",IFERROR(INDEX(Step_Master!$B:$B,MATCH(A{r},Step_Master!$A:$A,0)),"(미등록 step)"))', LNK, al=LEFT)
+for c in ("V", "W", "X", "Y"): DW.column_dimensions[c].hidden = True
+DW.freeze_panes = "C6"
+DWR = lambda col: f"Defect_WoW!${col}${SB0}:${col}${SBL}"
 def rate_at(key, wk):
-    m = f"MATCH({key},{KR},0)"
-    return f'IFERROR(IF(OR(({wk})<1,({wk})>52),"",IF(INDEX({VR},{m},{wk})="","",INDEX({VR},{m},{wk}))),"")'
+    m = f"MATCH({key},Defect_WoW!$S:$S,0)"
+    return f'IFERROR(IF(OR(({wk})<1,({wk})>52),"",IF(INDEX(Weekly_DR!${CL(C0)}:${CLAST},{m},{wk})="","",INDEX(Weekly_DR!${CL(C0)}:${CLAST},{m},{wk}))),"")'
+
+# ============================ Step_DR_주간 (자동) ============================
+title(SDW, "Step DR 주간 (자동) : step DR = Weekly_DR 에서 같은 Step code 를 가진 defect rate 합 (SUMIFS)", "+ 아래쪽 : step 별 상위 5 defect + 기타 (Step_Trend 그래프 · PPT 용) · 이 시트는 입력하지 않음")
+for j, (h, w) in enumerate([("Step", 7), ("MI 계측 step", 18), ("Target", 7), ("UCL", 7)]): hdr(SDW, 5, j + 1, h, w, calc=True)
+for n in range(1, NW + 1): hdr(SDW, 5, 4 + n, f"W{n:02d}", 6.5, calc=True)
+DRROW = [6 + i for i in range(NST)]; TOT = 6 + NST
+SDC0 = 5; SDLAST = CL(SDC0 + NW - 1)   # E..BD
+for i in range(NST):
+    r = DRROW[i]
+    put(SDW, r, 1, f'=IF(INDEX(Step_Master!$A:$A,ROW())="","",INDEX(Step_Master!$A:$A,ROW()))', F(bold=True))
+    put(SDW, r, 2, f'=IF(A{r}="","",INDEX(Step_Master!$B:$B,ROW()))', LNK, al=LEFT)
+    put(SDW, r, 3, f'=IF(A{r}="","",INDEX(Step_Master!$D:$D,ROW()))', LNK, NUM); put(SDW, r, 4, f'=IF(A{r}="","",INDEX(Step_Master!$E:$E,ROW()))', LNK, NUM)
+    for n in range(1, NW + 1):
+        col = f"INDEX(Weekly_DR!${CL(C0)}:${CLAST},0,{n})"
+        put(SDW, r, 4 + n, f'=IF($A{r}="","",IF(COUNTIFS(Weekly_DR!$A:$A,$A{r},{col},"<>")=0,"",SUMIFS({col},Weekly_DR!$A:$A,$A{r})))', CAL, NUM)
+put(SDW, TOT, 1, "TOTAL", F(bold=True, color="FFFFFF"), fill=PatternFill("solid", fgColor=BLUE))
+put(SDW, TOT, 2, f"{D.LAYER} 총 DR", F(bold=True), fill=DRF); put(SDW, TOT, 3, f"=SUM(C6:C{TOT-1})", F(bold=True), NUM, DRF); put(SDW, TOT, 4, f"=SUM(D6:D{TOT-1})", F(bold=True), NUM, DRF)
+for n in range(1, NW + 1):
+    L = CL(4 + n); put(SDW, TOT, 4 + n, f'=IF(COUNT({L}6:{L}{TOT-1})=0,"",SUM({L}6:{L}{TOT-1}))', F(bold=True), NUM, DRF)
+SDW.conditional_formatting.add(f"E6:{SDLAST}{TOT-1}", FormulaRule(formula=['AND(ISNUMBER(E6),ISNUMBER($D6),E6>$D6)'], fill=PatternFill("solid", fgColor="F8D7DA"), font=Font(bold=True, color="C00000")))
+SDW.conditional_formatting.add(f"E3:{SDLAST}{TOT}", FormulaRule(formula=[f"COLUMN()-4={WK}"], border=Border(left=Side(style="medium", color="E46C0A"), right=Side(style="medium", color="E46C0A"))))
+SDW.freeze_panes = "E6"
+# top5 + 기타 blocks
+TOPN = 5; TB0 = TOT + 3
+SDW[f"A{TB0-1}"] = "▼ step 별 세부 defect 상위 5 (보고 주차 rate 기준) + 기타 = Step_Trend 그래프 원본"; SDW[f"A{TB0-1}"].font = F(bold=True, color=NAVY, size=11)
+TBLK = {}
+for i in range(NST):
+    r0 = TB0 + i * (TOPN + 2)
+    hdr(SDW, r0, 1, f"=A{DRROW[i]}", calc=True); hdr(SDW, r0, 2, f'=B{DRROW[i]}&" 구성"', calc=True)
+    rows = []
+    for k in range(TOPN):
+        r = r0 + 1 + k; rows.append(r)
+        mrow = f'MATCH($A${r0}&"#{k+1}",Defect_WoW!$W:$W,0)'
+        put(SDW, r, 1, f"=A{r0}", F(color="A6A6A6")); put(SDW, r, 2, f'=IFERROR(INDEX(Defect_WoW!$B:$B,{mrow}),"")', CAL, al=LEFT)
+        for n in range(1, NW + 1):
+            put(SDW, r, 4 + n, f'=IF($B{r}="","",IFERROR(IF(INDEX(Weekly_DR!${CL(C0)}:${CLAST},{mrow},{n})="","",INDEX(Weekly_DR!${CL(C0)}:${CLAST},{mrow},{n})),""))', CAL, NUM)
+    r = r0 + 1 + TOPN; rows.append(r)
+    put(SDW, r, 1, f"=A{r0}", F(color="A6A6A6")); put(SDW, r, 2, "기타", F(color="5F5E5A"))
+    for n in range(1, NW + 1):
+        L = CL(4 + n)
+        put(SDW, r, 4 + n, f'=IF({L}{DRROW[i]}="","",MAX(0,{L}{DRROW[i]}-SUM({L}{r0+1}:{L}{r0+TOPN})))', CAL, NUM)
+    TBLK[i] = (r0, rows)
 def at_row(r, wk):
-    rg = f"Weekly_DR!${CL(C0)}${r}:${CLAST}${r}"
+    rg = f"Step_DR_주간!${CL(SDC0)}${r}:${SDLAST}${r}"
     return f'IF(OR(({wk})<1,({wk})>52),"",IF(INDEX({rg},1,{wk})="","",INDEX({rg},1,{wk})))'
+KR = "Defect_WoW!$S:$S"
+def step_rate(stepx, wk):
+    m = f"MATCH({stepx},Step_DR_주간!$A$6:$A${TOT-1},0)+5"
+    return f'IFERROR(IF(OR(({wk})<1,({wk})>52),"",IF(INDEX(Step_DR_주간!$E:$BD,{m},{wk})="","",INDEX(Step_DR_주간!$E:$BD,{m},{wk}))),"")'
+def rate2(stepx, defx, wk):
+    return f'IF(OR({defx}="",{defx}="DR"),{step_rate(stepx, wk)},{rate_at(stepx + "&\"|\"&" + defx, wk)})'
+WLAST = 2000
 
 # ============================ Issue_Log ============================
 title(IL, "Issue Log (DR issue 등록 양식 · 1행 = issue 1건)", "등록 : Issue_후보 시트에 뜬 항목 확인 → 맨 아래 빈 행에 ① 입력 (ID 는 우측 '다음 Issue ID' 사용) · 분석하면서 ② RCA 요약 · ③ 대책/F·U 를 채움 · 상세 RCA(그림 포함)는 Word 보고서로 작성 후 파일명 기입")
@@ -187,12 +266,12 @@ for i in range(NI):
     yr = f'YEAR({W01C})'
     short = f'"ISS-"&RIGHT(A{r},2)&" "&C{r}&" "&D{r}'
     prev = f"{CL(HC+2)}{r-1}" if i else '""'
-    calc = {6: f'=IF(OR(C{r}="",B{r}=""),"",{rate_at(key, f"B{r}")})',
-            7: f'=IF(C{r}="","",{rate_at(key, WK)})',
+    calc = {6: f'=IF(OR(C{r}="",B{r}=""),"",{rate2(f"C{r}", f"D{r}", f"B{r}")})',
+            7: f'=IF(C{r}="","",{rate2(f"C{r}", f"D{r}", WK)})',
             8: f'=IF(OR(F{r}="",G{r}=""),"",G{r}-F{r})',
-            9: f'=IF(C{r}="","",IFERROR(INDEX(Weekly_DR!$F$1:$F${WLAST},MATCH({key},{KR},0)),""))',
+            9: f'=IF(C{r}="","",IFERROR(INDEX(Defect_WoW!$C:$C,MATCH({key},{KR},0)),IFERROR(INDEX(Step_DR_주간!$C:$C,MATCH(C{r},Step_DR_주간!$A$6:$A${TOT-1},0)+5),"")))',
             22: (f'=IF(A{r}="","",IF(U{r}="Close","Close",IF(AND(ISNUMBER(I{r}),ISNUMBER(G{r}),'
-                 f'N({rate_at(key, WK+"-1")})>0,N({rate_at(key, WK+"-2")})>0,G{r}<=I{r},N({rate_at(key, WK+"-1")})<=I{r},N({rate_at(key, WK+"-2")})<=I{r}),"Close 가능","")))'),
+                 f'N({rate2(f"C{r}", f"D{r}", WK+"-1")})>0,N({rate2(f"C{r}", f"D{r}", WK+"-2")})>0,G{r}<=I{r},N({rate2(f"C{r}", f"D{r}", WK+"-1")})<=I{r},N({rate2(f"C{r}", f"D{r}", WK+"-2")})<=I{r}),"Close 가능","")))'),
             25: f'=IF(OR(A{r}="",B{r}=""),"",IF(X{r}<>"",X{r}-B{r},{WK}-B{r}))',
             28: f'=IF(AA{r}="","",HYPERLINK(\'설정\'!$B$15&AA{r},"열기"))'}
     for c in range(1, HC):
@@ -208,7 +287,7 @@ for i in range(NI):
     for k, f in hc.items(): put(IL, r, HC + k, f, F(size=8, color="A6A6A6"), fill=CALC)
     IL.row_dimensions[r].height = 32
 for k in range(6): IL.column_dimensions[CL(HC + k)].hidden = True
-dv(IL, "='설정'!$H$5:$H$13", f"C{IL0}:C{ILL}"); dv(IL, LREF["Issue 상태"], f"U{IL0}:U{ILL}"); dv(IL, LREF["원인 구분"], f"M{IL0}:M{ILL}")
+dv(IL, STEPLIST, f"C{IL0}:C{ILL}"); dv(IL, LREF["Issue 상태"], f"U{IL0}:U{ILL}"); dv(IL, LREF["원인 구분"], f"M{IL0}:M{ILL}")
 for t, col in STS.items():
     IL.conditional_formatting.add(f"U{IL0}:U{ILL}", FormulaRule(formula=[f'U{IL0}="{t}"'], fill=PatternFill("solid", fgColor=col), font=Font(bold=True)))
 IL.conditional_formatting.add(f"V{IL0}:V{ILL}", FormulaRule(formula=[f'V{IL0}="Close 가능"'], fill=PatternFill("solid", fgColor="D4EDDA"), font=Font(bold=True, color="1E7B34")))
@@ -229,24 +308,30 @@ def il_by_key(keyexpr, col):
 def il_by_id(idexpr, col):
     return f'IFERROR(INDEX({ILR(col)},MATCH({idexpr},{ILR("A")},0)),"")'
 
+# ============================ Defect_WoW : issue 연계 칸 (Issue_Log 정의 후) ============================
+for r in range(SB0, SBL + 1):
+    put(DW, r, 18, f'=IF(B{r}="","",{il_by_key(f"A{r}&\"|\"&B{r}", "A")})', LNK)
+    put(DW, r, 20, f'=IF(AND(U{r}<>"",R{r}=""),"등록 필요","")', F(bold=True, color="C00000"))
+for rng in (f"N{SB0}:N{SBL}",):
+    for t, (bg, fg) in SIGF.items():
+        DW.conditional_formatting.add(rng, FormulaRule(formula=[f'N{SB0}="{t}"'], fill=PatternFill("solid", fgColor=bg), font=Font(bold=True, color=fg)))
+DW.conditional_formatting.add(f"P{SB0}:P{SBL}", FormulaRule(formula=[f'N(P{SB0})>={TCONS}'], fill=PatternFill("solid", fgColor="FFF3CD"), font=Font(bold=True, color="9C6500")))
+DW.conditional_formatting.add(f"K{SB0}:K{SBL}", FormulaRule(formula=[f'AND(ISNUMBER(K{SB0}),K{SB0}>0)'], font=Font(bold=True, color="C00000")))
+DW.conditional_formatting.add(f"K{SB0}:K{SBL}", FormulaRule(formula=[f'AND(ISNUMBER(K{SB0}),K{SB0}<0)'], font=Font(bold=True, color="1E7B34")))
+DW.conditional_formatting.add(f"A{SB0}:Z{SBL}", FormulaRule(formula=[f'AND($A{SB0}<>"",$A{SB0}<>$A{SB0-1})'], border=Border(top=Side(style="medium", color=NAVY))))
+
 # ============================ WoW_분석 ============================
 title(WOW, "WoW 분석 (금주 vs 전주) : 전부 자동", None)
-WOW["A2"] = f'="보고 주차 : "&\'설정\'!B7&"   |   판정 : step Δ ≥ "&TEXT({TA_S},"0.00")&"%p · defect Δ ≥ "&TEXT({TA_D},"0.00")&"%p 이면서 변화율 ≥ "&TEXT({TREL},"0%")&"  →  ▲ 상승 / ▼ 하락"'
+WOW["A2"] = f'="보고 주차 : "&\'설정\'!B7&"   |   판정 : step Δ ≥ "&TEXT({TA_S},"0.00")&"%p · defect Δ ≥ "&TEXT({TA_D},"0.00")&"%p 이면서 변화율 ≥ "&TEXT({TREL},"0%")&"  →  ▲ 상승 / ▼ 하락   |   세부 defect 전체 = Defect_WoW 시트"'
 WOW["A2"].font = F(size=9, color="5F5E5A")
 WOW["A4"] = "① Step DR 요약"; WOW["A4"].font = F(bold=True, size=12, color=NAVY)
 ah = [("Step", 7), ("MI 계측 step", 17), ("Target", 7), ("UCL", 7)] + [(None, 7)] * 6 + [("Δ (%p)", 8), ("Δ %", 7), ("4주 평균", 8), ("판정", 8), ("UCL", 6),
       ("연속\n상승", 6), ("주요 기여 defect", 13), ("기여 Δ\n(%p)", 8), ("기여율", 7), ("연계 Issue (open)", 17), ("자동 요약 문구 (주간보고용)", 70), ("Issue 후보", 10)]
 for j, (h, w) in enumerate(ah): hdr(WOW, 5, j + 1, h, w, calc=True)
 for k in range(6):
-    off = 5 - k
-    WOW.cell(row=5, column=5 + k, value=f"={wlab(off)}")
+    off = 5 - k; WOW.cell(row=5, column=5 + k, value=f"={wlab(off)}")
 WOW.cell(row=5, column=9).value = f'="전주 "&{wlab(1)}'; WOW.cell(row=5, column=10).value = f'="금주 "&{wlab(0)}'
 WOW.row_dimensions[5].height = 30
-SB_H = 35; SB0 = SB_H + 1
-sbrow = {}; r = SB0
-for i in range(len(D.STEPS)):
-    for k in range(D.NSLOT): sbrow[(i, k)] = r; r += 1
-SBL = r - 1
 def week_cols(r, src_row):
     for k in range(6):
         off = 5 - k
@@ -259,37 +344,15 @@ def judge_cols(r, thr):
     put(WOW, r, 14, f'=IF(K{r}="","",IF(AND(K{r}>={thr},OR(N(I{r})=0,K{r}/I{r}>={TREL})),"▲ 상승",IF(AND(K{r}<=-{thr},N(I{r})<>0,-K{r}/I{r}>={TREL}),"▼ 하락","- 유지")))', F(bold=True))
     put(WOW, r, 15, f'=IF(OR(J{r}="",D{r}=""),"",IF(J{r}>D{r},"초과",""))', F(bold=True, color="C00000"))
     put(WOW, r, 16, f'=IF(OR(J{r}="",I{r}=""),"",IF(J{r}>I{r},1+IF(AND(H{r}<>"",I{r}>H{r}),1+IF(AND(G{r}<>"",H{r}>G{r}),1+IF(AND(F{r}<>"",G{r}>F{r}),1+IF(AND(E{r}<>"",F{r}>E{r}),1,0),0),0),0),0))', CAL, "0")
-WOW[f"A{SB_H-1}"] = "③ 세부 defect WoW (step 별)"; WOW[f"A{SB_H-1}"].font = F(bold=True, size=12, color=NAVY)
-bh = ["Step", "Defect", "Target", "UCL"] + [None] * 6 + ["Δ (%p)", "Δ %", "4주 평균", "판정", "UCL", "연속\n상승", "rank key", "연계 Issue (open)", "key", "Issue 후보", "후보 사유", "h_cand"]
-for j, h in enumerate(bh): hdr(WOW, SB_H, j + 1, h, calc=True)
-for k in range(6):
-    off = 5 - k; WOW.cell(row=SB_H, column=5 + k, value=f"={wlab(off)}")
-WOW.row_dimensions[SB_H].height = 30
-for (i, k), r in sbrow.items():
-    src = DRROW[i] + 2 + k
-    put(WOW, r, 1, f"=Weekly_DR!A{src}", LNK); put(WOW, r, 2, f'=IF(Weekly_DR!D{src}="","",Weekly_DR!D{src})', LNK, al=LEFT)
-    put(WOW, r, 3, f'=IF(Weekly_DR!F{src}="","",Weekly_DR!F{src})', LNK, NUM); put(WOW, r, 4, f'=IF(Weekly_DR!G{src}="","",Weekly_DR!G{src})', LNK, NUM)
-    week_cols(r, src); judge_cols(r, TA_D)
-    put(WOW, r, 17, f'=IF(K{r}="","",K{r}+ROW()/1E9)', F(color="A6A6A6", size=8), "0.0000", CALC)
-    put(WOW, r, 18, f'=IF(B{r}="","",{il_by_key(f"A{r}&\"|\"&B{r}", "A")})', LNK)
-    put(WOW, r, 19, f'=IF(B{r}="","",A{r}&"|"&B{r})', F(size=8, color="A6A6A6"), fill=CALC)
-    reason = f'IF(N{r}="▲ 상승","상승 ","")&IF(O{r}="초과","UCL초과 ","")&IF(N(P{r})>={TCONS},P{r}&"주연속상승","")'
-    put(WOW, r, 21, f'=IF(OR(B{r}="",J{r}=""),"",TRIM({reason}))', CAL)
-    put(WOW, r, 20, f'=IF(AND(U{r}<>"",R{r}=""),"등록 필요","")', F(bold=True, color="C00000"))
-    put(WOW, r, 22, f'=IF(T{r}="등록 필요",ROW(),"")', F(size=8, color="A6A6A6"), fill=CALC)
-    if k == 0:
-        for c in range(1, 23): WOW.cell(row=r, column=c).border = Border(left=thin, right=thin, bottom=thin, top=Side(style="medium", color=NAVY))
 SA0 = 6
 for i, st in enumerate(D.STEPS + [None]):
     r = SA0 + i; src = DRROW[i] if st else TOT
-    put(WOW, r, 1, f"=Weekly_DR!A{src}", LNK); put(WOW, r, 2, f"=Weekly_DR!B{src}", LNK, al=LEFT)
-    put(WOW, r, 3, f"=Weekly_DR!F{src}", LNK, NUM); put(WOW, r, 4, f"=Weekly_DR!G{src}", LNK, NUM)
+    put(WOW, r, 1, f"=Step_DR_주간!A{src}", LNK); put(WOW, r, 2, f"=Step_DR_주간!B{src}", LNK, al=LEFT)
+    put(WOW, r, 3, f"=Step_DR_주간!C{src}", LNK, NUM); put(WOW, r, 4, f"=Step_DR_주간!D{src}", LNK, NUM)
     week_cols(r, src); judge_cols(r, TA_S)
     if st:
-        a, b = sbrow[(i, 0)], sbrow[(i, D.NSLOT - 1)]
-        kr, nr = f"$K${a}:$K${b}", f"$B${a}:$B${b}"
-        put(WOW, r, 18, f'=IF(K{r}="","",IF(K{r}>=0,MAX({kr}),MIN({kr})))', F(bold=True), "+0.00;-0.00;0.00")
-        put(WOW, r, 17, f'=IF(R{r}="","",IFERROR(INDEX({nr},MATCH(R{r},{kr},0)),""))', F(bold=True, color=BLUE))
+        put(WOW, r, 18, f'=IF(K{r}="","",IF(K{r}>=0,_xlfn.MAXIFS({DWR("K")},{DWR("A")},A{r}),_xlfn.MINIFS({DWR("K")},{DWR("A")},A{r})))', F(bold=True), "+0.00;-0.00;0.00")
+        put(WOW, r, 17, f'=IF(R{r}="","",IFERROR(INDEX({DWR("B")},MATCH(A{r}&"|"&TEXT(R{r},"0.000000"),{DWR("X")},0)),""))', F(bold=True, color=BLUE))
         put(WOW, r, 19, f'=IF(OR(R{r}="",N(K{r})=0),"",R{r}/K{r})', CAL, "0%")
         put(WOW, r, 20, f'=IFERROR(INDEX({ILR("A")},MATCH(A{r},{ILR(H(0))},0))&IF(COUNTIF({ILR(H(0))},A{r})>1," 외 "&(COUNTIF({ILR(H(0))},A{r})-1)&"건",""),"")', LNK)
         put(WOW, r, 21, (f'=IF(J{r}="","",A{r}&" "&B{r}&" DR "&TEXT(J{r},"0.00")&"% (전주 "&TEXT(I{r},"0.00")&"%, "&TEXT(K{r},"+0.00;-0.00;0.00")&"%p, "'
@@ -317,24 +380,19 @@ for blk, (lab, fn, cmp, r0) in enumerate([("▲ 상승", "LARGE", ">0", 19), ("�
     WOW.merge_cells(start_row=r0, start_column=6, end_row=r0, end_column=8)
     for k in range(5):
         r = r0 + 1 + k
-        key = f"{fn}($Q${SB0}:$Q${SBL},{k+1})"; m = f"MATCH({key},$Q${SB0}:$Q${SBL},0)"; ok = f'IFERROR({key}{cmp},FALSE)'
+        key = f"{fn}({DWR('Q')},{k+1})"; m = f"MATCH({key},{DWR('Q')},0)"; ok = f'IFERROR({key}{cmp},FALSE)'
         put(WOW, r, 1, k + 1, CAL)
-        put(WOW, r, 2, f'=IF({ok},INDEX($A${SB0}:$A${SBL},{m})&" "&INDEX($B${SB0}:$B${SBL},{m}),"")', F(bold=True), al=LEFT)
+        put(WOW, r, 2, f'=IF({ok},INDEX({DWR("A")},{m})&" "&INDEX({DWR("B")},{m}),"")', F(bold=True), al=LEFT)
         for j, col in enumerate(["I", "J", "K"]):
-            put(WOW, r, 3 + j, f'=IF({ok},INDEX(${col}${SB0}:${col}${SBL},{m}),"")', F(bold=(col == "K"), color=("C00000" if blk == 0 else "1E7B34") if col == "K" else "000000"), NUM if col != "K" else "+0.00;-0.00;0.00")
-        put(WOW, r, 6, f'=IF({ok},INDEX($R${SB0}:$R${SBL},{m}),"")', LNK)
+            put(WOW, r, 3 + j, f'=IF({ok},INDEX({DWR(col)},{m}),"")', F(bold=(col == "K"), color=("C00000" if blk == 0 else "1E7B34") if col == "K" else "000000"), NUM if col != "K" else "+0.00;-0.00;0.00")
+        put(WOW, r, 6, f'=IF({ok},INDEX({DWR("R")},{m}),"")', LNK)
         for cc in (7, 8): WOW.cell(row=r, column=cc).border = BOX
         WOW.merge_cells(start_row=r, start_column=6, end_row=r, end_column=8)
-for rng in (f"N{SA0}:N{SAL}", f"N{SB0}:N{SBL}"):
-    for t, (bg, fg) in SIGF.items():
-        WOW.conditional_formatting.add(rng, FormulaRule(formula=[f'{rng.split(":")[0]}="{t}"'], fill=PatternFill("solid", fgColor=bg), font=Font(bold=True, color=fg)))
-for rng in (f"P{SA0}:P{SAL}", f"P{SB0}:P{SBL}"):
-    WOW.conditional_formatting.add(rng, FormulaRule(formula=[f'N({rng.split(":")[0]})>={TCONS}'], fill=PatternFill("solid", fgColor="FFF3CD"), font=Font(bold=True, color="9C6500")))
-for rng in (f"K{SA0}:K{SAL}", f"K{SB0}:K{SBL}"):
-    a = rng.split(":")[0]
-    WOW.conditional_formatting.add(rng, FormulaRule(formula=[f'AND(ISNUMBER({a}),{a}>0)'], font=Font(bold=True, color="C00000")))
-    WOW.conditional_formatting.add(rng, FormulaRule(formula=[f'AND(ISNUMBER({a}),{a}<0)'], font=Font(bold=True, color="1E7B34")))
-WOW.conditional_formatting.add(f"A{SB0}:V{SBL}", FormulaRule(formula=[f'$B{SB0}=""'], font=Font(color="D9D9D9")))
+for t, (bg, fg) in SIGF.items():
+    WOW.conditional_formatting.add(f"N{SA0}:N{SAL}", FormulaRule(formula=[f'N{SA0}="{t}"'], fill=PatternFill("solid", fgColor=bg), font=Font(bold=True, color=fg)))
+WOW.conditional_formatting.add(f"P{SA0}:P{SAL}", FormulaRule(formula=[f'N(P{SA0})>={TCONS}'], fill=PatternFill("solid", fgColor="FFF3CD"), font=Font(bold=True, color="9C6500")))
+WOW.conditional_formatting.add(f"K{SA0}:K{SAL}", FormulaRule(formula=[f'AND(ISNUMBER(K{SA0}),K{SA0}>0)'], font=Font(bold=True, color="C00000")))
+WOW.conditional_formatting.add(f"K{SA0}:K{SAL}", FormulaRule(formula=[f'AND(ISNUMBER(K{SA0}),K{SA0}<0)'], font=Font(bold=True, color="1E7B34")))
 WOW.freeze_panes = "C6"
 
 # ============================ Issue_후보 ============================
@@ -349,17 +407,17 @@ ch_ = [("No", 5), ("Step", 8), ("MI 계측 step", 16), ("Defect", 13), ("후보 
 for j, (h, w) in enumerate(ch_): hdr(CAND, 8, j + 1, h, w, calc=True)
 for k in range(15):
     r = 9 + k
-    rn = f'SMALL(WoW_분석!$V${SB0}:$V${SBL},{k+1})'
-    g = lambda col: f'=IFERROR(INDEX(WoW_분석!${col}:${col},{rn}),"")'
+    rn = f'SMALL(Defect_WoW!$V${SB0}:$V${SBL},{k+1})'
+    g = lambda col: f'=IFERROR(INDEX(Defect_WoW!${col}:${col},{rn}),"")'
     put(CAND, r, 1, f'=IF(B{r}="","",{k+1})', CAL)
-    put(CAND, r, 2, g("A"), F(bold=True)); put(CAND, r, 3, f'=IF(B{r}="","",IFERROR(INDEX(Weekly_DR!$B$1:$B${WLAST},MATCH(B{r}&"|DR",{KR},0)),""))', CAL, al=LEFT)
+    put(CAND, r, 2, g("A"), F(bold=True)); put(CAND, r, 3, f'=IF(B{r}="","",IFERROR(INDEX(Step_Master!$B:$B,MATCH(B{r},Step_Master!$A:$A,0)),""))', CAL, al=LEFT)
     put(CAND, r, 4, g("B"), F(bold=True)); put(CAND, r, 5, g("U"), F(color="C00000"))
     put(CAND, r, 6, g("I"), CAL, NUM); put(CAND, r, 7, g("J"), F(bold=True), NUM); put(CAND, r, 8, g("K"), F(bold=True, color="C00000"), "+0.00;-0.00;0.00")
     put(CAND, r, 9, g("D"), CAL, NUM)
     put(CAND, r, 10, f'=IF(B{r}="","","ISS-"&YEAR({W01C})&"-"&TEXT(COUNTA({ILR("A")})+{k+1},"00"))', F(bold=True, color="C00000"), fill=YEL)
-CAND["A25"] = '=IF(COUNT(WoW_분석!$V$' + str(SB0) + ':$V$' + str(SBL) + ')=0,"✔ 이번 주 신규 issue 후보 없음","※ 후보 "&COUNT(WoW_분석!$V$' + str(SB0) + ':$V$' + str(SBL) + ')&"건 : 확인 후 Issue_Log 에 등록 또는 Weekly_Comment 에 미등록 사유 기록")'
+CAND["A25"] = '=IF(COUNT(Defect_WoW!$V$' + str(SB0) + ':$V$' + str(SBL) + ')=0,"✔ 이번 주 신규 issue 후보 없음","※ 후보 "&COUNT(Defect_WoW!$V$' + str(SB0) + ':$V$' + str(SBL) + ')&"건 : 확인 후 Issue_Log 에 등록 또는 Weekly_Comment 에 미등록 사유 기록")'
 CAND["A25"].font = F(bold=True, color=BLUE)
-N_CAND = f'COUNT(WoW_분석!$V${SB0}:$V${SBL})'
+N_CAND = f'COUNT(Defect_WoW!$V${SB0}:$V${SBL})'
 CANDL = "Issue_후보!$L$23"
 for k in range(15):
     r = 9 + k
@@ -376,7 +434,7 @@ for i in range(150):
     r = 5 + i; x = cms[i] if i < len(cms) else None
     put(CM, r, 1, x[0] if x else None); put(CM, r, 2, f'=IF(A{r}="","","W"&TEXT(A{r},"00"))', CAL, fill=CALC)
     put(CM, r, 3, x[1] if x else None)
-    put(CM, r, 4, f'=IF(C{r}="","",IFERROR(INDEX(Weekly_DR!$B$1:$B${WLAST},MATCH(C{r}&"|DR",{KR},0)),""))', LNK, al=LEFT)
+    put(CM, r, 4, f'=IF(C{r}="","",IFERROR(INDEX(Step_Master!$B:$B,MATCH(C{r},Step_Master!$A:$A,0)),""))', LNK, al=LEFT)
     put(CM, r, 5, x[2] if x else None); put(CM, r, 6, x[3] if x else None, al=LEFT); put(CM, r, 7, x[4] if x else None, al=LEFT)
     put(CM, r, 8, x[5] if x else None); put(CM, r, 9, "조OO" if x else None)
     CM.row_dimensions[r].height = 28
@@ -384,20 +442,19 @@ dv(CM, LREF["코멘트 구분"], "E5:E154"); dv(CM, "='설정'!$H$5:$H$13", "C5:
 CM.freeze_panes = "D5"; CM.auto_filter.ref = "A4:I154"
 
 # ============================ Step_Trend ============================
-title(TR, "Step 별 세부 defect 구성 추이 (stacked)", "막대 높이 = step DR · 색 = 세부 defect · PPT 9번 장표 : 그래프 9개를 Ctrl+클릭으로 모두 선택 → 복사 → PPT 붙여넣기")
-for i, (code, name, *_r, defs) in enumerate(D.STEPS):
-    r0 = DRROW[i]
-    TR.cell(row=3 + i, column=40, value=f'=Weekly_DR!A{r0}&" "&Weekly_DR!B{r0}&" (%)"').font = F(color="FFFFFF")
+title(TR, "Step 별 세부 defect 구성 추이 (stacked : 보고 주차 상위 5 + 기타)", "막대 높이 = step DR · defect 수가 늘어도 상위 5개 + 기타로 자동 정리 · PPT 9번 장표 : 그래프 9개를 Ctrl+클릭으로 모두 선택 → 복사 → PPT 붙여넣기")
+for i, (code, name, *_r) in enumerate(D.STEPS):
+    r0, rows = TBLK[i]
+    TR.cell(row=3 + i, column=40, value=f'=Step_DR_주간!A{DRROW[i]}&" "&Step_DR_주간!B{DRROW[i]}&" (%) : 상위 5 + 기타"').font = F(color="FFFFFF")
     bc = BarChart(); bc.type = "col"; bc.grouping = "stacked"; bc.overlap = 100; bc.gapWidth = 35
-    for k in range(len(defs)):
-        rr = r0 + 2 + k
-        s = Series(Reference(WD, min_col=C0, max_col=C0 + NW - 1, min_row=rr), title=None)
-        s.tx = SeriesLabel(strRef=StrRef(f"'Weekly_DR'!$D${rr}", strCache=StrData(ptCount=1, pt=[StrVal(idx=0, v=defs[k][0])])))
-        bc.series.append(s)
-    bc.set_categories(Reference(WD, min_col=C0, max_col=C0 + NW - 1, min_row=5))
+    for k, rr in enumerate(rows):
+        sr = Series(Reference(SDW, min_col=SDC0, max_col=SDC0 + NW - 1, min_row=rr), title=None)
+        sr.tx = SeriesLabel(strRef=StrRef(f"'Step_DR_주간'!$B${rr}", strCache=StrData(ptCount=1, pt=[StrVal(idx=0, v=(f"top{k+1}" if k < TOPN else "기타"))])))
+        bc.series.append(sr)
+    bc.set_categories(Reference(SDW, min_col=SDC0, max_col=SDC0 + NW - 1, min_row=5))
     bc.title = Title(tx=Text(strRef=StrRef(f"'Step_Trend'!$AN${3+i}", strCache=StrData(ptCount=1, pt=[StrVal(idx=0, v=f"{code} {name} (%)")]))), overlay=False)
     bc.height = 7.2; bc.width = 17; bc.legend.position = "r"; bc.legend.overlay = False
-    bc.x_axis.tickLblSkip = 6; bc.x_axis.tickMarkSkip = 1; bc.x_axis.delete = False; bc.y_axis.delete = False; bc.y_axis.number_format = "0.0"
+    bc.x_axis.tickLblSkip = 6; bc.x_axis.delete = False; bc.y_axis.delete = False; bc.y_axis.number_format = "0.0"
     TR.add_chart(bc, f"{'A' if i % 2 == 0 else 'K'}{4 + (i // 2) * 16}")
 TR.column_dimensions["AN"].hidden = True
 
@@ -482,16 +539,16 @@ for k in range(8):
     off = 7 - k; hdr(DASH, 8, hc0 + 1 + k, f"={wlab(off)}", 7)
 for i in range(len(D.STEPS)):
     r = 9 + i
-    put(DASH, r, hc0, f"=Weekly_DR!A{DRROW[i]}", LNK)
+    put(DASH, r, hc0, f"=Step_DR_주간!A{DRROW[i]}", LNK)
     for k in range(8):
         off = 7 - k; put(DASH, r, hc0 + 1 + k, f"={at_row(DRROW[i], WK + (f'-{off}' if off else ''))}", CAL, NUM)
     DASH.conditional_formatting.add(f"{CL(hc0+1)}{r}:{CL(hc0+8)}{r}", ColorScaleRule(start_type="min", start_color="C6EFCE", mid_type="percentile", mid_value=50, mid_color="FFEB9C", end_type="max", end_color="F4A6A6"))
 bc = BarChart(); bc.type = "col"; bc.grouping = "stacked"; bc.overlap = 100; bc.gapWidth = 40
 for i, (code, *_r) in enumerate(D.STEPS):
-    s = Series(Reference(WD, min_col=C0, max_col=C0 + NW - 1, min_row=DRROW[i]), title=None)
-    s.tx = SeriesLabel(strRef=StrRef(f"'Weekly_DR'!$A${DRROW[i]}", strCache=StrData(ptCount=1, pt=[StrVal(idx=0, v=code)])))
+    s = Series(Reference(SDW, min_col=SDC0, max_col=SDC0 + NW - 1, min_row=DRROW[i]), title=None)
+    s.tx = SeriesLabel(strRef=StrRef(f"'Step_DR_주간'!$A${DRROW[i]}", strCache=StrData(ptCount=1, pt=[StrVal(idx=0, v=code)])))
     bc.series.append(s)
-bc.set_categories(Reference(WD, min_col=C0, max_col=C0 + NW - 1, min_row=5))
+bc.set_categories(Reference(SDW, min_col=SDC0, max_col=SDC0 + NW - 1, min_row=5))
 bc.title = f"{D.LAYER} 총 DR 추이 (step 별 누적, %)"; bc.height = 9; bc.width = 26; bc.legend.position = "r"
 bc.x_axis.tickLblSkip = 4; bc.x_axis.delete = False; bc.y_axis.delete = False; bc.y_axis.number_format = "0.0"
 DASH.add_chart(bc, f"A{DL+2}")
@@ -552,7 +609,7 @@ for k, fn in [(1, "LARGE"), (2, "LARGE"), (1, "SMALL")]:
     rr = f"MATCH({fn}({rk},{k}),{rk},0)+{SA0-1}"
     g = lambda col: f"INDEX(WoW_분석!${col}:${col},{rr})"
     dkey = f'{g("A")}&"|"&{g("Q")}'
-    dp = f"INDEX(WoW_분석!$I:$I,MATCH({dkey},WoW_분석!$S:$S,0))"; dc = f"INDEX(WoW_분석!$J:$J,MATCH({dkey},WoW_분석!$S:$S,0))"
+    dp = f"INDEX(Defect_WoW!$I:$I,MATCH({dkey},Defect_WoW!$S:$S,0))"; dc = f"INDEX(Defect_WoW!$J:$J,MATCH({dkey},Defect_WoW!$S:$S,0))"
     cause = f'IFERROR(IF({il_by_key(dkey, "N")}<>"",{il_by_key(dkey, "N")}&" ("&{il_by_key(dkey, "A")}&")",IF({g("T")}<>"","step issue : "&{g("T")},"issue 미등록 → 확인 필요")),"")'
     mv_rows.append([f'=IFERROR({g("N")},"")',
                     f'=IFERROR({g("A")}&" "&{g("B")}&" "&TEXT({g("I")},"0.00")&" → "&TEXT({g("J")},"0.00")&"% ("&TEXT({g("K")},"+0.00;-0.00;0.00")&"%p)"&IF({g("O")}="초과",", UCL 초과",""),"")',
@@ -593,7 +650,7 @@ bar("④", "총 DR 추이 차트 데이터 (26주 창 : 보고 주차가 26 미�
 title_cell("제목", f'={LAYER}&" 총 DR 추이 (step 별 누적) —> "&{WKS}&" "&TEXT(WoW_분석!J{TOTR},"0.00")&"% ("&TEXT(WoW_분석!K{TOTR},"+0.00;-0.00;0.00")&"%p) · 직전 4주 평균 "&TEXT(WoW_분석!M{TOTR},"0.00")&"%"', "t4")
 r0 = row[0]
 hdr(PB, r0, 2, "주차")
-for i in range(len(D.STEPS)): hdr(PB, r0, 3 + i, f"=Weekly_DR!A{DRROW[i]}")
+for i in range(len(D.STEPS)): hdr(PB, r0, 3 + i, f"=Step_DR_주간!A{DRROW[i]}")
 for k in range(26):
     rr = r0 + 1 + k; wk_ = f"(MAX(1,{WK}-25)+{k})"
     put(PB, rr, 2, f'="W"&TEXT({wk_},"00")', CAL)
@@ -662,7 +719,7 @@ stp, dft = g7("C"), g7("D")
 stidx = f"MATCH({stp},WoW_분석!$A${SA0}:$A${SAL-1},0)"
 wr = lambda col: f"INDEX(WoW_분석!${col}${SA0}:${col}${SAL-1},{stidx})"
 dkey7 = f'{stp}&"|"&{dft}'
-dfx = lambda col: f"INDEX(WoW_분석!${col}:${col},MATCH({dkey7},WoW_분석!$S:$S,0))"
+dfx = lambda col: f"INDEX(Defect_WoW!${col}:${col},MATCH({dkey7},Defect_WoW!$S:$S,0))"
 title_cell("제목 1줄", f'=IFERROR({stp}&" "&{wr("B")}&" DR "&TEXT({wr("J")},"0.00")&"%"&IF({wr("O")}="초과"," UCL 초과","")&" : "&{dft}&" "&TEXT({dfx("I")},"0.00")&" → "&TEXT({dfx("J")},"0.00")&"% ("&TEXT({dfx("K")},"+0.00;-0.00;0.00")&"%p)","")', "t7a")
 title_cell("제목 2줄", f'=IFERROR("—> "&{g7("N")},"")', "t7b")
 r0 = row[0]
@@ -670,8 +727,8 @@ hh = ["Defect", f"={wlab(3)}", f"={wlab(2)}", f"={wlab(1)}", f"={wlab(0)}", "Δ 
 for j, h_ in enumerate(hh): hdr(PB, r0, 2 + j, h_)
 for k in range(6):
     rr = r0 + 1 + k
-    sb = f"(({stidx})-1)*{D.NSLOT}+{k+1}"
-    gb = lambda col: f"INDEX(WoW_분석!${col}${SB0}:${col}${SBL},{sb})"
+    mrow = f'MATCH({stp}&"#{k+1}",Defect_WoW!$W:$W,0)'
+    gb = lambda col: f"INDEX(Defect_WoW!${col}:${col},{mrow})"
     put(PB, rr, 2, f'=IFERROR(IF({gb("B")}="","",{gb("B")}),"")', F(bold=True))
     for j, col in enumerate(["G", "H", "I", "J"]): put(PB, rr, 3 + j, f'=IFERROR({T2(gb(col))},"")', CAL)
     put(PB, rr, 7, f'=IFERROR({TD(gb("K"))},"")', F(bold=True)); put(PB, rr, 8, f'=IFERROR({T2(gb("C"))},"")', CAL); put(PB, rr, 9, f'=IFERROR({T2(gb("D"))},"")', CAL)
@@ -692,8 +749,7 @@ row[0] = r0 + 11
 r0 = row[0]
 hdr(PB, r0, 2, "주차")
 for k in range(6):
-    sb = f"(({stidx})-1)*{D.NSLOT}+{k+1}"
-    hdr(PB, r0, 3 + k, f'=IFERROR(IF(INDEX(WoW_분석!$B${SB0}:$B${SBL},{sb})="","",INDEX(WoW_분석!$B${SB0}:$B${SBL},{sb})),"")')
+    hdr(PB, r0, 3 + k, f'=IFERROR(INDEX(Defect_WoW!$B:$B,MATCH({stp}&"#{k+1}",Defect_WoW!$W:$W,0)),"")')
 for j in range(12):
     off = 11 - j; rr = r0 + 1 + j
     put(PB, rr, 2, f"={wlab(off)}", CAL)
@@ -702,7 +758,7 @@ for j in range(12):
         put(PB, rr, 3 + k, f'=IF({hcell}="","",{rate_at(f"{stp}&\"|\"&{hcell}", WK + (f"-{off}" if off else ""))})', CAL, NUM)
     PB.row_dimensions[rr].height = 15
 RANGES["c7"] = f"B{r0}:H{r0+12}"; row[0] = r0 + 13
-note("※ 표(세부 defect WoW) → PPT 7번 좌측 표 · 차트 데이터(12주) → 좌측 stacked 차트 · RCA 요약표 → 우측 표 · RCA 요약 내용은 Issue_Log ② ③ 칸에서 옴")
+note("※ 세부 defect 는 보고 주차 rate 상위 6개 · 표(세부 defect WoW) → PPT 7번 좌측 표 · 차트 데이터(12주) → 좌측 stacked 차트 · RCA 요약표 → 우측 표 · RCA 요약 내용은 Issue_Log ② ③ 칸에서 옴")
 sp()
 # ---- 장표 8
 bar("⑧", "Issue 현황표 (open 먼저, 최대 10건)")
@@ -739,7 +795,7 @@ G["B2"] = ("[예시 파일] 2027 가상 데이터 · 보고 주차 W22 (자동) 
            "[빈 템플릿] Weekly_DR 좌측의 step·defect 명칭(예시)을 실제로 바꾼 뒤 사용 · Issue_Log 첫 행은 예시 (덮어쓰기)")
 G["B2"].font = F(size=10, bold=True, color="C00000")
 G["B4"] = "■ 한눈에 보기 : 매주 이 4단계만 반복"; G["B4"].font = F(size=13, bold=True, color=NAVY)
-flow = [("① 입력", "Weekly_DR", "세부 defect rate 를\n해당 주차 열에 입력", "예) W22 열\nMI06 nonwet = 0.71", "BDD7EE", "매주 목 · step 담당"),
+flow = [("① 입력", "Weekly_DR", "defect 1행씩 rate 입력\n(행 삽입·삭제 자유)", "예) W22 열\nMI06 nonwet = 0.71", "BDD7EE", "매주 목 · step 담당"),
         ("② 자동 분석", "Dashboard\nWoW_분석", "보고 주차 자동 적용\n상승/UCL/연속 판정", "예) MI06 SAT\n▲상승 · UCL 초과", "C6E0B4", "자동 (입력 없음)"),
         ("③ Issue", "Issue_후보 →\nIssue_Log", "후보 확인 → 등록\nRCA 요약 기록", "예) ISS-2027-06\nTCB #3 온도 offset", "FFE699", "모듈장 · issue 담당"),
         ("④ 보고", "PPT_보고자료 →\nPPT · Word", "제목·표 그대로\n복사 → 붙여넣기", "예) ③ 블록 →\n3번 장표 표", "F8CBAD", "매주 금 · 모듈장")]
@@ -758,7 +814,7 @@ G["B13"] = "■ 매주 순서 (W22 보고 예시)"; G["B13"].font = F(size=13, b
 hh = [("단계", 2, 2), ("시트", 3, 3), ("할 일", 5, 8), ("W22 예시", 9, 12)]
 for t, c1, c2 in hh:
     merge(G, 14, c1, c2); hdr(G, 14, c1, t)
-proc = [("① 입력", "Weekly_DR", "system 에서 뽑은 세부 defect rate 를 W22 열에 입력 (step 담당 각자). 새 defect 는 회색 빈 slot 에 이름·Target·UCL 입력", "MI06 SAT 블록 W22 열 : nonwet 0.71 / void 0.41 / resi 0.16 / crack 0.05"),
+proc = [("① 입력", "Weekly_DR", "system 에서 뽑은 세부 defect rate 를 W22 열에 입력 (step 담당 각자). 1행 = defect 1개 · 새 defect 는 행 삽입 후 Step code·Defect 입력, 없어진 defect 는 행 삭제", "MI06 SAT 행들 W22 열 : nonwet 0.71 / void 0.41 / resi 0.16 / crack 0.05 / delam 0.04"),
         ("② 주차 확인", "Dashboard", "맨 위 '적용 : W22' 확인. 노란 칸은 비워두면 데이터가 있는 마지막 주차가 자동 적용 (과거 주차를 다시 볼 때만 번호 입력)", "적용 : W22 (05/31~06/06) · 총 DR 4.96% (+0.53%p)"),
         ("③ 변동 확인", "Dashboard / WoW_분석", "▲상승 · UCL 초과 · 연속 상승 step 과 '주요 기여 defect' 확인. 자동 요약 문구 = 한 줄 보고 문장", "MI06 SAT 1.33% ▲ · UCL 초과 · nonwet +0.38%p 기여"),
         ("④ issue 판단", "Issue_후보", "열린 issue 없는 상승 defect 가 자동으로 뜸 → 계측 이상 여부 먼저 확인 → real 이면 등록", "(W22 등록 전) MI06 nonwet 상승·UCL초과 → 제안 ID ISS-2027-06"),
@@ -772,7 +828,7 @@ for k, (a, b, c, d) in enumerate(proc):
     G.cell(row=rr, column=4).border = Border()
     G.row_dimensions[rr].height = 44
 G["B23"] = "■ 자주 묻는 것"; G["B23"].font = F(size=13, bold=True, color=NAVY)
-faq = [("defect 가 많은 step 은?", "step 마다 defect 10칸이 준비되어 있음. 회색 빈 칸에 이름만 입력하면 DR 합계·분석·그래프에 자동 포함. 행 삽입은 하지 말 것 (수식 범위가 틀어짐)"),
+faq = [("defect 를 늘리고 줄이려면?", "Weekly_DR 에서 자유롭게 행 삽입 · 삭제 · 정렬. 입력 시트에는 수식이 없고, 모든 계산이 Step code 로 SUMIFS / key 로 찾아가므로 깨지지 않음. step 당 defect 개수 제한 없음 (전체 400행까지 분석)"),
        ("보고 주차는 어디서?", "Dashboard 맨 위 노란 칸. 비워두면 '데이터가 있는 마지막 주차' 자동. 지난주를 다시 보고 싶으면 번호(예 21) 입력 후 다시 비우기"),
        ("issue 는 언제 만드나?", "Issue_후보 시트에 뜨는 항목(상승·UCL 초과·3주 연속 상승 & 열린 issue 없음) 을 확인해서 판단. 계측 기인도 등록(원인 구분=계측 기인), 일시 변동이면 Weekly_Comment 에 사유만"),
        ("RCA 는 뭘 하는 건가?", "DR 이 오른 진짜 원인 찾기 : 계측 이상인지 → 어디 몰렸는지(설비·층·lot) → 무엇이 바뀌었는지(4M) → 원인 → 대책. Excel 엔 한 줄 요약(Issue_Log ②)만, 그림 들어가는 상세는 issue 별 Word 파일"),
@@ -785,8 +841,8 @@ for k, (q, a) in enumerate(faq):
     merge(G, rr, 4, 12); cc = G.cell(row=rr, column=4, value=a); cc.font = CAL; cc.alignment = LEFT
     G.row_dimensions[rr].height = 36
 G["B32"] = "■ 시트 구분 (탭 색)"; G["B32"].font = F(size=13, bold=True, color=NAVY)
-legend = [("입력", "Weekly_DR (rate) · Issue_Log (issue) · Weekly_Comment · RCA_계산기 · Dashboard 노란 칸 · PPT_보고자료 '차주 계획' 칸", "0000FF"),
-          ("자동", "Dashboard · WoW_분석 · Issue_후보 · PPT_보고자료 · Step_Trend (수정 금지)", "185FA5"),
+legend = [("입력", "Weekly_DR (rate) · Step_Master (step 이름·Target) · Issue_Log (issue) · Weekly_Comment · RCA_계산기 · Dashboard 노란 칸 · PPT_보고자료 '차주 계획' 칸", "0000FF"),
+          ("자동", "Dashboard · Step_DR_주간 · WoW_분석 · Defect_WoW · Issue_후보 · PPT_보고자료 · Step_Trend (수정 금지)", "185FA5"),
           ("설정", "설정 (판정 기준 %p · 드롭다운 목록 · RCA 폴더 경로)", "5F5E5A")]
 for k, (a, b, col) in enumerate(legend):
     rr = 33 + k
@@ -795,7 +851,7 @@ for k, (a, b, col) in enumerate(legend):
     G.row_dimensions[rr].height = 22
 G["B37"] = "※ 파란 글씨 = 입력 칸 · 검정/회색 바탕 = 자동 계산 · 초록 글씨 = 다른 시트에서 가져온 값"; G["B37"].font = F(size=9, color="5F5E5A")
 
-tabc = {"사용법": "C00000", "Weekly_DR": "0000FF", "Issue_Log": "0000FF", "Weekly_Comment": "0000FF", "RCA_계산기": "0000FF", "설정": "5F5E5A"}
+tabc = {"사용법": "C00000", "Weekly_DR": "0000FF", "Step_Master": "0000FF", "Issue_Log": "0000FF", "Weekly_Comment": "0000FF", "RCA_계산기": "0000FF", "설정": "5F5E5A"}
 for ws in wb.worksheets: ws.sheet_properties.tabColor = tabc.get(ws.title, BLUE)
 wb.active = 0
 wb.save(OUT); print("saved", OUT)

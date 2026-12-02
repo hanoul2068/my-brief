@@ -53,47 +53,60 @@ c.push(tip("핵심", "사람이 직접 하는 일은 ① Weekly_DR 에 rate 입�
 
 c.push(H1("1. 한눈에 보기"));
 c.push(img("01_flow.png")); c.push(cap("[그림 1] 매주 반복하는 4단계 (Excel '사용법' 시트 상단)"));
-c.push(B("① 입력 : Weekly_DR 시트에 이번 주 세부 defect rate 입력 (step 담당자 각자, 목요일까지)"));
+c.push(B("① 입력 : Weekly_DR 시트에 이번 주 세부 defect rate 입력 (1행 = defect 1개, 행 삽입·삭제 자유 · step 담당자 각자, 목요일까지)"));
 c.push(B("② 자동 분석 : 데이터가 들어간 마지막 주차가 '보고 주차' 로 자동 적용 → Dashboard · WoW_분석 갱신"));
 c.push(B("③ Issue : Issue_후보 시트에 뜬 항목 확인 → Issue_Log 에 등록 · 갱신 (상세 RCA 는 Word)"));
 c.push(B("④ 보고 : PPT_보고자료 시트에서 장표 번호별 제목·표를 복사 → PPT / Word 에 붙여넣기"));
 
 c.push(H1("2. 처음 1회 세팅"));
-c.push(N("Weekly_DR 왼쪽 파란 글씨 칸에 실제 MI 계측 step 이름, 세부 defect 이름, 담당, Target, UCL 을 입력 (예시 이름 덮어쓰기)"));
-c.push(N("defect 가 많은 step : step 마다 defect 칸이 10개 있음. 회색 빈 칸에 이름만 넣으면 DR 합계·분석·그래프에 자동 포함 (행 삽입 금지)"));
+c.push(N("Step_Master : MI 계측 step 9개의 code · 이름 · 담당 · step DR Target/UCL 입력 (예시 덮어쓰기)"));
+c.push(img("14_stepmaster.png", 480)); c.push(cap("[그림 2] Step_Master : step 정보 · defect 수는 Weekly_DR 행 수로 자동 집계"));
+c.push(N("Weekly_DR : 1행 = defect 1개. Step 칸(드롭다운으로 code 선택) · Defect 이름 · 담당 · Target · UCL 을 입력"));
+c.push(N("defect 개수 제한 없음 : 같은 step 의 defect 를 몇 개든 행으로 추가. 순서도 상관없음 (step 별로 모아두면 보기 좋음)"));
 c.push(N("설정 시트 : 상승 판정 기준 (step 0.05%p · defect 0.03%p · 변화율 20%) 과 연속 상승 주수(3) 확인 · 필요 시 조정"));
 c.push(N("빈 템플릿의 Issue_Log · Weekly_Comment 첫 행(예시 행) 삭제"));
 c.push(N("파일 위치 : Tracker 원본 = 15_DR_Monitoring/01_DR_Tracker_원본 · RCA Word = 15_DR_Monitoring/04_RCA_원인분석"));
-c.push(img("02_weekly_dr.png", 520)); c.push(cap("[그림 2] Weekly_DR : step 블록 (DR 행 = 자동 합계, defect 행 = 입력, 회색 = 빈 slot). W02~W19 열은 캡처 위해 숨김"));
+c.push(img("02_weekly_dr.png", 470)); c.push(cap("[그림 3] Weekly_DR : 값만 입력하는 시트 (남색 선 = step 경계, 빨강 = UCL 초과, 주황 테두리 = 보고 주차). W02~W19 열은 캡처 위해 숨김"));
+c.push(H2("defect 추가 · 삭제 (행 삽입 · 삭제 자유)"));
+c.push(table(["하고 싶은 것", "방법", "결과"], [
+  ["defect 추가", "원하는 위치에서 행 삽입 → Step code · Defect · Target · UCL 입력 → rate 입력", "step DR · 분석 · 그래프 · PPT 에 자동 포함"],
+  ["defect 삭제", "해당 행 삭제 (또는 그 주부터 rate 비워두기)", "step DR 에서 자동 제외"],
+  ["순서 변경 · 정렬", "행 잘라내기/붙여넣기 또는 데이터 → 정렬", "영향 없음"],
+  ["defect 이름 변경", "Defect 칸 수정 (단, 연결된 issue 가 있으면 Issue_Log Defect 칸도 같이 수정)", "이후 자동 반영"],
+  ["step 추가 · 이름 변경", "Step_Master 에서 수정 (9개 step 기준)", "전 시트 반영"]], [2.0, 4.8, 2.8], { firstBold: true }));
+c.push(gap(80));
+c.push(tip("왜 안 깨지나", "Weekly_DR 에는 수식이 하나도 없고 값만 있음. step DR 은 'Step code 가 같은 행의 합(SUMIFS)', 세부 분석은 '같은 행 번호를 그대로 읽는 미러 시트(Defect_WoW)', issue 연결은 'Step|Defect 이름(key)' 으로 찾아가기 때문에 행을 넣거나 지워도 끊어지는 참조가 없음. 단 1~5행 머리글과 주차 열(W01~W52)은 그대로 둘 것."));
+c.push(tip("경고 색", "Step 칸 빨강 = Step_Master 에 없는 code (오타) · Defect 칸 주황 = 같은 step 에 같은 defect 가 2번 입력됨 → 하나 삭제."));
 
 c.push(new Paragraph({ children: [new PageBreak()] }));
 c.push(H1("3. 매주 하는 일 (W22 예시)"));
 c.push(H2("Step 1. 세부 defect rate 입력 : Weekly_DR"));
-c.push(P("system 에서 추출한 세부 defect rate(%) 를 해당 주차 열에 입력. step DR 과 총 DR 은 자동 합산되고, UCL 을 넘은 칸은 빨갛게 표시됨."));
-c.push(ex("MI06 SAT 블록 W22 열 : nonwet 0.71 · void 0.41 · resi 0.16 · crack 0.05 → SAT DR 1.33 자동 (UCL 1.30 초과 → 빨강)"));
+c.push(P("system 에서 추출한 세부 defect rate(%) 를 해당 주차 열에 입력. step DR 과 총 DR 은 Step_DR_주간 시트에서 자동 합산되고, UCL 을 넘은 칸은 빨갛게 표시됨."));
+c.push(ex("MI06 행들 W22 열 : nonwet 0.71 · void 0.36 · resi 0.14 · crack 0.05 · delam 0.04 → SAT DR 1.30 자동 (UCL 1.27 초과 → 빨강)"));
+c.push(img("15_stepdr.png", 560)); c.push(cap("[그림 4] Step_DR_주간 (자동) : step DR = 같은 Step code 의 defect rate 합"));
 c.push(tip("팁", "system 에서 같은 순서로 뽑으면 열 단위로 '값 붙여넣기' 한 번에 입력 가능. 검사 die 수 행은 참고용 (선택)."));
 c.push(H2("Step 2. 보고 주차 확인 : Dashboard 맨 위"));
 c.push(P("노란 칸을 비워두면 '데이터가 들어간 마지막 주차' 가 자동으로 보고 주차가 됨. 오른쪽에 '적용 : W22 (05/31~06/06)' 로 표시. 지난 주차를 다시 볼 때만 번호(예 21)를 넣고, 다 보면 다시 비움."));
-c.push(img("03_dashboard.png")); c.push(cap("[그림 3] Dashboard : 보고 주차 지정 칸 · 카드 · step 표 · 8주 heat map"));
+c.push(img("03_dashboard.png")); c.push(cap("[그림 5] Dashboard : 보고 주차 지정 칸 · 카드 · step 표 · 8주 heat map"));
 c.push(H2("Step 3. 무엇이 올랐는지 확인 : Dashboard / WoW_분석"));
 c.push(P("step 별 금주 vs 전주 Δ, 판정(▲상승/▼하락), UCL 초과, 연속 상승 주수, 가장 크게 움직인 '주요 기여 defect' 와 기여율이 자동 계산됨. '자동 요약 문구' 열은 보고서에 그대로 쓸 수 있는 한 줄 문장."));
-c.push(img("04_wow.png")); c.push(cap("[그림 4] WoW_분석 ① step DR 요약 (W17~W20 열은 캡처 위해 숨김)"));
+c.push(img("04_wow.png")); c.push(cap("[그림 6] WoW_분석 ① step DR 요약 (W17~W20 열은 캡처 위해 숨김)"));
 c.push(ex("MI06 SAT DR 1.33% (전주 0.91%, +0.43%p, 상승) : nonwet +0.38%p 기여 · UCL 초과 · ISS-2027-06"));
 c.push(H2("Step 4. issue 가 필요한지 판단 : Issue_후보"));
 c.push(P("세부 defect 가 ▲상승 / UCL 초과 / 3주 연속 상승인데 열린 issue 가 없으면 이 시트에 자동으로 뜸. 제안 Issue ID 도 같이 표시."));
-c.push(img("05_cand.png", 560)); c.push(cap("[그림 5] Issue_후보 : W22 에는 MI03 chipping 이 4주 연속 상승으로 후보에 뜬 상태"));
+c.push(img("05_cand.png", 560)); c.push(cap("[그림 7] Issue_후보 : W22 에는 MI03 chipping 이 4주 연속 상승으로 후보에 뜬 상태"));
 c.push(N("계측 이상 여부 먼저 확인 : recipe 변경, 계측 장비 PM, review 결과 real defect 비율, 재검"));
 c.push(N("real defect → Issue_Log 에 등록 (Step 5) · 계측 기인이어도 등록 (원인 구분 = 계측 기인, 원복 후 close)"));
 c.push(N("일시적 변동이면 등록하지 않고 Weekly_Comment 에 사유만 한 줄 기록"));
 c.push(N("등록하면 후보 목록에서 자동으로 사라짐 (같은 Step · Defect 의 open issue 와 연결)"));
 c.push(H2("Step 5. issue 기록 · 갱신 : Issue_Log"));
 c.push(P("Issue_Log 는 1행 = issue 1건인 등록 양식. 처음엔 ① 등록 칸만 채우고, 분석이 진행되면 ② RCA 요약, 매주 ③ 대책·상태·차주 계획을 갱신. rate 와 Close 판단은 자동."));
-c.push(img("06_issuelog.png")); c.push(cap("[그림 6] Issue_Log ① 등록 · ② 원인분석 요약 (오른쪽 위 '다음 Issue ID' 사용)"));
-c.push(img("07_issuelog2.png")); c.push(cap("[그림 7] Issue_Log ③ 대책 · F/U (상태, Close 판단 자동, RCA Word 파일명 → '열기' 링크)"));
+c.push(img("06_issuelog.png")); c.push(cap("[그림 8] Issue_Log ① 등록 · ② 원인분석 요약 (오른쪽 위 '다음 Issue ID' 사용)"));
+c.push(img("07_issuelog2.png")); c.push(cap("[그림 9] Issue_Log ③ 대책 · F/U (상태, Close 판단 자동, RCA Word 파일명 → '열기' 링크)"));
 c.push(H2("Step 6. 보고자료 붙여넣기 : PPT_보고자료 → PPT / Word"));
 c.push(P("PPT_보고자료 시트는 장표 번호(①~⑧)별로 제목(노란 칸)과 표가 PPT 와 같은 행·열·순서로 만들어져 있음. 각 블록 머리에 복사 범위가 적혀 있음 (6장 참조)."));
-c.push(img("08_ppt3.png")); c.push(cap("[그림 8] PPT_보고자료 ③ 블록 : step DR 총괄표 (헤더 포함 복사)"));
-c.push(img("12_slide3.png", 560)); c.push(cap("[그림 9] 붙여넣은 결과 = PPT 3번 장표 (행·열·순서 동일)"));
+c.push(img("08_ppt3.png")); c.push(cap("[그림 10] PPT_보고자료 ③ 블록 : step DR 총괄표 (헤더 포함 복사)"));
+c.push(img("12_slide3.png", 560)); c.push(cap("[그림 11] 붙여넣은 결과 = PPT 3번 장표 (행·열·순서 동일)"));
 
 c.push(new Paragraph({ children: [new PageBreak()] }));
 c.push(H1("4. Issue 등록 양식 : 칸별 작성법"));
@@ -122,7 +135,7 @@ c.push(table(["단계", "하는 일", "기록 위치"], [
   ["4. 가설 검증 → 원인", "가설별 검증 방법·결과 → 채택된 가설 = root cause", "Issue_Log ② Root cause · Word 5~6장"],
   ["5. 대책 · 효과 확인", "단기 · 장기 · 수평전개 → 3주 연속 target 이하 → close", "Issue_Log ③ · Word 7~8장"]], [2.0, 4.8, 2.8], { firstBold: true }));
 c.push(gap(80));
-c.push(img("10_rca.png")); c.push(cap("[그림 10] RCA_계산기 : issue 마다 덮어쓰기로 재사용 (예 : TCB #3 2.4배, 7~8단 1.8~2.1배)"));
+c.push(img("10_rca.png")); c.push(cap("[그림 12] RCA_계산기 : issue 마다 덮어쓰기로 재사용 (예 : TCB #3 2.4배, 7~8단 1.8~2.1배)"));
 c.push(tip("왜 시트 복사 안 하나", "issue 마다 시트를 복사하면 그림 때문에 Excel 이 금방 무거워짐. Excel 에는 계산기 1장 + Issue_Log 요약만 두고, 그림·상세는 issue 별 Word 파일(원인분석보고서 양식)로 04_RCA_원인분석 폴더에 저장. 파일명은 'ISS-2027-06_RCA_SAT_nonwet_v1.docx' 처럼 Issue ID 로 시작."));
 
 c.push(new Paragraph({ children: [new PageBreak()] }));
@@ -147,12 +160,12 @@ c.push(B([run("제목 : ", { bold: true }), run("노란 칸 복사 → PPT 제�
 c.push(B([run("차트 : ", { bold: true }), run("PPT 차트 우클릭 → 데이터 편집 → 열린 시트의 A1 클릭 → Ctrl+V → 닫기.")]));
 c.push(B([run("Word 주간보고서 : ", { bold: true }), run("같은 블록을 같은 방식으로 붙여넣기 (1장 = ②, 2장 = ③, 3장 = ⑥, 4장 = ⑦, 5장 = ⑧).")]));
 c.push(B([run("직접 쓰는 칸 : ", { bold: true }), run("② 블록 '차주 계획' 노란 칸 하나뿐. ⑦ 은 노란 칸에서 보고할 Issue 를 드롭다운으로 선택 (비우면 금주 신규 issue 자동).")]));
-c.push(img("09_ppt2.png", 470)); c.push(cap("[그림 11] PPT_보고자료 ② 블록 : 제목 · 카드표 · 주요 변동표 · issue/차주 계획표"));
-c.push(img("13_slide2.png", 560)); c.push(cap("[그림 12] 붙여넣은 결과 = PPT 2번 요약 장표"));
+c.push(img("09_ppt2.png", 470)); c.push(cap("[그림 13] PPT_보고자료 ② 블록 : 제목 · 카드표 · 주요 변동표 · issue/차주 계획표"));
+c.push(img("13_slide2.png", 560)); c.push(cap("[그림 14] 붙여넣은 결과 = PPT 2번 요약 장표"));
 
 c.push(H1("7. 자주 묻는 것"));
 c.push(table(["질문", "답"], [
-  ["defect 가 많은 step 은 셀 삽입?", "아니요. step 마다 defect 10칸이 준비되어 있어 회색 빈 칸에 이름만 입력. 행 삽입은 수식 범위가 틀어지므로 금지. 10개를 넘으면 구조 확장 필요."],
+  ["defect 가 많은 step 은? 셀 삽입해도 되나?", "됩니다. Weekly_DR 은 행 삽입·삭제·정렬 자유, step 당 defect 개수 제한 없음 (전체 400행까지 분석). 그래프는 보고 주차 상위 5개 + 기타로 자동 정리."],
   ["'설정 기준 주차 변경' 은 어디서?", "따로 바꿀 필요 없음. 데이터가 들어간 마지막 주차가 자동 적용. 지난 주차를 다시 보려면 Dashboard 맨 위 노란 칸에 번호 입력."],
   ["issue 는 어디서 생성되나?", "Issue_후보 시트가 '확인이 필요한 항목' 을 자동으로 보여주고, 사람이 판단해서 Issue_Log 맨 아래 빈 행에 등록. Issue_Log 1행이 곧 등록 양식."],
   ["RCA 는 계속 시트를 늘리나?", "아니요. Excel 은 RCA_계산기 1장 재사용 + Issue_Log 요약. 그림이 들어가는 상세는 issue 별 Word 파일로 폴더에 저장."],

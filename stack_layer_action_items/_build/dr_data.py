@@ -5,21 +5,32 @@ import data as Dt
 PRODUCT, SITE, LAYER = "HBM4 8Hi", "이천", "Stack Layer"
 YEAR, W01 = Dt.YEAR, Dt.W01
 CUR = 22                      # 기준 주차
-NSLOT = 10                    # step 당 defect slot
 def wk_start(n): return Dt.wk_start(n)
 
-# step code, name, 담당, DR target, DR UCL, defects[(name, base, target, ucl)]
-STEPS = [
- ("MI01", "BG 후 Insp",        "박OO", 0.45, 0.65, [("chipping", .18, .15, .28), ("crack", .06, .05, .12), ("scratch", .09, .08, .15), ("particle", .12, .10, .20)]),
- ("MI02", "Debond 후 Insp",    "강OO", 0.40, 0.60, [("residue", .14, .10, .22), ("crack", .05, .04, .10), ("particle", .11, .10, .18), ("edge_chip", .07, .06, .12)]),
- ("MI03", "Dicing 후 Insp",    "정OO", 0.55, 0.80, [("die_crack", .30, .15, .40), ("chipping", .14, .12, .22), ("particle", .08, .07, .14), ("kerf_shift", .04, .03, .08)]),
- ("MI04", "Bump Insp",         "이OO", 0.35, 0.50, [("bump_missing", .08, .07, .14), ("bump_deform", .10, .08, .16), ("coplanarity", .09, .08, .15), ("particle", .06, .05, .10)]),
- ("MI05", "TCB 후 Stack Insp", "김OO", 0.80, 1.10, [("misalign", .14, .12, .22), ("edge_cr", .52, .30, .70), ("particle", .10, .08, .16), ("tilt", .06, .05, .10)]),
- ("MI06", "SAT",               "조OO", 1.00, 1.30, [("nonwet", .30, .25, .45), ("void", .40, .35, .55), ("resi", .15, .12, .22), ("crack", .05, .04, .10)]),
- ("MI07", "MUF 후 Insp",       "장OO", 0.50, 0.70, [("mold_void", .16, .12, .25), ("flash", .09, .08, .15), ("warpage", .14, .12, .22), ("crack", .04, .03, .08)]),
- ("MI08", "X-ray",             "윤OO", 0.40, 0.60, [("bridge", .09, .08, .15), ("open", .07, .06, .12), ("bump_void", .13, .11, .20), ("misalign", .06, .05, .10)]),
- ("MI09", "Final Insp",        "임OO", 0.45, 0.65, [("edge_cr", .14, .12, .22), ("chipping", .10, .09, .16), ("foreign", .09, .08, .16), ("scratch", .07, .06, .12)]),
+# step code, name, 담당, defects[(name, base)] → target/UCL 자동 산출 (story defect 는 override)
+_RAW = [
+ ("MI01", "BG 후 Insp", "박OO", [("chipping", .18), ("crack", .06), ("scratch", .09), ("particle", .12), ("stain", .03), ("edge_chip", .04)]),
+ ("MI02", "Debond 후 Insp", "강OO", [("residue", .14), ("crack", .05), ("particle", .11), ("edge_chip", .07), ("bubble", .03)]),
+ ("MI03", "Dicing 후 Insp", "정OO", [("die_crack", .30), ("chipping", .14), ("particle", .08), ("kerf_shift", .04), ("burr", .03), ("contamination", .02)]),
+ ("MI04", "Bump Insp", "이OO", [("bump_missing", .08), ("bump_deform", .10), ("coplanarity", .09), ("particle", .06), ("bump_bridge", .03)]),
+ ("MI05", "TCB 후 Stack Insp", "김OO", [("misalign", .14), ("edge_cr", .52), ("particle", .10), ("tilt", .06), ("void", .05), ("fillet", .04), ("ncf_overflow", .05),
+                                       ("bump_crack", .03), ("stain", .02), ("chipping", .03), ("scratch", .02), ("foreign", .02), ("warpage", .03), ("delam", .02)]),
+ ("MI06", "SAT", "조OO", [("nonwet", .30), ("void", .40), ("resi", .15), ("crack", .05), ("delam", .04)]),
+ ("MI07", "MUF 후 Insp", "장OO", [("mold_void", .16), ("flash", .09), ("warpage", .14), ("crack", .04), ("incomplete_fill", .03), ("foreign", .02)]),
+ ("MI08", "X-ray", "윤OO", [("bridge", .09), ("open", .07), ("bump_void", .13), ("misalign", .06), ("short", .02)]),
+ ("MI09", "Final Insp", "임OO", [("edge_cr", .14), ("chipping", .10), ("foreign", .09), ("scratch", .07), ("crack", .03), ("stain", .03), ("mark", .02),
+                                ("dent", .02), ("particle", .04), ("delam", .02), ("warpage", .03), ("discolor", .02)]),
 ]
+_OVR = {("MI05", "edge_cr"): (.30, .70), ("MI03", "die_crack"): (.15, .40), ("MI06", "nonwet"): (.25, .45),
+        ("MI02", "residue"): (.10, .22), ("MI09", "foreign"): (.08, .16), ("MI07", "mold_void"): (.12, .25), ("MI01", "crack"): (.05, .12)}
+STEPS = []
+for code, name, own, defs in _RAW:
+    dd = []
+    for n, b in defs:
+        t, u = _OVR.get((code, n), (round(max(.01, b * .85), 2), round(b * 1.6, 2)))
+        dd.append((n, b, t, u))
+    base = sum(b for _, b in defs)
+    STEPS.append((code, name, own, round(base * 1.05, 2), round(base * 1.35, 2), dd))
 QTY_BASE = 52000   # 주간 검사 die 수 (예시)
 
 def _gen():
