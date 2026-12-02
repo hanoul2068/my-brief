@@ -37,6 +37,12 @@ add("00_운영관리", "04_운영Rule", use="운영 rule, 신호 기준, 폴더�
 add("10_주간보고", use="weekly / bi-weekly 보고 장표 (월별 폴더)", own="모듈장", auth="전원 보기")
 for m in range(1, 13):
     add("10_주간보고", f"2027_{m:02d}월", use=f"{m}월 주간 보고 장표 · 회의 결과" if m == 1 else "", ex="2027_W22_StackLayer_주간보고_v1.pptx" if m == 6 else ("2027_W01_StackLayer_주간보고_v1.pptx" if m == 1 else ""), own="모듈장", cyc="매주")
+add("15_DR_Monitoring", use="HBM4 8Hi 이천 stack layer DR 주간 monitoring (상시 감시 · issue 발견 → 큰 issue 는 20_과제별 로 승격)", own="모듈장", auth="담당자 전원 편집")
+add("15_DR_Monitoring", "01_DR_Tracker_원본", use="★ DR tracker 원본 1개 (step 담당 전원 여기에 주간 rate 입력)", ex="HBM4_8Hi_StackLayer_DR_Tracker_2027.xlsx", own="모듈장", cyc="매주", auth="담당자 전원 편집")
+add("15_DR_Monitoring", "02_DR_Tracker_백업", use="보고 직후 주차별 스냅샷 (수정 금지)", ex="HBM4_8Hi_DR_Tracker_2027_W22.xlsx", own="모듈장", cyc="매주 보고 후")
+add("15_DR_Monitoring", "03_주간보고", use="DR 주간 보고 장표 · Word 보고서", ex="2027_W22_HBM4_8Hi_DR_주간보고_v1.pptx / .docx", own="모듈장", cyc="매주")
+add("15_DR_Monitoring", "04_RCA_원인분석", use="issue 별 원인분석 보고서 + 근거 자료 (파일명 앞 Issue ID)", ex="ISS-2027-06_RCA_SAT_nonwet_v1.docx", own="issue 담당", cyc="issue 발생 시")
+add("15_DR_Monitoring", "05_MI_raw_data", use="MI 계측 step 별 system 추출 raw (DR 입력 근거)", ex="MI06_SAT_defect_2027W22.csv", own="step 담당", cyc="매주")
 add("20_과제별", use="과제 1개 = 폴더 1개 · 폴더명 = Tracker No (AI-xx) + Step + 약칭", own="담당(정)", auth="담당 정/부 편집 / 전원 보기")
 for it in Dt.ITEMS:
     fn = f'{it["id"]}_{short[it["id"]]}'
@@ -60,6 +66,7 @@ add("90_Template", use="빈 템플릿 (복사해서 사용, 원본 수정 금지
 add("90_Template", "01_Tracker_빈템플릿", ex="StackLayer_ActionItem_Tracker_빈템플릿.xlsx")
 add("90_Template", "02_보고장표_빈템플릿", ex="StackLayer_ActionItem_보고장표_빈템플릿.pptx")
 add("90_Template", "03_작성예시", use="작성 예시 (예시 tracker · 예시 장표)", ex="StackLayer_ActionItem_Tracker_예시.xlsx")
+add("90_Template", "04_DR_빈템플릿", use="DR tracker · 주간보고 장표 · 주간보고서 · RCA 보고서 빈 템플릿", ex="HBM4_8Hi_StackLayer_DR_Tracker_빈템플릿.xlsx")
 add("99_Archive", use="Drop·보류 과제, 이전 버전, 연도 종료 자료", own="모듈장", auth="모듈장 편집")
 add("99_Archive", "Drop_보류과제", use="drop/보류 과제 폴더 통째로 이동 (Tracker 상태도 변경)")
 add("99_Archive", "구버전", use="대체된 장표·기준서 구버전")
@@ -80,6 +87,7 @@ rows = [("구성 원칙", ""),
         ("③ 과제 폴더는 동일 구조", "모든 과제 폴더 하위는 01현황 → 02원인 → 03대책 → 04효과 → 05표준화 + 99회의록 (8D 흐름 그대로)."),
         ("④ 숫자 prefix", "00·10·20… 로 정렬 순서 고정, 사이 번호는 추가용 여유. 깊이는 최대 3단계."),
         ("⑤ 보고는 시간축, 과제는 주제축", "10_주간보고 / 40_분기보고 = 언제 보고했나 · 20_과제별 = 무엇을 했나. 보고 장표에 쓴 근거 자료는 과제 폴더에 둡니다."),
+        ("⑦ DR vs Action Item", "15_DR_Monitoring = 매주 상시 감시 (issue 발견·RCA) / 20_과제별 = 연간 근본 개선. 4주 이상 지속 · 공정 개선 필요 issue 는 AI 번호를 받아 20_과제별 로 승격."),
         ("⑥ 끝난 것은 Archive", "Drop·보류 과제는 99_Archive 로 이동. 20_과제별 에는 진행 과제만 남깁니다."),
         ("", ""),
         ("시트 안내", ""),
@@ -98,7 +106,7 @@ for j, (a, b) in enumerate(rows):
     elif a:
         ca.font = F(bold=True, color=NAVY); cb.font = F(); cb.alignment = LEFT; ca.border = BOX; cb.border = BOX
     G.row_dimensions[r].height = 22 if b else 18
-G.row_dimensions[21].height = 34
+G.row_dimensions[22].height = 34
 ROOTREF, BASEREF = "'개요'!$C$3", "'개요'!$C$4"
 
 # ---------------- 폴더구조 ----------------
@@ -191,6 +199,8 @@ fr = [("Tracker 원본", "00_운영관리/01_Tracker_원본", "StackLayer_Action
       ("SOP / 관리 기준", "20_과제별/AI-xx/05_표준화 → 30_Step별 반영", "SOP_[Step코드]_[Step명]_[내용]_v[X.X]", "SOP_S4_Dicing_defectFU_v1.0.docx", "v0.x 초안 / v1.0 확정 / v1.1 개정"),
       ("분기 보고", "40_분기_연말보고/[연도]_Q[n]", "[연도]_Q[n]_StackLayer_분기보고", "2027_Q2_StackLayer_분기보고.pptx", ""),
       ("연간 성과 보고", "40_분기_연말보고/[연도]_Q4_연간성과", "[연도]_StackLayer_연간성과보고_v[n]", "2027_StackLayer_연간성과보고_v1.pptx", ""),
+      ("DR 주간보고", "15_DR_Monitoring/03_주간보고", "[연도]_W[주차]_HBM4_8Hi_DR_주간보고_v[n]", "2027_W22_HBM4_8Hi_DR_주간보고_v1.docx", "장표(.pptx)와 보고서(.docx) 같은 이름"),
+      ("DR 원인분석 (RCA)", "15_DR_Monitoring/04_RCA_원인분석", "[Issue ID]_RCA_[step]_[defect]_v[n]", "ISS-2027-06_RCA_SAT_nonwet_v1.docx", "Excel RCA 시트명도 RCA_[Issue ID]"),
       ("원천 data", "50_공용Data/0x_구분", "[출처]_[내용]_[기간]", "MES_edge_cr_lot_2027W01-W22.csv", "대용량은 링크·query 만 보관 가능"),
       ("분석 script / query", "50_공용Data/03_분석script_query", "[내용]_[언어/도구]_v[n]", "edge_cr_torque_join_sql_v1.sql", "")]
 for i, row in enumerate(fr):
@@ -246,6 +256,11 @@ if len(sys.argv) > 2:
     shutil.copy(os.path.join(src, "StackLayer_ActionItem_Tracker_예시.xlsx"), os.path.join(root, "90_Template", "03_작성예시"))
     shutil.copy(os.path.join(src, "StackLayer_ActionItem_보고장표_예시.pptx"), os.path.join(root, "90_Template", "03_작성예시"))
     shutil.copy(OUT, os.path.join(root, "00_운영관리", "04_운영Rule"))
+    dsrc = os.path.join(src, "dr_monitoring"); P = "HBM4_8Hi_StackLayer_DR"
+    shutil.copy(os.path.join(dsrc, P + "_Tracker_빈템플릿.xlsx"), os.path.join(root, "15_DR_Monitoring", "01_DR_Tracker_원본", "HBM4_8Hi_StackLayer_DR_Tracker_2027.xlsx"))
+    for f in os.listdir(dsrc):
+        if f.startswith(P):
+            shutil.copy(os.path.join(dsrc, f), os.path.join(root, "90_Template", "04_DR_빈템플릿" if "빈템플릿" in f else "03_작성예시"))
     with zipfile.ZipFile(zout, "w", zipfile.ZIP_DEFLATED) as z:
         for d, dirs, files in os.walk(tmp):
             rel = os.path.relpath(d, tmp)
