@@ -182,7 +182,7 @@ s = new_slide("[Appendix] step 별 세부 defect 구성 추이 (보고 주차 �
 if EX:
     W = D.CUR; ws_ = list(range(W - 11, W + 1)); cw, chh = Inches(4.05), Inches(1.75)
     for i, (code, name, own, tgt, ucl, defs) in enumerate(D.STEPS):
-        cd = CategoryChartData(); cd.categories = [f"W{w:02d}" for w in ws_]
+        cd = CategoryChartData(); cd.categories = [D.lbl(w) for w in ws_]
         top = sorted([n for n, *_ in defs], key=lambda n: -D.RATES[(code, n)][W])[:5]
         for n in top: cd.add_series(n, [D.RATES[(code, n)][w] for w in ws_])
         cd.add_series("기타", [round(max(0, D.step_dr(code, w) - sum(D.RATES[(code, n)][w] for n in top)), 3) for w in ws_])
@@ -204,11 +204,11 @@ rows = [["항목", "정의 / 기준"], ["DR (step)", "해당 MI 계측 step 세�
         ["연속 상승", "전주 대비 상승 3주 연속 → issue 후보"], ["주요 기여 defect", "step Δ 방향으로 가장 크게 변한 defect · 기여율 = defect Δ ÷ step Δ"],
         ["issue close", "3주 연속 target 이하 확인 후 close"]]
 table(s, LX, Inches(2.1), HW, [1.7, 4.4], rows, row_h=0.5, font=10, aligns=["c", "l"])
-subs = [("1. 입력 : step 담당 매주 목요일까지", "Weekly_DR 세부 defect rate 입력 → 보고 주차 자동 적용", "Dashboard · WoW_분석 자동 갱신"),
-        ("2. issue : Issue_후보 확인 → 계측 이상 먼저", "real 이면 Issue_Log 등록 · RCA 요약 기록", "상세 RCA 는 issue 별 Word 보고서"),
-        ("3. 보고 : PPT_보고자료 복사 → 붙여넣기", "장표 번호별 제목 · 표 · 차트 데이터 그대로", "4주 이상 지속 issue → Action Item 과제 승격")]
+subs = [("1. 월 오전 : 전주 data 입력 (step 담당)", "Weekly_DR 세부 defect rate 입력 → 보고 주차 자동 적용", "월 오후 모듈장 WoW · Issue 후보 확인 → 담당 배정"),
+        ("2. 월~화 : 상승 defect 분석 (계측 이상 먼저)", "real 이면 Issue_Log 등록 · RCA 요약 기록", "상세 RCA 는 issue 별 Word 보고서"),
+        ("3. 수 : 업무보고 제출", "PPT_보고자료 제목 · 표 · 차트 데이터 그대로 붙여넣기", "4주 이상 지속 issue → Action Item 과제 승격")]
 for q, (a, b_, c) in enumerate(subs): sub3(s, RX, Inches(2.1) + Inches(0.95) * q, HW, a, b_, c)
-fy = Inches(5.2); flow = ["DR 입력", "WoW 판정\n(자동)", "Issue 후보\n확인", "Issue 등록\nRCA", "보고자료\n복사"]
+fy = Inches(5.2); flow = ["월 오전\nDR 입력", "월 오후\nWoW·후보 확인", "월~화\n원인 분석", "화\nIssue·RCA 갱신", "수\n업무보고"]
 fw, fg = Inches(1.05), Inches(0.21)
 for q, t_ in enumerate(flow):
     x = RX + (fw + fg) * q

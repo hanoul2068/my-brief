@@ -604,8 +604,8 @@ t = textbox(s, LX, Inches(5.3), HW, Inches(1.5))
 para(t, "※ 계획 진척 = (기준일 - 시작일) ÷ (완료 목표일 - 시작일)", 10, GRAY, first=True)
 para(t, "※ 주의 기준 15%p 는 Excel 설정 시트에서 변경 가능", 10, GRAY, space=3)
 para(t, "※ 목표 변경 시 비고에 '변경일 / 변경 전 → 후 / 사유' 기록", 10, GRAY, space=3)
-subs = [("1. 입력 : 담당(정) 매주 목요일까지", "Weekly_KPI 실적 · Master 진척/상태 · Weekly_Report 1행", "부 담당 : 정 담당 부재 시 대체 입력"),
-        ("2. 보고 : weekly 금요일 / bi-weekly 격주 금요일", "총괄표 · 간트 · KPI 추이 · 주간 진척 장표 갱신", "주의·지연 과제 우선 보고"),
+subs = [("1. 입력 : 담당(정) 매주 월요일 (전주 실적)", "Weekly_KPI 실적 · Master 진척/상태 · Weekly_Report 1행", "부 담당 : 정 담당 부재 시 대체 입력"),
+        ("2. 보고 : weekly 수요일 업무보고 / bi-weekly 격주 수요일", "총괄표 · 간트 · KPI 추이 · 주간 진척 장표 갱신", "주의·지연 과제 우선 보고"),
         ("3. review : 분기 1회 과제 재검토", "목표 재설정 · 과제 추가 / drop · 담당 조정", "연말 baseline 대비 개선율로 성과 정리")]
 for q, (a, d, r) in enumerate(subs):
     sub3(s, RX, Inches(2.1) + Inches(0.95) * q, HW, a, d, r)

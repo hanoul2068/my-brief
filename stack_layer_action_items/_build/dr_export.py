@@ -22,7 +22,7 @@ for x in D.ISSUES:
     issues.append(dict(id=iid, step=st, defect=df, wk=wk, reg=D.RATES[(st, df)][wk], cur=D.RATES[(st, df)][W], ctype=ct, cause=cause,
                        short=sh, long=lg, status=stt, owner=o, ai=ai, upd=upd))
 r = D.RCA
-out = dict(product=D.PRODUCT, site=D.SITE, layer=D.LAYER, week=W, wstart=str(D.wk_start(W)), wend=str(D.wk_start(W) + dt.timedelta(days=6)),
+out = dict(product=D.PRODUCT, site=D.SITE, layer=D.LAYER, week=W, wlabel=D.lbl(W), wstart=str(D.wk_start(W)), wend=str(D.wk_start(W) + dt.timedelta(days=6)),
            steps=steps, tot_c=tot_c, tot_p=tot_p, n_up=sum(s["j"] == "▲ 상승" for s in steps), n_ucl=sum(s["ucl_over"] for s in steps),
            issues=issues, comments=[dict(w=c[0], step=c[1], kind=c[2], text=c[3], cause=c[4], iss=c[5]) for c in D.COMMENTS],
            rca=dict(r, eq=[list(e) for e in r["eq"]], layer=[list(e) for e in r["layer"]],

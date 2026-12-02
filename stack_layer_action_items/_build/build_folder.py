@@ -221,8 +221,8 @@ for j, (h, w) in enumerate(oh):
     c = O.cell(row=3, column=j + 1, value=h); c.font = F(bold=True, color="FFFFFF"); c.fill = HDR; c.alignment = CEN; c.border = BOX
     O.column_dimensions[CL(j + 1)].width = w
 orow = [("원본 관리", "Tracker 원본은 01_Tracker_원본 1개. 담당자는 이 파일에 직접 입력 (공유 편집 / 체크아웃 사용)", "전원", "상시"),
-        ("입력", "담당(정)이 Weekly_KPI 실적 · Master 진척/상태 · Weekly_Report 입력, 부 담당은 부재 시 대체", "담당 정/부", "매주 목요일"),
-        ("백업", "보고 직후 원본을 02_Tracker_백업 에 _Wxx 로 복사 (덮어쓰기 금지)", "모듈장", "매주 보고 후"),
+        ("입력", "담당(정)이 Weekly_KPI 실적 · Master 진척/상태 · Weekly_Report · DR rate 입력, 부 담당은 부재 시 대체", "담당 정/부", "매주 월요일"),
+        ("백업", "수요일 보고 직후 원본을 02_Tracker_백업 에 _Wxx 로 복사 (덮어쓰기 금지)", "모듈장", "매주 수요일 보고 후"),
         ("근거 자료", "보고 장표에 들어간 그래프·수치의 원본 파일은 해당 과제 폴더 단계 폴더에 저장", "담당(정)", "보고 전"),
         ("과제 추가", "Tracker Master 에 No 부여 → 과제폴더_생성 시트로 폴더명 확정 → AI-xx 빈 폴더 복사·이름 변경", "모듈장", "분기 review"),
         ("과제 종료", "완료 과제 : 05_표준화 증빙 확인 후 폴더 유지 / Drop·보류 : 99_Archive/Drop_보류과제 로 이동", "모듈장", "상태 변경 시"),

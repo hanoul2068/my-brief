@@ -66,7 +66,7 @@ function weekly() {
   const dcol = (v) => v && v.startsWith("+") && v !== "+0.00" ? { color: RED, bold: true } : (v && v.startsWith("-") && v.length > 1 ? { color: GREEN, bold: true } : {});
   const tline = (t) => P(t, { bold: true, color: BLUE, size: 20, after: 100 });
   c.push(...titleBlock(`${D.product} ${D.site} ${D.layer} DR 주간 보고`, X.week));
-  c.push(kv([["보고일", EX ? "2027-06-04 (금)" : "20OO-OO-OO", "작성", "Stack Layer 모듈 OOO"],
+  c.push(kv([["보고일", EX ? "2027-06-09 (수)" : "20OO-OO-OO (수)", "작성", "Stack Layer 모듈 OOO"],
              ["출처", "DR Tracker (Excel) PPT_보고자료 시트", "배포", "팀장님 / 모듈 담당자 / 유관부서"]]));
   c.push(gap());
   c.push(H1("1. 금주 요약")); c.push(tline(X.titles.t2));
@@ -106,7 +106,7 @@ function rca() {
   const r = D.rca, c = [];
   c.push(...titleBlock("DR Issue 원인분석 보고서", EX ? `${r.id} : ${r.title}` : "ISS-20OO-OO : [step] [defect] 상승 [원인 요약]"));
   c.push(kv([["Issue ID", EX ? r.id : "ISS-20OO-OO", "제품 / Layer", `${D.product} ${D.site} / ${D.layer}`],
-             ["Step / Defect", EX ? `${r.step} SAT / ${r.defect}` : "[step] / [defect]", "발생 주차", EX ? `W${r.week}` : "WOO"],
+             ["Step / Defect", EX ? `${r.step} SAT / ${r.defect}` : "[step] / [defect]", "발생 주차", EX ? D.wlabel : "YYWOO"],
              ["담당 (정 / 부)", EX ? `${r.owner} / ${r.sub}` : "OO / OO", "상태", EX ? "분석중 (대책 진행)" : "[Open / 분석중 / 대책중 / 모니터링 / Close]"]]));
   c.push(gap());
   c.push(H1("1. 현상"));
@@ -142,7 +142,7 @@ function rca() {
   c.push(table(["구분", "대책 내용", "담당", "일정", "상태"], act, [1, 5, 1, 1.2, 0.9], { left: [1],
     style: (i, j, v) => j === 4 ? ({ "완료": { fill: "D6E4F0", bold: true }, "진행": { fill: "D4EDDA", bold: true } }[v] || {}) : {} }));
   c.push(H1("8. 효과 확인"));
-  c.push(table(["구분", EX ? `W${r.week}` : "발생 주차", "+1주", "+2주", "+3주", "+4주", "Target", "판정"],
+  c.push(table(["구분", EX ? D.wlabel : "발생 주차", "+1주", "+2주", "+3주", "+4주", "Target", "판정"],
     [["rate (%)", EX ? f2(r.cur) : "", "", "", "", "", EX ? f2(r.target) : "", EX ? "확인 대기" : ""]], [1.2, 1, 1, 1, 1, 1, 1, 1.2]));
   c.push(P("※ close 조건 : 3주 연속 target 이하 · 효과 확인 후 Issue_Log 상태 변경 및 SOP 반영 여부 기록", { size: 16, color: GRAY, before: 60 }));
   c.push(H1("9. 표준화 · 수평전개"));
