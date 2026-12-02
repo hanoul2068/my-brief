@@ -10,11 +10,14 @@ from openpyxl.chart.title import Title
 from openpyxl.chart.text import Text
 from openpyxl.chart.data_source import StrRef, StrData, StrVal
 from openpyxl.comments import Comment
+from openpyxl.worksheet.properties import Outline
+from openpyxl.drawing.spreadsheet_drawing import TwoCellAnchor, AnchorMarker
 import dr_data as D
 
 MODE, OUT = sys.argv[1], sys.argv[2]
 EX = MODE == "example"
-CAP = 15                                   # step slot 수 (최대 15 step)
+CAP = 25                                   # step slot 수 (최대 25 step)
+USED = len(D.STEPS)                        # 현재 사용 step 수 → 나머지 slot 은 접어서(그룹) 숨김
 STEPS_X = D.STEPS + [None] * (CAP - len(D.STEPS))
 FONT = "맑은 고딕"; NAVY, BLUE, LIGHT = "0C447C", "185FA5", "E6F1FB"
 def F(**k): b = dict(name=FONT, size=10); b.update(k); return Font(**b)
@@ -47,6 +50,10 @@ def put(ws, r, c, v, font=None, fmt=None, fill=None, al=CEN):
     return x
 def dv(ws, ref, rng):
     d = DataValidation(type="list", formula1=ref, allow_blank=True, showErrorMessage=False); ws.add_data_validation(d); d.add(rng)
+def fold(ws, r1, r2):     # 안 쓰는 step slot 행 접기 (왼쪽 + 버튼으로 펼침)
+    if r2 < r1: return
+    ws.sheet_properties.outlinePr = Outline(summaryBelow=False, summaryRight=True)
+    ws.row_dimensions.group(r1, r2, outline_level=1, hidden=True)
 def merge(ws, r, c1, c2, r2=None):
     ws.merge_cells(start_row=r, start_column=c1, end_row=r2 or r, end_column=c2)
     for rr in range(r, (r2 or r) + 1):
@@ -112,6 +119,8 @@ for i, stx in enumerate(STEPS_X):
     put(SM, r, 6, f'=IF(A{r}="","",COUNTIFS(Weekly_DR!$A:$A,A{r},Weekly_DR!$B:$B,"<>"))', CAL, "0", CALC)
 SM[f"A{SML+2}"] = "※ step 이름·Target·UCL 수정은 여기서. Weekly_DR 의 Step 칸에는 이 code 를 그대로 입력 (드롭다운)"; SM[f"A{SML+2}"].font = F(size=9, color="5F5E5A")
 SM.freeze_panes = "A6"
+fold(SM, SM0 + USED + 3, SML)
+SM[f"A{SML+3}"] = f"※ 빈 행 3개만 보이고 나머지(최대 {CAP} step)는 접혀 있음 → 왼쪽 + 버튼으로 펼쳐서 추가"; SM[f"A{SML+3}"].font = F(size=9, color="C00000")
 for i in range(NST): put(S, 5 + i, 8, f"=INDEX(Step_Master!$A:$A,ROW()+1)", LNK)
 STEPLIST = f"=Step_Master!$A${SM0}:$A${SML}"
 
@@ -233,6 +242,9 @@ for i in range(NST):
         L = CL(4 + n)
         put(SDW, r, 4 + n, f'=IF({L}{DRROW[i]}="","",MAX(0,{L}{DRROW[i]}-SUM({L}{r0+1}:{L}{r0+TOPN})))', CAL, NUM)
     TBLK[i] = (r0, rows)
+fold(SDW, 6 + USED, TOT - 1)
+for i in range(USED, NST):
+    r0_, rows_ = TBLK[i]; fold(SDW, r0_, rows_[-1])
 def at_row(r, wk):
     rg = f"Step_DR_주간!${CL(SDC0)}${r}:${SDLAST}${r}"
     return f'IF(OR(({wk})<1,({wk})>{NW}),"",IF(INDEX({rg},1,{wk})="","",INDEX({rg},1,{wk})))'
@@ -396,6 +408,11 @@ WOW.column_dimensions["AA"].hidden = True
 NSTEP = f'COUNTIF(WoW_분석!$A${SA0}:$A${SAL-1},"?*")'
 SEQ = f"WoW_분석!$AA${SA0}:$AA${SAL-1}"
 TU0 = SAL + 4; TD0 = TU0 + 7
+fold(WOW, SA0 + USED, SAL - 1)
+def kth(k):      # k 번째 채워진 step 의 WoW_분석 행 번호 (WoW 행 = Step_DR_주간 행)
+    return f"(MATCH({k},{SEQ},0)+{SA0-1})"
+def at_rowx(rexpr, wk):
+    return f'IFERROR(IF(OR(({wk})<1,({wk})>{NW}),"",IF(INDEX(Step_DR_주간!$E:${SDLAST},{rexpr},{wk})="","",INDEX(Step_DR_주간!$E:${SDLAST},{rexpr},{wk}))),"")'
 UPL, UCLL, TGTL = f"WoW_분석!$W${SAL-1}", f"WoW_분석!$X${SAL-1}", f"WoW_분석!$Y${SAL-1}"
 WOW[f"A{TU0-1}"] = "② 세부 defect Top 5 (전주 대비)"; WOW[f"A{TU0-1}"].font = F(bold=True, size=12, color=NAVY)
 for blk, (lab, fn, cmp, r0) in enumerate([("▲ 상승", "LARGE", ">0", TU0), ("▼ 하락", "SMALL", "<0", TD0)]):
@@ -485,10 +502,14 @@ for i in range(CAP):
         TR.add_chart(bc, f"{'A' if i % 2 == 0 else 'K'}{4 + (i // 2) * 16}")
     else:
         j = i - NS0; base = 4 + ((NS0 + 1) // 2) * 16 + 3
-        TR.add_chart(bc, f"{'A' if j % 2 == 0 else 'K'}{base + (j // 2) * 16}")
+        rr0 = base + (j // 2) * 16 - 1; cc0 = 0 if j % 2 == 0 else 10
+        bc.anchor = TwoCellAnchor(editAs="twoCell", _from=AnchorMarker(col=cc0, row=rr0), to=AnchorMarker(col=cc0 + 9, row=rr0 + 15))
+        TR.add_chart(bc)
 NS0 = len(D.STEPS); _hr = 4 + ((NS0 + 1) // 2) * 16 + 1
 TR[f"A{_hr}"] = "▼ 추가 step 용 그래프 : Step_Master 빈 행에 step 을 추가하면 아래 그래프에 자동 표시 (PPT 9번 장표에는 위쪽 그래프만 사용)"
 TR[f"A{_hr}"].font = F(bold=True, color="C00000", size=11)
+TR[f"A{_hr}"].value = "▼ 추가 step 용 그래프 (접혀 있음 → 왼쪽 + 버튼으로 펼침) : Step_Master 에 step 을 추가하면 여기 자동 표시"
+fold(TR, _hr + 1, _hr + 2 + ((CAP - NS0 + 1) // 2) * 16)
 TR.column_dimensions["AN"].hidden = True
 
 # ============================ RCA_계산기 ============================
@@ -554,13 +575,18 @@ for j, (lab_, f, fm, col) in enumerate(cards):
 DASH.row_dimensions[6].height = 40
 dh = [("Step", 7), ("MI 계측 step", 17), ("Target", 7), ("전주", 7), ("금주", 7), ("Δ (%p)", 8), ("판정", 8), ("UCL", 6), ("주요 기여", 12), ("기여 Δ", 7), ("연계 Issue", 16)]
 for j, (h, w) in enumerate(dh): hdr(DASH, 8, j + 1, h, w)
-for i in range(CAP + 1):
-    r = 9 + i; s = SA0 + i
+for k in range(1, CAP + 2):
+    r = 8 + k
     for j, col in enumerate(["A", "B", "C", "I", "J", "K", "N", "O", "Q", "R", "T"]):
         fm = {"C": NUM, "I": NUM, "J": NUM, "K": "+0.00;-0.00;0.00", "R": "+0.00;-0.00;0.00"}.get(col)
-        put(DASH, r, j + 1, f'=IF(WoW_분석!{col}{s}="","",WoW_분석!{col}{s})', LNK if i < CAP else F(bold=True), fm, DRF if i == CAP else None, al=LEFT if col in ("B", "T") else CEN)
+        stepv = f'IFERROR(IF(INDEX(WoW_분석!${col}:${col},{kth(k)})="","",INDEX(WoW_분석!${col}:${col},{kth(k)})),"")'
+        totv = f'IF(WoW_분석!{col}{SAL}="","",WoW_분석!{col}{SAL})' if col not in ("Q", "R", "T") else '""'
+        put(DASH, r, j + 1, f'=IF({k}<={NSTEP},{stepv},IF({k}={NSTEP}+1,{totv},""))', LNK, fm, al=LEFT if col in ("B", "T") else CEN)
     DASH.row_dimensions[r].height = 20
+DASH.conditional_formatting.add(f"A9:K{9+CAP}", FormulaRule(formula=['$A9="TOTAL"'], fill=PatternFill("solid", fgColor="DDEBF7"), font=Font(bold=True, color="000000")))
+DASH.conditional_formatting.add(f"A9:K{9+CAP}", FormulaRule(formula=['$A9=""'], font=Font(color="FFFFFF"), border=Border()))
 DL = 9 + CAP
+fold(DASH, 8 + USED + 3, 8 + CAP + 1)
 for t, (bg, fg) in SIGF.items():
     DASH.conditional_formatting.add(f"G9:G{DL}", FormulaRule(formula=[f'G9="{t}"'], fill=PatternFill("solid", fgColor=bg), font=Font(bold=True, color=fg)))
 DASH.conditional_formatting.add(f"F9:F{DL}", FormulaRule(formula=['AND(ISNUMBER(F9),F9>0)'], font=Font(bold=True, color="C00000")))
@@ -572,10 +598,11 @@ hdr(DASH, 8, hc0, "Step", 7)
 for k in range(8):
     off = 7 - k; hdr(DASH, 8, hc0 + 1 + k, f"={wlab(off)}", 7)
 for i in range(CAP):
-    r = 9 + i
-    put(DASH, r, hc0, f"=Step_DR_주간!A{DRROW[i]}", LNK)
+    r = 9 + i; kk = i + 1
+    put(DASH, r, hc0, f'=IF({kk}<={NSTEP},IFERROR(INDEX(WoW_분석!$A:$A,{kth(kk)}),""),"")', LNK)
     for k in range(8):
-        off = 7 - k; put(DASH, r, hc0 + 1 + k, f"={at_row(DRROW[i], WK + (f'-{off}' if off else ''))}", CAL, NUM)
+        off = 7 - k; put(DASH, r, hc0 + 1 + k, f'=IF({kk}<={NSTEP},{at_rowx(kth(kk), WK + (f"-{off}" if off else ""))},"")', CAL, NUM)
+    DASH.conditional_formatting.add(f"{CL(hc0)}{r}:{CL(hc0+8)}{r}", FormulaRule(formula=[f'${CL(hc0)}{r}=""'], border=Border()))
     DASH.conditional_formatting.add(f"{CL(hc0+1)}{r}:{CL(hc0+8)}{r}", ColorScaleRule(start_type="min", start_color="C6EFCE", mid_type="percentile", mid_value=50, mid_color="FFEB9C", end_type="max", end_color="F4A6A6"))
 bc = BarChart(); bc.type = "col"; bc.grouping = "stacked"; bc.overlap = 100; bc.gapWidth = 40
 for i in range(CAP):
@@ -664,8 +691,6 @@ PB.cell(row=r0 + 5, column=4).font = F(color="0000FF"); PB.cell(row=r0 + 5, colu
 note("※ '차주 계획' 만 직접 입력 (노란 칸) · 나머지 자동")
 sp()
 # ---- 장표 3
-def kth(k):      # k 번째 채워진 step 의 WoW_분석 행 번호 (WoW 행 = Step_DR_주간 행)
-    return f"(MATCH({k},{SEQ},0)+{SA0-1})"
 def rngnote(r0, c1, c2, extra_rows):  # step 수에 따라 변하는 복사 범위 표시
     r = row[0]; merge(PB, r, 2, 14)
     c = PB.cell(row=r, column=2, value=f'="▶ 실제 복사 범위 : {c1}{r0}:{c2}"&({r0}+{NSTEP}+{extra_rows})&"   (step "&{NSTEP}&"개 기준 · step 이 늘면 범위·PPT 표 행이 같이 늘어남)"')
@@ -695,14 +720,13 @@ PB.conditional_formatting.add(f"I{r0+1}:I{rl}", FormulaRule(formula=[f'AND($B{r0
 PB.conditional_formatting.add(f"B{r0+1}:M{rl}", FormulaRule(formula=[f'$B{r0+1}="TOTAL"'], fill=PatternFill("solid", fgColor="DDEBF7"), font=Font(bold=True)))
 PB.conditional_formatting.add(f"B{r0+1}:M{rl}", FormulaRule(formula=[f'$B{r0+1}=""'], font=Font(color="FFFFFF"), border=Border()))
 rngnote(r0, "B", "M", 1)
+fold(PB, r0 + USED + 3, r0 + CAP + 1)
 sp()
 # ---- 장표 4
 bar("④", "총 DR 추이 차트 데이터 (26주 창 · step 별 누적)")
 title_cell("제목", f'={LAYER}&" 총 DR 추이 (step 별 누적) —> "&{WKS}&" "&TEXT(WoW_분석!J{TOTR},"0.00")&"% ("&TEXT(WoW_분석!K{TOTR},"+0.00;-0.00;0.00")&"%p) · 직전 4주 평균 "&TEXT(WoW_분석!M{TOTR},"0.00")&"%"', "t4")
 r0 = row[0]
 hdr(PB, r0, 2, "주차")
-def at_rowx(rexpr, wk):
-    return f'IFERROR(IF(OR(({wk})<1,({wk})>{NW}),"",IF(INDEX(Step_DR_주간!$E:${SDLAST},{rexpr},{wk})="","",INDEX(Step_DR_주간!$E:${SDLAST},{rexpr},{wk}))),"")'
 for k in range(1, CAP + 1):
     hdr(PB, r0, 2 + k, f'=IF({k}<={NSTEP},IFERROR(INDEX(WoW_분석!$A:$A,{kth(k)}),""),"")')
 for j in range(26):
@@ -713,7 +737,7 @@ for j in range(26):
     PB.row_dimensions[rr].height = 15
 RANGES["c4"] = f"B{r0}:{CL(2+CAP)}{r0+26}"; row[0] = r0 + 27
 r = row[0]; merge(PB, r, 2, 14)
-c = PB.cell(row=r, column=2, value=f'="▶ 실제 복사 범위 : B{r0}:"&CHAR(66+{NSTEP})&"{r0+26}   (주차 + step "&{NSTEP}&"개 열) → PPT 4번 차트 우클릭 → 데이터 편집 → A1 → Ctrl+V"')
+c = PB.cell(row=r, column=2, value=f'="▶ 실제 복사 범위 : B{r0}:"&SUBSTITUTE(ADDRESS(1,2+{NSTEP},4),"1","")&"{r0+26}   (주차 + step "&{NSTEP}&"개 열) → PPT 4번 차트 우클릭 → 데이터 편집 → A1 → Ctrl+V"')
 c.font = F(bold=True, color="C00000", size=9); row[0] += 1
 sp()
 # ---- 장표 5
@@ -739,6 +763,7 @@ PB.conditional_formatting.add(f"N{r0+1}:N{rl}", FormulaRule(formula=[f'LEFT(N{r0
 PB.conditional_formatting.add(f"N{r0+1}:N{rl}", FormulaRule(formula=[f'LEFT(N{r0+1},1)="↘"'], font=Font(bold=True, color="1E7B34")))
 PB.conditional_formatting.add(f"B{r0+1}:N{rl}", FormulaRule(formula=[f'$B{r0+1}=""'], font=Font(color="FFFFFF"), border=Border()))
 rngnote(r0, "B", "N", 0)
+fold(PB, r0 + USED + 3, r0 + CAP)
 note("※ 색 : 초록 = target 이하 / 노랑 = target 초과~UCL / 빨강 = UCL 초과 · 추세 = 금주 vs 3주 전 ±0.05%p")
 sp()
 # ---- 장표 6
@@ -898,7 +923,7 @@ faq = [("defect 를 늘리고 줄이려면?", "Weekly_DR 에서 자유롭게 행
        ("RCA 시트가 계속 늘어나나?", "아님. Excel 은 RCA_계산기 1장을 덮어쓰며 재사용 → 파일이 커지지 않음. 그림·상세는 15_DR_Monitoring/04_RCA_원인분석 폴더에 issue 별 Word 로 저장"),
        ("PPT 표 붙여넣기가 이상하면?", "PPT 표의 모든 셀을 드래그로 선택한 뒤 Ctrl+V (표 테두리만 클릭하면 새 표가 생김). 행·열 수는 Excel 범위와 PPT 표가 동일하게 맞춰져 있음"),
        ("Action Item 과의 관계?", "4주 이상 지속 / 공정 개선이 필요한 issue 는 Action Item tracker 에 과제로 등록하고 Issue_Log 'Action Item 연계' 칸에 AI 번호 기입"),
-       ("계측 step 이 늘어나면?", "Step_Master 빈 행(최대 15 step)에 code·이름·담당·Target·UCL 입력 → Weekly_DR 에 그 code 로 defect 행 입력. 분석·Dashboard·그래프 자동 반영. PPT 는 ③⑤ 표에 행 1개, ④ 차트에 열 1개 추가 (블록 아래 빨간 '실제 복사 범위' 참고)"),
+       ("계측 step 이 늘어나면?", "Step_Master 빈 행(최대 25 step, 접힌 행은 + 로 펼침)에 code·이름·담당·Target·UCL 입력 → Weekly_DR 에 그 code 로 defect 행 입력. 분석·Dashboard·그래프 자동 반영. PPT 는 ③⑤ 표에 행 1개, ④ 차트에 열 1개 추가 (블록 아래 빨간 '실제 복사 범위' 참고)"),
        ("주차(WW)는 어떻게 정해지나?", "설정 B6 = 첫 열 시작일(지금 2026-11-30 = 26W49), B16 = WW 규칙(ISO / 1월1일주). 모든 머리글·입력은 '27W22' 같은 WW 로 표시 · 60주 연속 (26W49 ~ 28W03, 연도 넘어가도 이어짐)")]
 for k, (q, a) in enumerate(faq):
     rr = 24 + k

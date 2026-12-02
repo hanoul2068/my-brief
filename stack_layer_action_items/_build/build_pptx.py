@@ -316,26 +316,28 @@ para(lg, "※ 신호 : 완료 / 정상 / 주의 (실제 진척 < 계획 진척 -
 # =====================================================================
 s = new_slide("연간 추진 일정 (Gantt) —> 계획 대비 진척 구간·milestone 월 단위 관리" if EX else "연간 추진 일정 (Gantt) —> [요약 메시지]",
               "표 기반 간트. 셀 음영으로 막대 표현 : 연파랑=계획, 진파랑=진척, 빨강=지연. ◆=milestone(흰색 완료/빨강 예정). 셀 색은 직접 바꿔서 수정.")
-months = [f"{m}월" for m in range(1, 13)]
+MONTHS = [(Dt.YEAR - 1, 12)] + [(Dt.YEAR, m) for m in range(1, 13)]     # '26.12 ~ '27.12 (12월부터 운영)
+months = [f"'{y % 100}.{m}" if (y, m) == MONTHS[0] else f"{m}월" for y, m in MONTHS]
+NM = len(MONTHS)
 hdrs = ["No", "과제명", "정 / 부"] + months + ["진척", "신호"]
 rows = [hdrs]
 gitems = ITEMS if EX else []
 for it in gitems:
-    rows.append([it["id"], it["title"], f'{it["owner"]}/{it["sub"]}'] + [""] * 12 + [f'{it["prog"]*100:.0f}%', it["sig"]])
+    rows.append([it["id"], it["title"], f'{it["owner"]}/{it["sub"]}'] + [""] * NM + [f'{it["prog"]*100:.0f}%', it["sig"]])
 if not EX:
-    rows.append(["AI-01", "[과제명]", "OO/OO"] + [""] * 12 + ["OO%", "정상"])
-    for k in range(2, 11): rows.append([f"AI-{k:02d}", "", ""] + [""] * 12 + ["", ""])
-colw = [0.6, 3.0, 1.0] + [0.6] * 12 + [0.55, 0.6]
+    rows.append(["AI-01", "[과제명]", "OO/OO"] + [""] * NM + ["OO%", "정상"])
+    for k in range(2, 11): rows.append([f"AI-{k:02d}", "", ""] + [""] * NM + ["", ""])
+colw = [0.6, 2.75, 0.95] + [0.57] * NM + [0.55, 0.6]
+SIGJ = 3 + NM + 1
 tbl = table(s, Inches(0.4), Inches(1.55), Inches(12.53), colw, rows, row_h=0.46 if EX else 0.42, font=9,
-            aligns=["c", "l"] + ["c"] * 16)
-cm = Dt.BASE_DATE.month if EX else None
-for j in range(3, 15):
-    if EX and j - 2 == cm: set_cell(tbl, 0, j, fill=ORANGE)
+            aligns=["c", "l"] + ["c"] * (NM + 4))
+for jj, (y, m) in enumerate(MONTHS):
+    if EX and (y, m) == (Dt.BASE_DATE.year, Dt.BASE_DATE.month): set_cell(tbl, 0, 3 + jj, fill=ORANGE)
 for i, it in enumerate(gitems, start=1):
     done_until = it["start"] + dt.timedelta(days=(it["end"] - it["start"]).days * it["prog"])
-    for m in range(1, 13):
-        ms0 = dt.date(Dt.YEAR, m, 1); ms1 = dt.date(Dt.YEAR, m, calendar.monthrange(Dt.YEAR, m)[1])
-        j = 2 + m
+    for jj, (y, m) in enumerate(MONTHS):
+        ms0 = dt.date(y, m, 1); ms1 = dt.date(y, m, calendar.monthrange(y, m)[1])
+        j = 3 + jj
         inplan = ms1 >= it["start"] and ms0 <= it["end"]
         fill = None
         if inplan:
@@ -347,11 +349,11 @@ for i, it in enumerate(gitems, start=1):
         if mss:
             done = all(x["actual"] for x in mss)
             set_cell(tbl, i, j, text="◆" * len(mss), color=WHITE if (done and fill == DONE_C) else RED, bold=True, size=9)
-    sig_cell(tbl, i, 16, it["sig"])
+    sig_cell(tbl, i, SIGJ, it["sig"])
 if not EX:
-    for m, f in [(1, DONE_C), (2, DONE_C), (3, PLAN_C), (4, PLAN_C), (5, PLAN_C)]: set_cell(tbl, 1, 2 + m, fill=f)
+    for jj, f in [(0, DONE_C), (1, DONE_C), (2, DONE_C), (3, PLAN_C), (4, PLAN_C), (5, PLAN_C)]: set_cell(tbl, 1, 3 + jj, fill=f)
     set_cell(tbl, 1, 4, text="◆", color=WHITE, bold=True); set_cell(tbl, 1, 7, text="◆", color=RED, bold=True)
-    sig_cell(tbl, 1, 16, "정상")
+    sig_cell(tbl, 1, SIGJ, "정상")
 ly = Inches(6.9)
 lx = Inches(0.4)
 for lab, c in [("계획", PLAN_C), ("진척", DONE_C), ("지연", DELAY_C)]:

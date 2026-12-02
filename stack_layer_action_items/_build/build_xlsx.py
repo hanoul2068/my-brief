@@ -10,6 +10,9 @@ from openpyxl.chart.text import Text, RichText
 from openpyxl.chart.data_source import StrRef, StrData, StrVal
 from openpyxl.comments import Comment
 import data as Dt
+import dr_data as DRD
+NW = DRD.NCOL                      # 60 주 (26W49 ~ 28W03)
+OFFW = DRD.OFF                     # 2027 W01 = 열 OFFW+1
 
 MODE = sys.argv[1]           # example | blank
 OUT = sys.argv[2]
@@ -77,10 +80,25 @@ hdr(S, 4, 1, "항목", 22); hdr(S, 4, 2, "값", 16)
 put(S, 5, 1, "보고 기준일", CALC, align=LEFT)
 put(S, 5, 2, Dt.BASE_DATE if EX else "=TODAY()", INP, "yyyy-mm-dd")
 S["B5"].comment = Comment("Gantt 기준선, 계획 진척, 지연 판정의 기준. 비워두지 말 것. 템플릿 기본값 =TODAY()", "tracker")
-put(S, 6, 1, "1주차(W01) 시작일 (월)", CALC, align=LEFT)
-put(S, 6, 2, Dt.W01, INP, "yyyy-mm-dd")
-put(S, 7, 1, "현재 주차", CALC, align=LEFT)
-put(S, 7, 2, '="W"&TEXT(INT((B5-B6)/7)+1,"00")', CALC, fill=CALC_FILL)
+put(S, 6, 1, "첫 열 시작일 (WW 규칙의 시작 요일)", CALC, align=LEFT)
+put(S, 6, 2, DRD.START, INP, "yyyy-mm-dd")
+S["B6"].comment = Comment("Weekly_KPI · Gantt 첫 열의 주 시작일. 기본 2026-11-30 = 26W49 (12월부터 운영). 60주 연속", "tracker")
+put(S, 7, 1, "현재 주차 (보고 기준일)", CALC, align=LEFT)
+put(S, 7, 2, f'=IFERROR(INDEX($O$5:$O${4+NW},INT((B5-B6)/7)+1),"범위 밖")', CALC, fill=CALC_FILL)
+put(S, 11, 1, "WW 규칙", CALC, align=LEFT)
+put(S, 11, 2, "ISO", INP)
+S["B11"].comment = Comment("ISO = 월요일 시작, 1/4 포함 주가 W01 (회사 달력과 동일) / 1월1일주(월) / 1월1일주(일)", "tracker")
+_dvw = DataValidation(type="list", formula1='"ISO,1월1일주(월),1월1일주(일)"', allow_blank=False); S.add_data_validation(_dvw); _dvw.add("B11")
+for j, h_ in enumerate(["열 n", "주 시작일", "WW (자동)"]):
+    hdr(S, 4, 13 + j, h_, [6, 11, 9][j], fill=PatternFill("solid", fgColor="5F5E5A"))
+_rule = "'설정'!$B$11"
+for n in range(1, NW + 1):
+    r = 4 + n; d = f"N{r}"
+    Y = f'IF({_rule}="ISO",YEAR({d}+3),YEAR({d}+6))'
+    w01 = f'IF({_rule}="ISO",DATE({Y},1,4)-WEEKDAY(DATE({Y},1,4),3),IF({_rule}="1월1일주(월)",DATE({Y},1,1)-WEEKDAY(DATE({Y},1,1),3),DATE({Y},1,1)-WEEKDAY(DATE({Y},1,1),1)+1))'
+    put(S, r, 13, n, CALC, fill=CALC_FILL); put(S, r, 14, f"=$B$6+7*{n-1}", CALC, "yyyy-mm-dd", CALC_FILL)
+    put(S, r, 15, f'=RIGHT({Y},2)&"W"&TEXT(INT(({d}-{w01})/7)+1,"00")', F(bold=True), fill=CALC_FILL)
+LBLR = f"'설정'!$O$5:$O${4+NW}"; DTR = f"'설정'!$N$5:$N${4+NW}"
 put(S, 8, 1, "주의 판정 기준 (계획-실제 진척)", CALC, align=LEFT)
 put(S, 8, 2, 0.15, INP, "0%")
 S["B8"].comment = Comment("실제 진척이 계획 진척보다 이 값 이상 낮으면 '주의'. 가정값(모듈장 판단으로 조정)", "tracker")
@@ -133,7 +151,7 @@ for i, (k, h, w, kind, fmt) in enumerate(MC):
 M.row_dimensions[HR].height = 34
 # Weekly_KPI layout
 KR0 = 6; KC0 = 6   # 데이터 첫 행/ 첫 주차 열 (F)
-KLAST = CL(KC0 + Dt.NWEEK - 1)  # BE
+KLAST = CL(KC0 + NW - 1)  # BE
 def krow_t(i): return KR0 + 2 * i
 def krow_a(i): return KR0 + 2 * i + 1
 
@@ -193,11 +211,11 @@ heads = [("No", 7), ("과제명", 28), ("KPI (단위)", 16), ("방향", 5), ("�
 for j, (h, w) in enumerate(heads):
     hdr(K, 5, j + 1, h, w); K.merge_cells(start_row=3, start_column=j + 1, end_row=4, end_column=j + 1)
     hdr(K, 3, j + 1, None)
-for n in range(1, Dt.NWEEK + 1):
+for n in range(1, NW + 1):
     c = KC0 + n - 1; L = CL(c)
     put(K, 3, c, f'=IF(MONTH({L}4)<>MONTH({L}4-7),MONTH({L}4)&"월","")' if n > 1 else '=MONTH(F4)&"월"', F(bold=True, color=NAVY), fill=SUB_FILL)
-    put(K, 4, c, f"={W01C}+7*{n-1}", CALC, "m/d", CALC_FILL)
-    hdr(K, 5, c, f"W{n:02d}", 7)
+    put(K, 4, c, f"=INDEX({DTR},{n})", CALC, "m/d", CALC_FILL)
+    hdr(K, 5, c, f"=INDEX({LBLR},{n})", 7.5)
 for i in range(NSLOT):
     tr, ar = krow_t(i), krow_a(i)
     it = ITEMS[i] if i < len(ITEMS) else None
@@ -215,14 +233,14 @@ for i in range(NSLOT):
     put(K, tr, 5, "목표", CALC, fill=CALC_FILL)
     put(K, ar, 5, "실적", F(bold=True, color=BLUE))
     b, t, s, e = MREF("base", i), MREF("target", i), MREF("start", i), MREF("end", i)
-    for n in range(1, Dt.NWEEK + 1):
+    for n in range(1, NW + 1):
         c = KC0 + n - 1; L = CL(c)
         wk = f"{L}$4"
         f = (f'=IF(OR($A${tr}="",{b}="",{t}="",{s}="",{e}=""),"",IF({wk}+6<{s},"",IF(OR({wk}>={e},{e}<={s}),{t},'
              f'ROUND({b}+({t}-{b})*({wk}-{s})/({e}-{s}),3))))')
         put(K, tr, c, f, CALC, "General", CALC_FILL)
-        v = it["actuals"].get(n) if it else None
-        if it and not EX and n > 3: v = None
+        v = it["actuals"].get(n - OFFW) if it else None
+        if it and not EX and n - OFFW > 3: v = None
         put(K, ar, c, v, INP, "General")
 K.freeze_panes = K.cell(row=6, column=KC0)
 KL = krow_a(NSLOT - 1)
@@ -243,11 +261,11 @@ gh = [("No", 7), ("과제명", 40), ("담당(정/부)", 13), ("시작", 9), ("�
 GC0 = len(gh) + 1
 for j, (h, w) in enumerate(gh):
     hdr(G, 5, j + 1, h, w); hdr(G, 3, j + 1, None); G.merge_cells(start_row=3, start_column=j + 1, end_row=4, end_column=j + 1)
-for n in range(1, Dt.NWEEK + 1):
+for n in range(1, NW + 1):
     c = GC0 + n - 1; L = CL(c)
     put(G, 3, c, f'=IF(MONTH({L}4)<>MONTH({L}4-7),MONTH({L}4)&"월","")' if n > 1 else f'=MONTH({L}4)&"월"', F(bold=True, color=NAVY, size=9), fill=SUB_FILL)
-    put(G, 4, c, f"={W01C}+7*{n-1}", F(size=7), "d", CALC_FILL)
-    hdr(G, 5, c, f"{n}", 3.2).font = F(bold=True, color="FFFFFF", size=7)
+    put(G, 4, c, f"=INDEX({DTR},{n})", F(size=7), "d", CALC_FILL)
+    hdr(G, 5, c, f"=RIGHT(INDEX({LBLR},{n}),2)", 3.2).font = F(bold=True, color="FFFFFF", size=7)
 GR0 = 6
 for i in range(NSLOT):
     r = GR0 + i
@@ -258,7 +276,7 @@ for i in range(NSLOT):
     put(G, r, 5, f'=IF({MREF("end",i)}="","",{MREF("end",i)})', LINK, "m/d")
     put(G, r, 6, f'=IF({MREF("prog",i)}="","",{MREF("prog",i)})', LINK, "0%")
     put(G, r, 7, f'=IF({MREF("signal",i)}="","",{MREF("signal",i)})', LINK)
-    for n in range(1, Dt.NWEEK + 1):
+    for n in range(1, NW + 1):
         c = GC0 + n - 1; L = CL(c)
         f = f'=IF($A{r}="","",IF(COUNTIFS(Milestone!$A$5:$A$300,$A{r},Milestone!$C$5:$C$300,">="&{L}$4,Milestone!$C$5:$C$300,"<"&({L}$4+7))>0,"◆",""))'
         cc = put(G, r, c, f, F(size=8, bold=True, color="C00000"))
@@ -266,14 +284,14 @@ for i in range(NSLOT):
                            top=Side(style="thin", color="BFBFBF"), bottom=Side(style="thin", color="BFBFBF"))
     G.row_dimensions[r].height = 22
 GL = GR0 + NSLOT - 1
-F0 = CL(GC0); rng = f"{F0}{GR0}:{CL(GC0+Dt.NWEEK-1)}{GL}"
+F0 = CL(GC0); rng = f"{F0}{GR0}:{CL(GC0+NW-1)}{GL}"
 inplan = f"AND($D{GR0}<>\"\",{F0}$4+6>=$D{GR0},{F0}$4<=$E{GR0})"
 done_until = f"$D{GR0}+($E{GR0}-$D{GR0})*N($F{GR0})"
 G.conditional_formatting.add(rng, FormulaRule(formula=[f"AND({inplan},{F0}$4<={done_until})"], fill=PatternFill("solid", fgColor=BLUE), font=Font(color="FFFFFF"), stopIfTrue=True))
 G.conditional_formatting.add(rng, FormulaRule(formula=[f"AND({inplan},$G{GR0}=\"지연\")"], fill=PatternFill("solid", fgColor="F4A6A6"), stopIfTrue=True))
 G.conditional_formatting.add(rng, FormulaRule(formula=[f"AND($G{GR0}=\"지연\",{F0}$4>$E{GR0},{F0}$4<={BASE})"], fill=PatternFill("solid", fgColor="E06666"), stopIfTrue=True))
 G.conditional_formatting.add(rng, FormulaRule(formula=[inplan], fill=PatternFill("solid", fgColor="BDD7EE"), stopIfTrue=True))
-G.conditional_formatting.add(f"{F0}3:{CL(GC0+Dt.NWEEK-1)}{GL}", FormulaRule(formula=[f"AND({F0}$4<={BASE},{F0}$4+6>={BASE})"],
+G.conditional_formatting.add(f"{F0}3:{CL(GC0+NW-1)}{GL}", FormulaRule(formula=[f"AND({F0}$4<={BASE},{F0}$4+6>={BASE})"],
                              border=Border(left=Side(style="medium", color="E46C0A"), right=Side(style="medium", color="E46C0A"))))
 gsig = f"G{GR0}:G{GL}"
 for txt, col in [("지연", "F8D7DA"), ("주의", "FFF3CD"), ("정상", "D4EDDA"), ("완료", "D6E4F0")]:
@@ -320,7 +338,7 @@ for i in range(200):
     r = 5 + i
     x = rep[i] if i < len(rep) else None
     put(WR, r, 1, (Dt.wk_start(x[1]) + dt.timedelta(days=4)) if x else None, INP, "yyyy-mm-dd")
-    put(WR, r, 2, f'=IF(A{r}="","","W"&TEXT(INT((A{r}-{W01C})/7)+1,"00"))', CALC, fill=CALC_FILL)
+    put(WR, r, 2, f'=IF(A{r}="","",IFERROR(INDEX({LBLR},INT((A{r}-{W01C})/7)+1),"범위 밖"))', CALC, fill=CALC_FILL)
     put(WR, r, 3, x[0] if x else None, INP)
     lk = lambda k: f'=IF(C{r}="","",IFERROR(INDEX(Action_Master!${MCL(k)}${R0}:${MCL(k)}${RL},MATCH(C{r},Action_Master!$A${R0}:$A${RL},0)),""))'
     put(WR, r, 4, lk("title"), LINK, align=LEFT)
@@ -437,9 +455,9 @@ for i in range(nchart):
     lc = LineChart()
     lc.height = 7; lc.width = 15.5
     tr, ar = krow_t(i), krow_a(i)
-    lc.add_data(Reference(K, min_col=KC0, max_col=KC0 + Dt.NWEEK - 1, min_row=tr), from_rows=True, titles_from_data=False)
-    lc.add_data(Reference(K, min_col=KC0, max_col=KC0 + Dt.NWEEK - 1, min_row=ar), from_rows=True, titles_from_data=False)
-    lc.set_categories(Reference(K, min_col=KC0, max_col=KC0 + Dt.NWEEK - 1, min_row=5))
+    lc.add_data(Reference(K, min_col=KC0, max_col=KC0 + NW - 1, min_row=tr), from_rows=True, titles_from_data=False)
+    lc.add_data(Reference(K, min_col=KC0, max_col=KC0 + NW - 1, min_row=ar), from_rows=True, titles_from_data=False)
+    lc.set_categories(Reference(K, min_col=KC0, max_col=KC0 + NW - 1, min_row=5))
     from openpyxl.chart.series import SeriesLabel
     lc.series[0].tx = SeriesLabel(v="목표"); lc.series[1].tx = SeriesLabel(v="실적")
     s0, s1 = lc.series
@@ -535,7 +553,7 @@ rows = [
  ("시트", "용도 / 입력 방법"),
  ("Dashboard", "팀장 보고용 1장 요약. 과제 수·신호등·평균 진척/달성률 + 과제별 현황 + Step별 집계. 전부 자동(입력 없음)."),
  ("Action_Master", "연간 과제 총괄(최대 20개). 과제 1행 = KPI 1개. Step·Defect·담당(정/부)·상태 등 드롭다운. 회색 칸은 자동 계산."),
- ("Gantt", "주차(W01~W52) 간트. Master 시작/완료일·진척률로 바 자동 생성, Milestone 계획일 ◆ 표시, 기준 주차 주황 테두리."),
+ ("Gantt", "주차(26W49부터 60주 · 12월 운영 가능) 간트. Master 시작/완료일·진척률로 바 자동 생성, Milestone 계획일 ◆ 표시, 기준 주차 주황 테두리."),
  ("Weekly_KPI", "주차별 KPI 수치 입력. 과제마다 2행(목표 자동 glide path / 실적 입력). 'mean 값 감소' 같은 수치를 매주 입력해 추적."),
  ("KPI_Chart", "과제별 목표 vs 실적 추이 그래프(자동). 그래프 복사 → PPT 붙여넣기."),
  ("Milestone", "과제별 주요 일정. 계획일/실적일 입력 → 완료·지연·예정 자동 판정, Gantt ◆ 연동."),
