@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T11:15:35.837186+09:00",
+  "generated_at": "2026-12-06T12:35:03.487746+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,65 +34,57 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "[이시각헤드라인] 12월 6일 일요와이드 (11시)",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH2026120611141527h",
-      "published_at": "2026-12-06 11:15",
+      "title": "中 터널 화재로 26명 사망…타이어 발화에 버스기사·안내원 먼저 탈출",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206122324zUL",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "정선서 실종된 20대, 신고 13시간 만에 숨진 채 발견",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206111000DDu",
-      "published_at": "2026-12-06 11:15",
+      "title": "리센느 빵 이어 집밥까지…'원이 도시락' 한 달 새 100만 개 대박",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206114512RzY",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "지인 전과 SNS에 폭로한 20대…명예훼손 벌금형",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206110714PMO",
-      "published_at": "2026-12-06 11:15",
+      "title": "웅진씽크빅, 해킹으로 개인정보 212건 유출",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH202612061138572jP",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "유명 배우 반려견이 핥은 접시…홍콩 식당이 치른 대가는",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261204181705xiK",
-      "published_at": "2026-12-06 11:15",
+      "title": "정청래 \"무기력 빠진 민주당 개혁 깃발 들겠다\"…김민석 체제 비판",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612061134011RZ",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "김건학, 범행 전 3차례 답사하고 건물 배치까지 파악…진술도 시작",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206105708IXL",
-      "published_at": "2026-12-06 11:15",
+      "title": "국힘 정희용, 美 포럼 참석…'삼권분립 수호' 연대 호소",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206112809vES",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "[속보] 정청래 \"위헌·범법정당 만든 게 누군가…'반분신' 먹구름 해소해야\"",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206105619jH6",
-      "published_at": "2026-12-06 11:15",
+      "title": "접근금지 어기고 전 연인 집 찾아간 30대 구속 송치",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206112801YtY",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "'10억 부자' 50만명 첫 돌파…주식 뛰자 7만명 늘었다",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261206104651mrG",
-      "published_at": "2026-12-06 11:15",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "1980년대 히트곡 '오라리오' 남기고…가수 김훈 별세",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612061046086e7",
-      "published_at": "2026-12-06 11:15",
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "정희용, 미국 'IDU 포럼' 참석…\"삼권분립 수호 국제연대 호소\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879701&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -100,7 +92,7 @@
       "source": "정치 (SBS)",
       "title": "\"민주당도 국민의힘도 너무 늙었어요…다 바뀌어야 해요\" 정치학자가 진단한 한국 정치",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879634&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -108,7 +100,7 @@
       "source": "정치 (SBS)",
       "title": "'조희대 탄핵 반대' 이기인 단식 7일째…\"정부·여당 응답하라\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879617&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -116,7 +108,7 @@
       "source": "정치 (SBS)",
       "title": "9일 의총 보고뒤 15일 국회 처리?…민주당, '조희대 탄핵 열차' 시동 임박",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879595&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -124,7 +116,7 @@
       "source": "정치 (SBS)",
       "title": "국회 금융입법 본격화…해킹 과징금·ESG·디지털자산법 주목",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879555&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -132,7 +124,7 @@
       "source": "정치 (SBS)",
       "title": "\"배신 DNA 끊어야\" vs \"합쳐야 이긴다\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879166&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -140,7 +132,7 @@
       "source": "정치 (SBS)",
       "title": "한준호에 \"사기 범죄 드라마\"…\"학력 위조 아냐\" 반박",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879160&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -148,7 +140,7 @@
       "source": "정치 (SBS)",
       "title": "국민의힘 \"'허위공문서 작성' 고발\"…'연대 출신' 민주당 의원 \"동문 자랑스럽다\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879142&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -156,7 +148,7 @@
       "source": "정치 (SBS)",
       "title": "장동혁 \"조희대 탄핵, 개가 주인을 무는 짓\"…국힘, 경북 영주서 규탄대회",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879052&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -164,15 +156,7 @@
       "source": "정치 (SBS)",
       "title": "미래연합사 구조 미정에 FOC 검증 불투명…임기 내 전작권 전환은?",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879004&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "politics",
-      "source": "정치 (SBS)",
-      "title": "민주, 전국법원장회의 성명에 \"사법 독립 명분으로 조희대 비호\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008878950&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-06 11:15",
+      "published_at": "2026-12-06 12:34",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
