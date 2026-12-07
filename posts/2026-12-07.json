@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-07T11:27:11.893539+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[속보] 靑 \"한미 정보공유 제한 상당부분 해제…인사 영향은 아냐\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261207112459ymy",
+      "published_at": "2026-12-07 11:26",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "靑, 한준호 논란 관련 \"청문단에서 소명…특별한 입장 없어\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612071119174fq",
+      "published_at": "2026-12-07 11:26",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "롯데, 이웃사랑 성금 70억 원 전달…28년간 누적 1,328억 원",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261207111916yoT",
+      "published_at": "2026-12-07 11:26",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "미용시술 위장 프로포폴 불법 투약…55명 송치",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261207111636B8m",
+      "published_at": "2026-12-07 11:26",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[날씨] 절기 '대설' 남부 중심 비바람…제주 우박 주의",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261207111523aSE",
+      "published_at": "2026-12-07 11:26",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "현대건설, '1.1조원' 송파 마천5구역 재개발 수주",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261207111039qWb",
+      "published_at": "2026-12-07 11:26",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한병도 \"국힘 있을 곳은 길바닥 아닌 국회…12월 임시회 요청\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880757&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김민석, '법원 시련' 언급 조희대 대법원장에 \"희대의 유체이탈 화법\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880761&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령, 빗속 '청와대 관저'에서 첫 출근…김 여사가 배웅",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880722&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국민의힘, 한준호 과거 발언 잇따라 소환하며 낙마 공세",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880719&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "정점식 \"내란특수본 사골 우려먹기 수사…지독한 내란몰이 중독\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880711&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "고개 숙인 한준호 \"학벌로 사람 평가하는 사회서 자유롭지 못했다\" [바로이뉴스]",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880680&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국내기술 화생방 위험예측체계 개발…불필요했던 예측구역 80%↓",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880622&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "장동혁 \"한준호, 서사 조작의 달인…이재명 수행 실장다워\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880553&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국민의힘, 국제민주연맹에 '삼권분립 수호 결의안' 제안…\"만장일치 채택\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880540&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한준호, 학력 부풀리기 사과…\"학벌사회서 자유롭지 못했다\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008880535&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-07 11:27",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
