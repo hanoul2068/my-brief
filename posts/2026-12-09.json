@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-09T14:35:10.011184+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[사건현장] 육아휴직 중 유학 사과…끝없는 '허위 이력' 논란",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261209143142h2Q",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "무신사 \"올리브영이 뷰티 입점 방해\"…올리브영 \"일방적 호도\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261209143104nLW",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "오바마 꼽은 올해의 영화 '가능한 사랑'…'아메리칸 학원'도 추천 도서",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261209142851Zxi",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'드래프트 1순위' 키움 하현승, 모교 부산고에 8천만원 상당 운동기구 기증",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261209142556JFS",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "광역철도 연결되고 트램 지나고…서대전역의 화려한 부활",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261209141851MCW",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "대전 생활체육 중심' 남선공원체육관 확 바뀐다…개선비 224억 확보",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261209141838Kpl",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "스타벅스 노조, 구자욱 308억 계약에 \"노동자 처우는 외면\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261209141827NCV",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"한준호 후보자 임명 반대 53.9%, 찬성 24.5%\"…중도층도 과반 반대",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884895&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "청문회 하루 앞두고 '매관매직' 의혹?…한준호 \"전혀 무관\" 반박",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884555&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"투표지분류기 97.9% 성능 미달… 선관위, 검수하고도 합격 처리\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884800&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:34",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "조희대 탄핵소추안 발의…이르면 내일 표결",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884696&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국민의힘, '조희대 탄핵안 저지' 총력전 태세…\"이 대통령이 심판 대상\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884515&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국힘·개혁신당, '조희대 탄핵 반대' 공동전선 구축…\"반헌법적 시도\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884488&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 김성태 \"한준호 신뢰 잃어, 청문회 끝나면 물러나야…조희대 탄핵? 김민석 정치 생명 단축하는 일\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884117&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "위성락 국가안보실장 방미…\"핵잠·핵연료 추동력 만들 것\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008883950&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "투포환 1등? 수학경시 입상?…\"수상 내역 없다\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008883873&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "촉법소년 14세→13세 미만으로…73년 만에 하향",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008883871&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-09 14:35",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
