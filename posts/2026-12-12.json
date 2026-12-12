@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-12T19:59:15.440557+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[날씨] 휴일 제주·남부 겨울비…강원 산간은 폭설",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261212193159kr6",
+      "published_at": "2026-12-12 19:58",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "김단비, 여자농구 '역대 최다 득점 2위' 등극…통산 8,153점",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612121848292Ko",
+      "published_at": "2026-12-12 19:58",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "野 \"한준호 외교성과 中합작사, 美서 안보 위험 지적\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261212184401Usc",
+      "published_at": "2026-12-12 19:58",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "장동혁 \"헌재소장의 형은 민주당 의원…형은 탄핵 찬성하고 동생은 판결\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008890043&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "서영교 등 법사위 범여권 의원, 중국 출장 취소…조희대 탄핵심판 대비",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008890022&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"한준호 2020년 재산신고 서류, 2023년 서식 출력은 시스템 문제\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008890011&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"무능 노출·오만함의 극치 \"…강금실·한준호에 연일 낙마 공세",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889867&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"헌정유린, 독재 서막\"…\"외신 여론전 부끄럽지 않나\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889836&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국힘 \"조희대 탄핵에 국제위상 추락\"…민주 \"외신 여론전 부끄럽지 않나\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889795&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "미 국방차관보 비공개 방한…장관회담 전 전작권 쟁점 조율 관측",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889772&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"미국 FBI, '사이버범죄 혐의' 북한 국적자 24명 공개수배 중\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889754&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "다음 월드컵은 '유료 구독'?…넷플릭스, 월드컵 중계권 확보",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889749&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국민의힘, 오늘 울산서 '조희대 탄핵' 규탄대회",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889743&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-12 19:59",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
