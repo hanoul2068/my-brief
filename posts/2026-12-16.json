@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:29:12.659112+09:00",
+  "generated_at": "2026-12-16T18:59:27.081302+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,73 +34,25 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "'한국인 첫 GGGI 수장' 김상협 사무총장, 보성언론인상 수상",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612161825318K1",
-      "published_at": "2026-12-16 18:28",
+      "title": "한동훈에 가방 휘두른 70대 입건…'멱살 폭행'도 수사",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261216185754iDN",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "포스코홀딩스, 차기 회장 선임 착수…장인화 회장 연임 도전",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216181929b62",
-      "published_at": "2026-12-16 18:28",
+      "title": "\"미 상무, 지난해 이 대통령에 삼성 지분 15% 요구\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216183110kcb",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "北 서해로 탄도미사일…G20 美中 한반도논의·한미회담 발표직후",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216181731Ddk",
-      "published_at": "2026-12-16 18:28",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "이 대통령 \"멕시코, 한국 화장품 무관세 요청 수용\"",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216181635LLA",
-      "published_at": "2026-12-16 18:28",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "판매처마다 다른 정원식물 명칭·규격 표준화…한수정·조달청 협약",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216180759rU5",
-      "published_at": "2026-12-16 18:28",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "빗길에 중앙선 넘은 SUV, 차량 2대 '쿵'…3명 부상",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216180746kWh",
-      "published_at": "2026-12-16 18:28",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "경북 영천 북안면 도로에 토사·낙석…양방향 통제",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216180734cXD",
-      "published_at": "2026-12-16 18:28",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "98세에 팔굽혀펴기 '세계 기록'…\"거만하게 들릴 수도\" 소감 보니",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261216180432Hqi",
-      "published_at": "2026-12-16 18:28",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "headline",
-      "source": "주요뉴스 (연합TV)",
-      "title": "[앵커리포트] 이 대통령 지지율 20%대로…우호층마저 등 돌려",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261216180344W5b",
-      "published_at": "2026-12-16 18:28",
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한동훈 \"정청래, 대법원장 탄핵이 민주당 분위기 일신용이라고 털어놔\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896462&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -108,7 +60,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령, '모두아이' 비판에 \"정략적 반대보다 국가 입장에서 보길\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896401&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:28",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -116,7 +68,7 @@
       "source": "정치 (SBS)",
       "title": "[Master 8NEWS] 일단 묶어두면 임기 끝? \"선 처벌·후 심판\"…탄핵, 견제 수단인가 정치적 무기인가",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008893813&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -124,7 +76,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령 \"한·페루 방산협력 진전 노력…잠수함 공동개발 협력\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896347&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -132,7 +84,7 @@
       "source": "정치 (SBS)",
       "title": "\"지배자 아닌 동네 주민센터 역할 해야\"…이 대통령 당부에 재외공관 떠는 까닭 [취재파일]",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008895944&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -140,7 +92,7 @@
       "source": "정치 (SBS)",
       "title": "\"싱가포르인 비하 장관 임명\"…한준호 임명에 외신도 '술렁'",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896043&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -148,7 +100,7 @@
       "source": "정치 (SBS)",
       "title": "합참 \"북, 서해상으로 미상발사체 발사\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896251&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -156,7 +108,7 @@
       "source": "정치 (SBS)",
       "title": "국민의힘, '한준호 방지법' 당론 발의…\"청문회 위증 시 엄중 처벌\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896195&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -164,7 +116,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령, 다카이치 일 총리와 조우…\"한일 협력 확대에 손맞잡아\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896105&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -172,15 +124,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령, 강금실·임웅순·홍익표 인사청문보고서 재송부 요청",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896103&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "politics",
-      "source": "정치 (SBS)",
-      "title": "한 총리 \"국가 위해 헌신한 분들과 가족에 합당한 보상·예우\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896099&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-16 18:29",
+      "published_at": "2026-12-16 18:59",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
