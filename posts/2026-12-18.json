@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:26:33.662846+09:00",
+  "generated_at": "2026-12-18T10:52:33.361431+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,33 +34,97 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "[날씨] 하루 만에 기온 '뚝'…주말 서울 영하 4도",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261218091919o3e",
-      "published_at": "2026-12-18 09:26",
+      "title": "장동혁, '당원게시판 사태' 추가 자료 공개…\"한동훈 가족 외 제3자 계정 확인\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218104328JAe",
+      "published_at": "2026-12-18 10:49",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "코스피, 0.16% 하락한 5,145.57에 출발…코스닥은 소폭 상승",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218091419TkF",
-      "published_at": "2026-12-18 09:26",
+      "title": "방미통위 \"2026 방송대상 수상작, 무료로 시청하세요\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218104315Np0",
+      "published_at": "2026-12-18 10:49",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "'3,900만뷰' 이순채, 직접 밝힌 내공 비결...중학생 때부터 '이 고민'",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218091035dCU",
-      "published_at": "2026-12-18 09:26",
+      "title": "LA한인회 \"한인경비원 사망, 증오사건 의심…강력 처벌해야\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218104215bgy",
+      "published_at": "2026-12-18 10:49",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "장동혁, 오늘 한동훈 '당게' 사건 추가 증거 공개 예정",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218090037Ot5",
-      "published_at": "2026-12-18 09:26",
+      "title": "샤이니 종현 9주기…SNS '늘 당신을 사랑합니다' 게시글",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR2026121810380228T",
+      "published_at": "2026-12-18 10:49",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'한은 지방 이전' 내부 반발 확산…팀장·부장급 등 중간관리자도 반대 성명",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218103738OD0",
+      "published_at": "2026-12-18 10:49",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "미국 진출한 CJ올리브영…리테일 혁신 부문에 이름 올려",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218103649ZSk",
+      "published_at": "2026-12-18 10:49",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "지난해 일반정부 부채 1,427조 원…GDP 대비 53.3%",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218102909BLg",
+      "published_at": "2026-12-18 10:49",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "커피빈 본사, 커피빈코리아와 계약 종료",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR2026121810261816U",
+      "published_at": "2026-12-18 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "주말 서울 체감 -7도 강추위…강원산간 또 대설",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261218102605toB",
+      "published_at": "2026-12-18 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'6.25 전쟁 민간인 집단학살' 전국 위령시설 21일 대전서 첫 삽",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261218102404RaH",
+      "published_at": "2026-12-18 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국민의힘 33%·민주당 32%…이재명 정부 출범 후 첫 역전",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008899155&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-18 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "민주당 권칠승 \"한국은행 이전이 '행동하는 양심'과 무슨 연관…어이없다\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008899134&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -68,7 +132,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령, 페루 해군기지 찾아 \"잠수함 공동건조 지원\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898905&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -76,7 +140,7 @@
       "source": "정치 (SBS)",
       "title": "김혜경 여사, 페루서 스페인어 인사…\"문화야말로 양국 잇는 다리\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898910&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -84,7 +148,7 @@
       "source": "정치 (SBS)",
       "title": "여당·한은 공개 충돌…서로 \"선 넘었다\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898814&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -92,7 +156,7 @@
       "source": "정치 (SBS)",
       "title": "\"페루와 방산 협력…잠수함 공동 건조\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898747&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -100,7 +164,7 @@
       "source": "정치 (SBS)",
       "title": "2년 만에 학생총회…'탄핵 규탄 결의' 채택",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898726&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -108,7 +172,7 @@
       "source": "정치 (SBS)",
       "title": "후지모리 \"2027년 목표 한-페루 포괄적전략동반관계 강화 로드맵\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898740&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -116,7 +180,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령, 페루 산사태에 \"깊은 위로…실종자 무사귀환 기도\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898739&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -124,23 +188,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령 \"한-페루 FTA 성과 바탕 교역확대…방산 지속협력\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898738&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "politics",
-      "source": "정치 (SBS)",
-      "title": "한국-페루, 잠수함 공동개발·아연 공급…방산·핵심광물 협력확대",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898737&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "politics",
-      "source": "정치 (SBS)",
-      "title": "이 대통령 \"페루와 조선·항공 호혜적 협력…K방산 기여 기대\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898707&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-18 09:26",
+      "published_at": "2026-12-18 10:50",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
