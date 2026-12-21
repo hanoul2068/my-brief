@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-21T09:21:31.751751+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[사건사고] 중고 거래한다더니 돌연 흉기 위협·폭행…도주한 용의자 사망 外",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261221092015lif",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "코스피, 1.21% 상승한 5,212.94 출발…코스닥도 1%대 상승",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261221091252YmB",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "리얼미터 \"이 대통령 국정 지지율 29.3%…호남서도 급락\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261221090405tE0",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "이 대통령, 5박 9일 미·페루 순방 마치고 귀국…국내 현안 산적",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261221090302ivC",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[속보] 당정 \"기술집약 부사관, 의무복무 3년…장려금 상향\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261221090109boi",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "익산 어린이집서 화재, 인명피해 없어…50여분 만에 진화",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261221085659q3w",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'유튜브 인기 채널 1위' 올랐는데...원이, '안원잘부' 장기 휴재 왜?",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261221085159QNe",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "개봉하자마자 할리우드 신기록…'둠스데이', 흥행 수입 얼마",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612210840296b0",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "주진우 \"조희대 탄핵 반대 서명 60만 명 참여\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008902145&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령, 순방 마치고 서울공항 귀국…산적 현안에 국정동력 고심",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008902146&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[속보] 당정 \"현역병 간부지원, 기술집약 부사관 단기복무 직무 신설\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008902093&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 윤상현 \"한미정상회담? 관계자 문책해야 할 외교참사, 레임덕 트럼프 북미회담에 집착\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008898904&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "북 전원회의 3일차 진행…\"오늘 결정서 초안 최종 심의\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901939&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국힘 \"성장통 아닌 퇴보, 정권 단축하는 한마디\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901878&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김민석 \"대법원장 탄핵은 성장통, 여론 변할 것\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901877&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "'친명'vs'친청' 갈등 결정적 '변곡점'…'당원권 정지 2년' 최민희 재심",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901937&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "오늘 '당원권 정지 2년' 최민희 재심",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901871&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한국은행에 \"공공기관 이전 대의 동참\" 압박",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901866&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-21 09:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
