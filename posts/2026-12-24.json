@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-24T10:22:07.588131+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "코스피, 미중 무역휴전·반도체 호재에 장초반 강세",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH202612241020285iK",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "내년 대학등록금 인상한도 2.84％…올해보다 0.35%p↓",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224101943pAf",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[속보] 배현진 '당원권 정지' 징계 무효소송 승소",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR2026122410190373I",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "노벨평화상 메달 손에 쥐곤 '안면몰수'…로드리게스 '명품백'에 꽂힌 트럼프",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224101534lyz",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "세종시 김종서역사공원에 수달·반딧불이 서식지 조성…국비 4억 확보",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224100658qkA",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "김의겸, 대학생 집회에 \"민주당 싫은 정서 축적…조희대는 핑계·빌미\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224100548YmF",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'경주 봉길리 슈도타킬라이트' 천연기념물 지정",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224100126V2u",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "현존 최대 불감 '구례 천은사 금동불감' 국보로",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224100024Jhn",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "딸 폭행으로 감독직 사임한 아베, 요미우리 프런트 복귀",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224095847csb",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[취재파일] 한미회담, '참사'로 깎기도 '에피소드'로 넘기기도",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907893&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "장동혁 \"역사적인 밤, 학생들 열망으로 독재의 둑 터져\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908002&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령, 신년 연하장 발송…\"한겨울 추위에도 봄은 자란다\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907956&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 김영진 \"민주당, 비를 다 맞을 수밖에…책임 회피할 통로 없어\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907813&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국민의힘, 충남 공주서 최고위…장동혁, 국토대장정 동참",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907849&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:21",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한은 세종, 농협 전북…174개 기관 지방으로",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907631&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:22",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "대학생 궐기에 '촉각'…국회 대치는 '여전'",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907627&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:22",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한은은 세종, 농협은 전북…공공기관 174곳 지방으로",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907534&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:22",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "대학생 국회 앞 집결에 '촉각'…민생 법안은 '차질'",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907532&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:22",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[파고파고] 북한이 엔비디아 GPU를…핵개발하듯 AI도? (ft. 김아영 외교북한전문기자)",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008903225&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-24 10:22",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
