@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:57:31.885632+09:00",
+  "generated_at": "2026-12-25T10:14:36.112163+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,121 +34,145 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "전남대·포스텍도 규탄안 가결…제주대선 한때 파행",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261224115552jLf",
-      "published_at": "2026-12-24 11:57",
+      "title": "전북 장수서 80대 보행자 승용차에 치여 심정지",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261225100625ksL",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "성탄절 한파에 주말 체감 -20도…서해안 30㎝ 폭설",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224114328o97",
-      "published_at": "2026-12-24 11:57",
+      "title": "국회 탄핵소추단, '계엄날 성명서' 법원행정처장 발언 증거 제출…집중 심리 요청",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261225095418P68",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "'졸업식 꽃다발 나눔' 꽃집 사장…\"작은 마음이라도 나누고파\"",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612241141393wq",
-      "published_at": "2026-12-24 11:57",
+      "title": "'100일의 거짓말'·'지금 불륜이 문제가 아닙니다'…타임 '올해의 K-드라마'",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261225094742Ycw",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "국힘, 전남대 탄핵규탄 결의에 \"정치가 넘지 못한 벽 넘어\"",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612241134176JB",
-      "published_at": "2026-12-24 11:57",
+      "title": "\"美대선 주자 선호도 밴스·해리스 각각 선두\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261225094355xc6",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "곽빈, 비FA 연봉 새 역사…10억 원에 두산과 동행 이어가",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261224113020CJf",
-      "published_at": "2026-12-24 11:57",
+      "title": "스쿨존 제한속도 지켰지만 어린이 친 40대…항소심도 벌금형",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261225094313pVX",
+      "published_at": "2026-12-25 10:14",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "트럼프 \"반도체 통제법 세부사항 대통령에 달려\"…행정부 재량 이행 시사",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR2026122509420509P",
+      "published_at": "2026-12-25 10:14",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "허리 치료 권유에 \"잔소리 마\"…지인 살해하려 한 50대 징역형",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261225094050m0q",
+      "published_at": "2026-12-25 10:14",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "재계, 종무식 없이 차분한 연말…재충전 후 신년 집중",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261225093354E6d",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "[단독] 그제 '독도 방어 훈련' 실시…일 '독도 영유권 주장'에 맞불?",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908312&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "장동혁, '조희대 탄핵 반대' 이틀째 도보 투쟁…평택서 시국선언",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909576&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "김의겸, 대학생 집회에 \"조희대는 핑계…'민주당 싫다' 정서가 계기\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908292&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "배현진 징계 무효…수세 몰린 장동혁",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909370&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "북한 \"일본, 악의 제국 미국 업고 재침 발판…실천적 대응조치 강구\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908275&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "\"기득권 압력에도 꿋꿋이\"…탄핵에는 침묵",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909368&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "한 총리 \"필버 존중하나 민생 우선\"…국회에 '일몰법 연장' 촉구",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908266&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "여야 탄핵 대치에 '일몰 법안' 폐기 비상",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909364&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "임웅순, 미국 루비오와 취임 후 첫 통화…다음 달 방미",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908265&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "대학생들의 시국선언문…민주당의 응답은?",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909357&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "홍익표, '이산가족 상봉에 역할' 스틸 미국 대사에 \"깊이 공감\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908264&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "대학생들 시국선언문…민주당의 응답은?",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909277&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "한병도, '일몰법 연내 처리 비상'에 \"모든 피해와 국회 파행 책임, 국힘에\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908117&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "장동혁 \"악을 보면 저항해야 민주주의 파괴 막을 수 있어\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909264&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "[취재파일] 한미회담, '참사'로 깎기도 '에피소드'로 넘기기도",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907893&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "[단독] 일본 억지 나흘 만에 '독도 훈련'…해병대도 투입",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909130&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "장동혁 \"역사적인 밤, 학생들 열망으로 독재의 둑 터져\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908002&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "\"기득권 압력에도 꿋꿋이\"…대학생 총궐기에는 '침묵'",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909129&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "이 대통령, 신년 연하장 발송…\"한겨울 추위에도 봄은 자란다\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907956&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-24 11:57",
+      "title": "여야 탄핵 대치에…곧 효력 사라지는 '일몰 법안' 비상",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909117&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-25 10:14",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
