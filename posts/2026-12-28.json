@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-28T09:58:40.379356+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "줄 서지 않고 궁궐 나들이…내년부터 QR코드로 입장",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261228095522TVO",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "방학에도 학생총회 잇따라…탄핵소추 논의 확산",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH202612280954391zQ",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "친청계 이성윤, 김민석 징계심의 앞두고 \"같은 잣대 적용해야\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261228094142kTS",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "전현무 \"대상 주기 싫으면 얘기를 하지\"…연예대상 소감 뒷말",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261228094004nRW",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "긴박했던 미군의 한국인 선원 구조작전…한국계 하사 도움으로 성공",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261228093505q82",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "\"미군, 이란 과소평가해 전쟁 실패…탄약소진·통신두절\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612280928415CJ",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령 \"국민의힘, 독재라고 비난하기 전에 불법계엄 반성해야\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911932&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 박지원 \"탄핵철회론? 당내 확산되고 있지 않아…당장의 소나기 피할 순 없어\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911875&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령 국정 지지율 31.6%…5주 만 반등 [리얼미터]",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911854&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "국회 탄핵소추단 \"대법관들 증언대 서야…신성불가침 아냐\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911833&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "내일 첫 변론준비기일…\"파면 마땅\" \"탄핵 취소\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911631&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김정은, 헌법절 행사 참석…\"헌법 철저히 수호\" 선서",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911774&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[단독] 훈련 대신 '디즈니' 코스프레한 전투기 파일럿",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911636&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "장동혁, 닷새째 '조희대 탄핵 반대' 도보투쟁…국회 복귀 후 보고대회",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911744&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령 \"해야 할 일은 한다\"…국힘 \"독재 선언\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911632&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령 \"한은 노조위원장, 선비정신으로 이전 앞장서길\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911534&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-28 09:56",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
