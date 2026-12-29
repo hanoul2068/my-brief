@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:37:14.123366+09:00",
+  "generated_at": "2026-12-29T13:28:24.294051+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,25 +34,57 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "쿠바 \"美 공격 않겠다\"…미국과는 단교 선언",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261229122900X6t",
-      "published_at": "2026-12-29 12:36",
+      "title": "[날씨] 동해안 대기 건조…31일 전국 눈, 새해 첫날 한파",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261229132325KUO",
+      "published_at": "2026-12-29 13:27",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "양기욱 전 산업부 실장, 한전 사장 취업 승인…강형석 전 차관은 로펌행",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261229113017p68",
-      "published_at": "2026-12-29 12:36",
+      "title": "건보공단, 직급 부풀려 인건비 5,192억원 과다 집행…보험재정서 충당",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261229132318uNM",
+      "published_at": "2026-12-29 13:27",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "술 마시다 아내 흉기로 살해한 60대 남성 구속",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261229115552QbE",
-      "published_at": "2026-12-29 12:36",
+      "title": "'쿠바 수감' 망명자 가족 \"흔적 없이 사라질까 두려워\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261229132309RZv",
+      "published_at": "2026-12-29 13:28",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "전북교육청, 폐교 활용 사업 3개교 선정",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261229131758hNB",
+      "published_at": "2026-12-29 13:28",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "치즈피자 증정에 북적…임실 기부금 35%↑",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612291317325bm",
+      "published_at": "2026-12-29 13:28",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "美, 성탄연휴 이어 또 폭풍…60만곳 정전·항공편 5천편 피해",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261229131506ctM",
+      "published_at": "2026-12-29 13:28",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"건보공단, 5·6급을 4급으로 계산해 인건비 5천192억 과다 집행\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914378&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -60,7 +92,7 @@
       "source": "정치 (SBS)",
       "title": "청와대 \"한일 정상, 내년 1월 일본서 셔틀외교…일정 조율 중\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914330&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -68,7 +100,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령 \"과도한 조직 이기주의나 억지 주장에 흔들려선 안 돼\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914232&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -76,7 +108,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령, 한준호 행안장관에 \"계곡 정비 공공일자리 찾아보라\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914239&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -84,7 +116,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령 \"임기유한·책임무한…조직 이기주의에 흔들려선 안 돼\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914223&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -92,7 +124,7 @@
       "source": "정치 (SBS)",
       "title": "이 대통령 \"AI, 핵무기에 비교하기도…독자적 생태계 만들어야\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914225&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -100,7 +132,7 @@
       "source": "정치 (SBS)",
       "title": "\"면접 뒤에 임의로 재채점\"…공직유관단체 채용비리 24건 적발",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914201&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -108,7 +140,7 @@
       "source": "정치 (SBS)",
       "title": "탄핵소추단 \"회피 없는 심리, 조희대 측의 실패\"…본안 다툼 촉구",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914147&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -116,7 +148,7 @@
       "source": "정치 (SBS)",
       "title": "김민석 \"대법원장 탄핵심판, 민주주의 한 획 긋는 계기 될 것\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914129&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -124,15 +156,7 @@
       "source": "정치 (SBS)",
       "title": "김민석, '조희대 탄핵추진 앞장' 의원 거명하며 \"내후년 총선때 가점\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914112&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "politics",
-      "source": "정치 (SBS)",
-      "title": "이 대통령 \"약속 지키는 데 방해 많아…'돌멩이' 도움 필요\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914136&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-29 12:37",
+      "published_at": "2026-12-29 13:28",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
