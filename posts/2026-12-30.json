@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-30T10:50:43.494354+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "\"루비오, 쿠바 공습 직후 카스트로 손자와 통화\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230104418iNq",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "최경식 전 남원시장 경찰 출석… '인사 비리 의혹' 보완 수사",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230103733SoZ",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "K리그 첫 일본인 사령탑…서울이랜드, 'J리그 2연패' 토다 마츠히로 선임",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230103336HQ4",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[뉴스초점] 美 쿠바 공습 후폭풍…김정은 \"美, 금지선 넘어\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261230102032pBk",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "김민석 \"헌재 심리 진행될수록 조희대 탄핵 공감 국민 더 많아질 것\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230101453wVX",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "윤동주 시인이 조선족?…생가 표지석부터 중국 포털까지 왜곡",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230101115EfL",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "국민·동료가 뽑은 '올해의 경찰 수사'…1위는 '캄보디아 스캠조직 소탕'",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230095813CUo",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[바로이뉴스] 마지막 최고위서도 '조희대 탄핵'…\"탄핵 공감, 더 많아질 것\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915855&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 김영훈 \"정년 연장해도 청년 일자리 줄지 않도록…공공기관 이전, 노조와 대화\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915663&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "여야, 이틀째 지방세기본법 필버 대치…진보야당 협조 여부 변수",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915668&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령, 한준호에 \"가짜뉴스 챙겨달라\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915453&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[속보] 김정은 \"한국 무조건 배척…국경선 공사 마치면 충돌 위험 낮아져\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915503&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김정은 \"트럼프엔 좋은 감정…한국은 무조건 배척 대상\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915500&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[속보] 김정은, 쿠바 공격에 \"미, 금지선 또 넘어…야수성 보여줘\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915497&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "연봉 5천만 원 직장인, 19만 원 덜 낸다",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915440&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "탄핵 '단일 대오' 위해 '공천 가점'까지",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915328&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "정청래, 김민석 징계 기각 작심 비판…\"면죄부 준 것\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008915304&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-30 10:50",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
