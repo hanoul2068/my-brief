@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-31T10:39:20.196555+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "첫 해군 출신 합참 작전본부장 임명…최초 여성 사단장 탄생",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231103734X70",
+      "published_at": "2026-12-31 10:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "美, 한·일서 대만으로 미국산 무기 이전 절차 신속화",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231103628ykp",
+      "published_at": "2026-12-31 10:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "100만명 운집 예상 뉴욕 새해맞이 행사…경찰 수천명 배치",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231103017ulQ",
+      "published_at": "2026-12-31 10:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "세종서 지인 흉기로 찌른 30대 구속…닷새 만에 자수",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231102117ULD",
+      "published_at": "2026-12-31 10:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'강남 1호' 반포현대 재초환 부담금 부과…1인당 2억1,850만원",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261231101922mBV",
+      "published_at": "2026-12-31 10:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "코피 쏟은 카페 사장 병원 간 사이…아기 안고 설거지한 손님",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202612311013387Al",
+      "published_at": "2026-12-31 10:38",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "새해 혼인신고 부부에 100만원…지방 국립대 신입생 등록금 전액 지원",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231101005t6E",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "장동혁 \"'탄핵 반대' 청소년 불법사찰…정권 종말 부를 것\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231100439ANE",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한병도 \"조희대 지키기 열 올리는 국힘…기괴한 입법 화풀이\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917876&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "해병 1사단 작전통제권, 육군서 해병대로 전환…'준4군체제' 일환",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917825&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "합참 작전본부장에 첫 해군 곽광섭…최초 여성 사단장 탄생",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917735&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "2027년 1월의 독립운동가에 김상길·이종률·고영완 선생",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917651&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "\"쿠바 장기화 시 미 동맹국 부담↑…북미회담이 출구 전략될 수도\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917646&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "[정치쇼] 나경원 \"경찰·교육청, 조직적으로 학생 사찰한 듯…이 대통령 선택적 SNS, 키보드워리어인가?\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917514&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "'일몰 법안' 5건 해 넘기나…사흘째 필리버스터",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917595&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김민석 \"탄핵했다고 가점 주는 것 아냐…기여하면 평가 당연\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917592&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김정은, 푸틴에 축전…\"가능한 모든 지원 제공 결심 확고부동\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917580&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김민석은 \"공감 확신\"…김의겸은 \"탄핵 자신 없다\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917350&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2026-12-31 10:39",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}
