@@ -1,0 +1,179 @@
+{
+  "generated_at": "2027-01-01T10:52:19.903665+09:00",
+  "categories": [
+    {
+      "id": "all",
+      "name": "전체"
+    },
+    {
+      "id": "headline",
+      "name": "🔥 주요소식"
+    },
+    {
+      "id": "politics",
+      "name": "⚖️ 정치"
+    },
+    {
+      "id": "economy",
+      "name": "💰 경제/IT"
+    },
+    {
+      "id": "society",
+      "name": "👥 사회/생활"
+    },
+    {
+      "id": "science",
+      "name": "🧪 과학/기술"
+    },
+    {
+      "id": "policy",
+      "name": "📢 정부/정책"
+    }
+  ],
+  "items": [
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "'새해 인사' BTS \"함께하고 싶은 순간 많아…더 많은 추억 만들자\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101104741j4l",
+      "published_at": "2027-01-01 10:51",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "뉴욕증시, 나흘 연속 하락…'산타' 없이 마무리",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20270101104636wIG",
+      "published_at": "2027-01-01 10:51",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "가수 비, 미안야 공연 논란에 해명…\"정치적 목적 없는 민간 행사\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101104452vV9",
+      "published_at": "2027-01-01 10:51",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "\"고객은 젖소\"라던 구찌 모기업 …뒤에선 명품 대량 폐기",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202701011042233x1",
+      "published_at": "2027-01-01 10:51",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "에스파 윈터, 새해 첫날 생일 맞아 2억원 기부",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101103715qKV",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "12월 주유소 기름값 20원 넘게 하락…이란전쟁 이후 최저",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101103249yNY",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[신년사] SK 최태원 \"AI 플라이휠 돌려야…'상득익창'으로 미래 만들자\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202701011031595VG",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "국힘, 현충원 참배…장동혁 \"대한민국, 다시 국민의 나라로\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101102819qNz",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김민석, 새해 첫날 \"조희대 탄핵으로 민주주의 세울 것\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919404&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "김정은, 쿠바 대통령에 \"적대세력 침략위협 맞서 자주권 수호\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919349&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령, 새해 첫날 현충원 참배…\"함께 성장하는 대한민국\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919338&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "'네팔 홍수' 실종 한국인 2명 시신 찾았다",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919021&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "지방세기본법 등 일몰법안 5건 극적 처리",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919019&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "이 대통령 신년사 \"2027년, 양극화 극복하고 민생 역전\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919017&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "한성숙 총리 \"민생 개선과 양극화 완화에 역량 집중\" 신년사",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919103&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "캄보디아 구금 경주시 공무원 등 한국인 2명 18일 만에 석방",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918871&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "합참 작전본부장에 첫 해군…최초 여성 사단장도 나왔다",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918712&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "초유의 대법원장 탄핵소추…2026 정치권 흔든 '말말말'",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918701&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    }
+  ]
+}

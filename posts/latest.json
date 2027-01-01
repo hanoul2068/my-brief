@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:14:18.332324+09:00",
+  "generated_at": "2027-01-01T10:52:19.903665+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,113 +34,145 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "트럼프·푸틴, 우크라 협상 재개키로…대규모 포로 교환도",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261231120741f2d",
-      "published_at": "2026-12-31 12:11",
+      "title": "'새해 인사' BTS \"함께하고 싶은 순간 많아…더 많은 추억 만들자\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101104741j4l",
+      "published_at": "2027-01-01 10:51",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "경찰, 타종 등 연말연시 행사 안전관리에 1만 2천여 명 배치",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR2026123111293030O",
-      "published_at": "2026-12-31 12:11",
+      "title": "뉴욕증시, 나흘 연속 하락…'산타' 없이 마무리",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20270101104636wIG",
+      "published_at": "2027-01-01 10:51",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "'K-푸드 먹방' 카디비…'소주병 돌려 회오리'에 외신도 깜짝",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231115944vMU",
-      "published_at": "2026-12-31 12:11",
+      "title": "가수 비, 미안야 공연 논란에 해명…\"정치적 목적 없는 민간 행사\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101104452vV9",
+      "published_at": "2027-01-01 10:51",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "무령왕릉 발굴 함께한 '고건축의 전설' 윤홍로 별세",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20261231115642hC2",
-      "published_at": "2026-12-31 12:11",
+      "title": "\"고객은 젖소\"라던 구찌 모기업 …뒤에선 명품 대량 폐기",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202701011042233x1",
+      "published_at": "2027-01-01 10:51",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "에스파 윈터, 새해 첫날 생일 맞아 2억원 기부",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101103715qKV",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "12월 주유소 기름값 20원 넘게 하락…이란전쟁 이후 최저",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101103249yNY",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "[신년사] SK 최태원 \"AI 플라이휠 돌려야…'상득익창'으로 미래 만들자\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202701011031595VG",
+      "published_at": "2027-01-01 10:52",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "국힘, 현충원 참배…장동혁 \"대한민국, 다시 국민의 나라로\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270101102819qNz",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "국민의힘 \"조희대 탄핵 배후는 이 대통령\"…청와대 앞에서 대여 공세",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918128&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "김민석, 새해 첫날 \"조희대 탄핵으로 민주주의 세울 것\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919404&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "천하람 \"순천 민심 듣겠다\"…12일간 '순천 백만보' 행진",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918109&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "김정은, 쿠바 대통령에 \"적대세력 침략위협 맞서 자주권 수호\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919349&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "정점식 \"국회의장, 일몰법 정부 이송 거부…폐지되길 바라나\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918108&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "이 대통령, 새해 첫날 현충원 참배…\"함께 성장하는 대한민국\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919338&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "이 대통령, '나는 돌멩이' 지지자 글 인용…\"새해에는 많은 게 바뀔 것\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918093&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "'네팔 홍수' 실종 한국인 2명 시신 찾았다",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919021&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "장동혁 \"이재명 정권, 삼권분립 지키겠다는 청소년들 불법 사찰\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918107&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "지방세기본법 등 일몰법안 5건 극적 처리",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919019&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "국민의힘 ,'중고생 불법사찰 진상규명TF' 출범…\"윗선 밝힐 것\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918091&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "이 대통령 신년사 \"2027년, 양극화 극복하고 민생 역전\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919017&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "조국 \"동지를 적으로 돌리는 정치 만연\"…김영진 \"나도 많은 공격 받아\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918059&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "한성숙 총리 \"민생 개선과 양극화 완화에 역량 집중\" 신년사",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919103&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "한병도 \"조희대 지키기 열 올리는 국힘…기괴한 입법 화풀이\"",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917876&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:11",
+      "title": "캄보디아 구금 경주시 공무원 등 한국인 2명 18일 만에 석방",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918871&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "해병 1사단 작전통제권, 육군서 해병대로 전환…'준4군체제' 일환",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917825&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:12",
+      "title": "합참 작전본부장에 첫 해군…최초 여성 사단장도 나왔다",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918712&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "politics",
       "source": "정치 (SBS)",
-      "title": "합참 작전본부장에 첫 해군 곽광섭…최초 여성 사단장 탄생",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917735&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2026-12-31 12:12",
+      "title": "초유의 대법원장 탄핵소추…2026 정치권 흔든 '말말말'",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918701&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-01 10:52",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
