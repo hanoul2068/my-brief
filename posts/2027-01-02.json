@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:56:22.237915+09:00",
+  "generated_at": "2027-01-02T12:00:48.428628+09:00",
   "categories": [
     {
       "id": "all",
@@ -34,33 +34,49 @@
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "제니는 달항아리·BTS는 광화문…K유산 열풍",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20270102104639Qv8",
-      "published_at": "2027-01-02 10:55",
+      "title": "[속보] 트럼프 \"최고지도자·혁수대 수장 회의 장소 공습\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20270102114714BPO",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "전북 순창에 눈 19㎝…상수도 계량기 동파·정전 등 피해",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270102104538h5P",
-      "published_at": "2027-01-02 10:55",
+      "title": "배우 박보영, 4살 연하 공명과 열애설…새해 첫 커플 탄생 '주목'",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270102114235sHV",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "中, 첫 AI 종합법 추진…통제불능 AI 강제 폐기까지",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR202701021029235pX",
-      "published_at": "2027-01-02 10:56",
+      "title": "[속보] 트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270102113157in8",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
       "category": "headline",
       "source": "주요뉴스 (연합TV)",
-      "title": "순천 제강공장 화재…인명피해 없어",
-      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270102102756mBc",
-      "published_at": "2027-01-02 10:56",
+      "title": "진보당 \"美 공습, 야만적인 침략전쟁…청해부대 확대배치 중단해야\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270102112835x1A",
+      "published_at": "2027-01-02 11:58",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "headline",
+      "source": "주요뉴스 (연합TV)",
+      "title": "트럼프 \"이란 공격 계속…곡괭이산 타격 가능성 커\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR20270102112749xSc",
+      "published_at": "2027-01-02 11:58",
+      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
+    },
+    {
+      "category": "politics",
+      "source": "정치 (SBS)",
+      "title": "북한 매체 \"미 불량배 행태에 국제질서 붕괴…힘 떠나 평화 없어\"",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920181&plink=RSSLINK&cooper=RSSREADER",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -68,7 +84,7 @@
       "source": "정치 (SBS)",
       "title": "김정은 기록영화서도 '강릉 침투 사건'·'조국통일' 내용 삭제",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920097&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -76,7 +92,7 @@
       "source": "정치 (SBS)",
       "title": "김정은, 새해 첫날 금수산태양궁전 참배…주애, 2년 연속 중앙에",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920088&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -84,7 +100,7 @@
       "source": "정치 (SBS)",
       "title": "[AFTER 8 SPECIAL] \"핼러윈 같은 행사\" 한 마디에…단장의 '특별한 제안' 그 뒤에는",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916810&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -92,7 +108,7 @@
       "source": "정치 (SBS)",
       "title": "북 \"미사일 요격 성공\"…대형함 선체도 공개",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919873&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -100,7 +116,7 @@
       "source": "정치 (SBS)",
       "title": "김민석은 '통합 행보'…장동혁은 '피켓 시위'",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919871&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -108,7 +124,7 @@
       "source": "정치 (SBS)",
       "title": "\"양극화 총력 대응…다른 목소리 귀 기울일 것\"",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919870&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -116,7 +132,7 @@
       "source": "정치 (SBS)",
       "title": "\"탄도탄 요격 성공\" 첫 주장…북한, '대형함' 선체도 공개",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919726&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -124,7 +140,7 @@
       "source": "정치 (SBS)",
       "title": "'거대 양당' 의석수만 키웠다…\"위성정당 그만\" 약속부터",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919722&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     },
     {
@@ -132,15 +148,7 @@
       "source": "정치 (SBS)",
       "title": "막말, 심해졌다 싶더니…국회 회의록 10년 치 전수 분석 [심층S]",
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919713&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
-      "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
-    },
-    {
-      "category": "politics",
-      "source": "정치 (SBS)",
-      "title": "새해 맞은 양당…김민석은 통합 행보·장동혁은 피켓 시위",
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919712&plink=RSSLINK&cooper=RSSREADER",
-      "published_at": "2027-01-02 10:56",
+      "published_at": "2027-01-02 11:58",
       "summary": "심층 분석 내용을 불러오는 중 오류가 발생했습니다."
     }
   ]
